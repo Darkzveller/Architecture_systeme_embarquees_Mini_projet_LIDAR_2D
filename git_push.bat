@@ -1,2 +1,2 @@
 
-git status && git add . && git commit -m "Ajout Image presentation linkeldin" && git push
+git status && git add . && git commit -m "maj" && git push
