@@ -8,10 +8,11 @@
 			hex_out_hex4                   : out std_logic_vector(6 downto 0);                    -- hex4
 			hex_out_hex5                   : out std_logic_vector(6 downto 0);                    -- hex5
 			key_external_connection_export : in  std_logic_vector(1 downto 0) := (others => 'X'); -- export
-			led_external_connection_export : out std_logic_vector(9 downto 0);                    -- export
-			pwm01_output                   : out std_logic;                                       -- output
 			reset_reset_n                  : in  std_logic                    := 'X';             -- reset_n
-			sw_external_connection_export  : in  std_logic_vector(9 downto 0) := (others => 'X')  -- export
+			sw_external_connection_export  : in  std_logic_vector(9 downto 0) := (others => 'X'); -- export
+			telemetre_new_signal           : out std_logic;                                       -- new_signal
+			telemetre_echo                 : in  std_logic                    := 'X';             -- echo
+			telemetre_dist_cm              : out std_logic_vector(9 downto 0)                     -- dist_cm
 		);
 	end component nios2_system;
 
@@ -25,9 +26,10 @@
 			hex_out_hex4                   => CONNECTED_TO_hex_out_hex4,                   --                        .hex4
 			hex_out_hex5                   => CONNECTED_TO_hex_out_hex5,                   --                        .hex5
 			key_external_connection_export => CONNECTED_TO_key_external_connection_export, -- key_external_connection.export
-			led_external_connection_export => CONNECTED_TO_led_external_connection_export, -- led_external_connection.export
-			pwm01_output                   => CONNECTED_TO_pwm01_output,                   --                   pwm01.output
 			reset_reset_n                  => CONNECTED_TO_reset_reset_n,                  --                   reset.reset_n
-			sw_external_connection_export  => CONNECTED_TO_sw_external_connection_export   --  sw_external_connection.export
+			sw_external_connection_export  => CONNECTED_TO_sw_external_connection_export,  --  sw_external_connection.export
+			telemetre_new_signal           => CONNECTED_TO_telemetre_new_signal,           --               telemetre.new_signal
+			telemetre_echo                 => CONNECTED_TO_telemetre_echo,                 --                        .echo
+			telemetre_dist_cm              => CONNECTED_TO_telemetre_dist_cm               --                        .dist_cm
 		);
 

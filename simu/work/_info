@@ -951,38 +951,38 @@ R159
 !i113 1
 o-93
 R12
-Etb_telemetre_us_hc_sr04
-Z160 w1796556754
+Etb_telemetre_us_avalon
+Z160 w1796565797
 R2
 R3
 R4
 Z161 dC:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/simu
-Z162 8tb_telemetre_us_hc_sr04.vhd
-Z163 Ftb_telemetre_us_hc_sr04.vhd
+Z162 8tb_telemetre_us_avalon.vhd
+Z163 Ftb_telemetre_us_avalon.vhd
 l0
 L5
-V<]gC]iTeNRCc=3HRkN^=d2
-!s100 laZ>7Hzz<0oD9?2b<c4dU1
+V^25@W^z?Z2K^fcl_PEE<80
+!s100 V:[BGYRSUFF]Ih4ZR6kM<2
 R7
 31
-Z164 !s110 1796560819
+Z164 !s110 1796565829
 !i10b 1
-Z165 !s108 1796560819.000000
-Z166 !s90 -reportprogress|300|-93|tb_telemetre_us_hc_sr04.vhd|
-Z167 !s107 tb_telemetre_us_hc_sr04.vhd|
+Z165 !s108 1796565829.000000
+Z166 !s90 -reportprogress|300|-93|tb_telemetre_us_avalon.vhd|
+Z167 !s107 tb_telemetre_us_avalon.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-Z168 DEx4 work 20 telemetre_us_hc_sr04 0 22 F4j[53;S9:ocPlPY7cN]T3
+Z168 DEx4 work 19 telemetre_us_avalon 0 22 9aiScJGS<AZB?lDF<FP8U0
 R2
 R3
 R4
-Z169 DEx4 work 23 tb_telemetre_us_hc_sr04 0 22 <]gC]iTeNRCc=3HRkN^=d2
-l38
+DEx4 work 22 tb_telemetre_us_avalon 0 22 ^25@W^z?Z2K^fcl_PEE<80
+l45
 L8
-Z170 VSlakYO]Mm2@SlDZWWEP150
-Z171 !s100 O1Jj8c0MHjY9:SQ@DW9[I1
+VSVemBRi>BVBh7nBYgZbAE3
+!s100 nK3dMElXNo;YO8dMNC4I_3
 R7
 31
 R164
@@ -993,25 +993,67 @@ R167
 !i113 1
 o-93
 R12
+Etb_telemetre_us_hc_sr04
+Z169 w1796556754
+R2
+R3
+R4
+R161
+Z170 8tb_telemetre_us_hc_sr04.vhd
+Z171 Ftb_telemetre_us_hc_sr04.vhd
+l0
+L5
+V<]gC]iTeNRCc=3HRkN^=d2
+!s100 laZ>7Hzz<0oD9?2b<c4dU1
+R7
+31
+Z172 !s110 1796560819
+!i10b 1
+Z173 !s108 1796560819.000000
+Z174 !s90 -reportprogress|300|-93|tb_telemetre_us_hc_sr04.vhd|
+Z175 !s107 tb_telemetre_us_hc_sr04.vhd|
+!i113 1
+o-93
+R12
+Abehavioral
+DEx4 work 20 telemetre_us_hc_sr04 0 22 F4j[53;S9:ocPlPY7cN]T3
+R2
+R3
+R4
+DEx4 work 23 tb_telemetre_us_hc_sr04 0 22 <]gC]iTeNRCc=3HRkN^=d2
+l38
+L8
+VSlakYO]Mm2@SlDZWWEP150
+!s100 O1Jj8c0MHjY9:SQ@DW9[I1
+R7
+31
+R172
+!i10b 1
+R173
+R174
+R175
+!i113 1
+o-93
+R12
 Etb_unit_gestion_instruction
-Z172 w1780388146
+Z176 w1780388146
 R2
 R3
 R4
 R0
-Z173 8tb_unit_gestion_intruction.vhd
-Z174 Ftb_unit_gestion_intruction.vhd
+Z177 8tb_unit_gestion_intruction.vhd
+Z178 Ftb_unit_gestion_intruction.vhd
 l0
 L5
 Vz_lKFal@SRURQGT@YaO`@2
 !s100 oC:@_bzB=eR]n18kkQTC30
 R7
 31
-Z175 !s110 1781353754
+Z179 !s110 1781353754
 !i10b 1
-Z176 !s108 1781353754.000000
-Z177 !s90 -reportprogress|300|-93|tb_unit_gestion_intruction.vhd|
-Z178 !s107 tb_unit_gestion_intruction.vhd|
+Z180 !s108 1781353754.000000
+Z181 !s90 -reportprogress|300|-93|tb_unit_gestion_intruction.vhd|
+Z182 !s107 tb_unit_gestion_intruction.vhd|
 !i113 1
 o-93
 R12
@@ -1027,33 +1069,75 @@ V8g@hDdJb7cc_4W^g7cUQE2
 !s100 ;YS`agNF;fbM8<=jTNTeF0
 R7
 31
-R175
+R179
 !i10b 1
-R176
-R177
-R178
+R180
+R181
+R182
 !i113 1
 o-93
 R12
-Etelemetre_us_hc_sr04
-R160
+Etelemetre_us_avalon
+Z183 w1796565251
 R2
 R3
 R4
 R161
-Z179 8../src/telemetre_us_hc_sr04.vhd
-Z180 F../src/telemetre_us_hc_sr04.vhd
+Z184 8../src/telemetre_us_avalon.vhd
+Z185 F../src/telemetre_us_avalon.vhd
 l0
-L5
-VF4j[53;S9:ocPlPY7cN]T3
-!s100 YPEGblJNC1hP7@0OZa`Y[3
+L6
+V9aiScJGS<AZB?lDF<FP8U0
+!s100 0RT7Sg73^8SAN@Gkiaf[b3
 R7
 31
 R164
 !i10b 1
 R165
-Z181 !s90 -reportprogress|300|-93|../src/telemetre_us_hc_sr04.vhd|
-Z182 !s107 ../src/telemetre_us_hc_sr04.vhd|
+Z186 !s90 -reportprogress|300|-93|../src/telemetre_us_avalon.vhd|
+Z187 !s107 ../src/telemetre_us_avalon.vhd|
+!i113 1
+o-93
+R12
+Abehavioral
+Z188 DEx4 work 20 telemetre_us_hc_sr04 0 22 3n<TTeiYm=f[nOUiHG<000
+R2
+R3
+R4
+R168
+l32
+L30
+VWko?j83SiAUaPW1bH<^AF0
+!s100 =?`gPM3oh[IDXRUIZW`G31
+R7
+31
+R164
+!i10b 1
+R165
+R186
+R187
+!i113 1
+o-93
+R12
+Etelemetre_us_hc_sr04
+Z189 w1796565710
+R2
+R3
+R4
+R161
+Z190 8../src/telemetre_us_hc_sr04.vhd
+Z191 F../src/telemetre_us_hc_sr04.vhd
+l0
+L6
+V3n<TTeiYm=f[nOUiHG<000
+!s100 3T=H8i@c7B;SXQY[j[3=[3
+R7
+31
+R164
+!i10b 1
+R165
+Z192 !s90 -reportprogress|300|-93|../src/telemetre_us_hc_sr04.vhd|
+Z193 !s107 ../src/telemetre_us_hc_sr04.vhd|
 !i113 1
 o-93
 R12
@@ -1061,29 +1145,29 @@ Abehavioral
 R2
 R3
 R4
-R168
-l53
-L24
-VQUW?jc9lULdZM?[DM87782
-!s100 i3eQ=6^LFkZW0^m;V1M1V2
+R188
+l82
+L27
+VISnmBYe?K^m_A;PZAeTHB3
+!s100 <c8hW:9jlfMeYHR?c?g4C2
 R7
 31
 R164
 !i10b 1
 R165
-R181
-R182
+R192
+R193
 !i113 1
 o-93
 R12
 Eunit_gestion_instruction
-Z183 w1781354507
+Z194 w1781354507
 R2
 R3
 R4
 R0
-Z184 8../src/UNIT_GESTION_INSTRUCTION.vhd
-Z185 F../src/UNIT_GESTION_INSTRUCTION.vhd
+Z195 8../src/UNIT_GESTION_INSTRUCTION.vhd
+Z196 F../src/UNIT_GESTION_INSTRUCTION.vhd
 l0
 L5
 V`oMS6UM6>Vj68F@n]FM9c0
@@ -1093,8 +1177,8 @@ R7
 R100
 !i10b 1
 R9
-Z186 !s90 -reportprogress|300|-93|../src/UNIT_GESTION_INSTRUCTION.vhd|
-Z187 !s107 ../src/UNIT_GESTION_INSTRUCTION.vhd|
+Z197 !s90 -reportprogress|300|-93|../src/UNIT_GESTION_INSTRUCTION.vhd|
+Z198 !s107 ../src/UNIT_GESTION_INSTRUCTION.vhd|
 !i113 1
 o-93
 R12
@@ -1114,8 +1198,8 @@ R7
 R100
 !i10b 1
 R9
-R186
-R187
+R197
+R198
 !i113 1
 o-93
 R12

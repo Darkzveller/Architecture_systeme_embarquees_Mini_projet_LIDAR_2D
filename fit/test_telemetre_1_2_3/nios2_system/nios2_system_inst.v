@@ -7,9 +7,10 @@
 		.hex_out_hex4                   (<connected-to-hex_out_hex4>),                   //                        .hex4
 		.hex_out_hex5                   (<connected-to-hex_out_hex5>),                   //                        .hex5
 		.key_external_connection_export (<connected-to-key_external_connection_export>), // key_external_connection.export
-		.led_external_connection_export (<connected-to-led_external_connection_export>), // led_external_connection.export
-		.pwm01_output                   (<connected-to-pwm01_output>),                   //                   pwm01.output
 		.reset_reset_n                  (<connected-to-reset_reset_n>),                  //                   reset.reset_n
-		.sw_external_connection_export  (<connected-to-sw_external_connection_export>)   //  sw_external_connection.export
+		.sw_external_connection_export  (<connected-to-sw_external_connection_export>),  //  sw_external_connection.export
+		.telemetre_new_signal           (<connected-to-telemetre_new_signal>),           //               telemetre.new_signal
+		.telemetre_echo                 (<connected-to-telemetre_echo>),                 //                        .echo
+		.telemetre_dist_cm              (<connected-to-telemetre_dist_cm>)               //                        .dist_cm
 	);
 

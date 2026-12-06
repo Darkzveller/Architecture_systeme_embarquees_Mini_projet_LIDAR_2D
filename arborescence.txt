@@ -1,0 +1,259 @@
+Structure du dossier
+Le num‚ro de s‚rie du volume est 7248-1081
+C:.
+|   .gitignore
+|   arborescence.txt
+|   DE10-Lite-Computer-NiosII.pdf
+|   DE10_Lite_Computer_YD.zip
+|   git_push.bat
+|   Makefile
+|   MiniProjet_DE10_Lite_Radar2D_2026_EI4.pdf
+|   reconnaissance_aborescence.bat
+|   TP_DMA_DE10_Lite.pdf
+|   
++---3D
+|   |   apercu_montage.png
+|   |   assemblage_de10-lite_ds-s006l.step
+|   |   Assememblage_oussef.SLDASM
+|   |   carte_de10-lite.step
+|   |   DE10Lite_BoxV3.stl
+|   |   DS-S006L servo.SLDPRT
+|   |   Guide_de_dessin_support_DS-S006L.docx
+|   |   hc-sr04-holder-4.snapshot.1.zip
+|   |   HC-SR04_1.png
+|   |   HC-SR04_UltraSonic Sensor.step
+|   |   modeles.py
+|   |   README.md
+|   |   support_ds-s006l.step
+|   |   support_ds-s006l.stl
+|   |   Support_radar_lidar.SLDPRT
+|   |   Support_radar_lidar.STL
+|   |   ultra-sonic-sensor-for-arduino-1.snapshot.1.zip
+|   |   
+|   \---Ultrasonic sensor  Holder HC-SR04
+|           HC-SR04 HOLDER1.png
+|           HC-SR04 HOLDER2.png
+|           Ultrasonic Sensor HC-SR04 Holder.SLDPRT
+|           Ultrasonic Sensor HC-SR04 Holder.STEP
+|           
++---Docs
+|       .DS_Store
+|       de10-lite_schematic.pdf
+|       DE10-Lite_User_Manual.pdf
+|       DS-S006l.pdf
+|       Explication_Quartus_prime_1.pdf
+|       Explication_Quartus_prime_2.pdf
+|       Le_Bus_Serie_RS232.pdf
+|       
++---fit
+|   +---test_telemetre_1_2_2
+|   |   |   test_telemetre_1_2_2.qpf
+|   |   |   test_telemetre_1_2_2.qsf
+|   |   |   test_telemetre_1_2_2.qws
+|   |   |   top_level_teste_telemetre_1_2_2_seg.vhd
+|   |   |   
+|   |   +---db
+|   |   |       .cmp.kpt
+|   |   |       add_sub_t3c.tdf
+|   |   |       add_sub_u3c.tdf
+|   |   |       alt_u_div_cke.tdf
+|   |   |       alt_u_div_ihe.tdf
+|   |   |       alt_u_div_mke.tdf
+|   |   |       alt_u_div_ohe.tdf
+|   |   |       lpm_divide_2nl.tdf
+|   |   |       lpm_divide_4vl.tdf
+|   |   |       lpm_divide_itl.tdf
+|   |   |       lpm_divide_ltl.tdf
+|   |   |       prev_cmp_test_telemetre_1_2_2.qmsg
+|   |   |       sign_div_unsign_1nh.tdf
+|   |   |       sign_div_unsign_6nh.tdf
+|   |   |       sign_div_unsign_klh.tdf
+|   |   |       sign_div_unsign_nlh.tdf
+|   |   |       test_telemetre_1_2_2.(0).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(0).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(1).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(1).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(10).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(10).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(11).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(11).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(12).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(12).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(13).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(13).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(14).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(14).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(15).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(15).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(16).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(16).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(17).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(17).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(18).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(18).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(19).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(19).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(2).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(2).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(20).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(20).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(21).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(21).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(3).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(3).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(4).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(4).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(5).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(5).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(6).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(6).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(7).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(7).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(8).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(8).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(9).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(9).cnf.hdb
+|   |   |       test_telemetre_1_2_2.asm.qmsg
+|   |   |       test_telemetre_1_2_2.asm.rdb
+|   |   |       test_telemetre_1_2_2.asm_labs.ddb
+|   |   |       test_telemetre_1_2_2.cmp.bpm
+|   |   |       test_telemetre_1_2_2.cmp.cdb
+|   |   |       test_telemetre_1_2_2.cmp.hdb
+|   |   |       test_telemetre_1_2_2.cmp.idb
+|   |   |       test_telemetre_1_2_2.cmp.logdb
+|   |   |       test_telemetre_1_2_2.cmp.rdb
+|   |   |       test_telemetre_1_2_2.cmp_merge.kpt
+|   |   |       test_telemetre_1_2_2.db_info
+|   |   |       test_telemetre_1_2_2.fit.qmsg
+|   |   |       test_telemetre_1_2_2.hier_info
+|   |   |       test_telemetre_1_2_2.hif
+|   |   |       test_telemetre_1_2_2.lpc.html
+|   |   |       test_telemetre_1_2_2.lpc.rdb
+|   |   |       test_telemetre_1_2_2.lpc.txt
+|   |   |       test_telemetre_1_2_2.map.ammdb
+|   |   |       test_telemetre_1_2_2.map.bpm
+|   |   |       test_telemetre_1_2_2.map.cdb
+|   |   |       test_telemetre_1_2_2.map.hdb
+|   |   |       test_telemetre_1_2_2.map.kpt
+|   |   |       test_telemetre_1_2_2.map.logdb
+|   |   |       test_telemetre_1_2_2.map.qmsg
+|   |   |       test_telemetre_1_2_2.map.rdb
+|   |   |       test_telemetre_1_2_2.map_bb.cdb
+|   |   |       test_telemetre_1_2_2.map_bb.hdb
+|   |   |       test_telemetre_1_2_2.map_bb.logdb
+|   |   |       test_telemetre_1_2_2.pplq.rdb
+|   |   |       test_telemetre_1_2_2.pre_map.hdb
+|   |   |       test_telemetre_1_2_2.root_partition.map.reg_db.cdb
+|   |   |       test_telemetre_1_2_2.routing.rdb
+|   |   |       test_telemetre_1_2_2.rtlv.hdb
+|   |   |       test_telemetre_1_2_2.rtlv_sg.cdb
+|   |   |       test_telemetre_1_2_2.rtlv_sg_swap.cdb
+|   |   |       test_telemetre_1_2_2.sld_design_entry.sci
+|   |   |       test_telemetre_1_2_2.sld_design_entry_dsc.sci
+|   |   |       test_telemetre_1_2_2.smart_action.txt
+|   |   |       test_telemetre_1_2_2.smp_dump.txt
+|   |   |       test_telemetre_1_2_2.sta.qmsg
+|   |   |       test_telemetre_1_2_2.sta.rdb
+|   |   |       test_telemetre_1_2_2.sta_cmp.7_slow_1200mv_85c.tdb
+|   |   |       test_telemetre_1_2_2.tiscmp.fastest_slow_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.fastest_slow_1200mv_85c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.fast_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.slow_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.slow_1200mv_85c.ddb
+|   |   |       test_telemetre_1_2_2.tis_db_list.ddb
+|   |   |       test_telemetre_1_2_2.tmw_info
+|   |   |       test_telemetre_1_2_2.vpr.ammdb
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ff_0c_fast.hsd
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ii_0c_slow.hsd
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ii_85c_slow.hsd
+|   |   |       test_telemetre_1_2_2_partition_pins.json
+|   |   |       
+|   |   +---incremental_db
+|   |   |   |   README
+|   |   |   |   
+|   |   |   \---compiled_partitions
+|   |   |           test_telemetre_1_2_2.db_info
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.ammdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.dfp
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.logdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.rcfdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.dpi
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.hb_info
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.sig
+|   |   |           test_telemetre_1_2_2.root_partition.map.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.kpt
+|   |   |           test_telemetre_1_2_2.rrp.hdb
+|   |   |           
+|   |   \---output_files
+|   |           test_telemetre_1_2_2.asm.rpt
+|   |           test_telemetre_1_2_2.cdf
+|   |           test_telemetre_1_2_2.done
+|   |           test_telemetre_1_2_2.fit.rpt
+|   |           test_telemetre_1_2_2.fit.smsg
+|   |           test_telemetre_1_2_2.fit.summary
+|   |           test_telemetre_1_2_2.flow.rpt
+|   |           test_telemetre_1_2_2.jdi
+|   |           test_telemetre_1_2_2.map.rpt
+|   |           test_telemetre_1_2_2.map.summary
+|   |           test_telemetre_1_2_2.pin
+|   |           test_telemetre_1_2_2.pof
+|   |           test_telemetre_1_2_2.sld
+|   |           test_telemetre_1_2_2.sof
+|   |           test_telemetre_1_2_2.sta.rpt
+|   |           test_telemetre_1_2_2.sta.summary
+|   |           
+|   \---test_telemetre_1_2_3
+|           .gitignore
+|           avalon_hex6.vhd
+|           Makefile
+|           new_component_hw.tcl
+|           new_component_hw.tcl~
+|           nios2_system.qsys
+|           nios2_system.sopcinfo
+|           pwm_avalon.vhd
+|           pwm_avalon_hw.tcl
+|           test_telemetre.qpf
+|           top_level.qsf
+|           top_level.qsf.bak
+|           top_level.qws
+|           top_level.vhd
+|           top_level.vhd.bak
+|           
++---Rapport
+|       banc_registre.md
+|       banc_registre.svg
+|       CPU.avif
+|       Mise_en_forme_image.pptx
+|       Processeur monocycle 32 bits sur FPGA.png
+|       Rapport_FPGA_S6.docx
+|       Rapport_FPGA_S6.pdf
+|       Valeur_des_commandes.pdf
+|       Valeur_des_commandes.xlsx
+|       
++---simu
+|   |   path_modelsim.bat
+|   |   simuMUL_2_TO_1.do
+|   |   simuTELEMETRE_US_HC_SR04.do
+|   |   tb_mul_2_to_1.vhd
+|   |   tb_telemetre_us_hc_sr04.vhd
+|   |   vsim.wlf
+|   |   
+|   \---work
+|           _info
+|           _lib.qdb
+|           _lib1_111.qdb
+|           _lib1_111.qpg
+|           _lib1_111.qtl
+|           _vmake
+|           
+\---src
+        mul_2_to_1.vhd
+        SevenSeg.vhd
+        telemetre_us_avalon.vhd
+        telemetre_us_hc_sr04.vhd
+        

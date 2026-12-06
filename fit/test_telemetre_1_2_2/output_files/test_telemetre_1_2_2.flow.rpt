@@ -1,5 +1,5 @@
 Flow report for test_telemetre_1_2_2
-Sun Dec 06 14:49:07 2026
+Sun Dec 06 15:02:38 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -40,17 +40,17 @@ refer to the applicable agreement for further details.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +------------------------------------+---------------------------------------------+
-; Flow Status                        ; Successful - Sun Dec 06 14:49:04 2026       ;
+; Flow Status                        ; Successful - Sun Dec 06 15:02:34 2026       ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                      ; test_telemetre_1_2_2                        ;
 ; Top-level Entity Name              ; TOP_LEVEL_TESTE_TELEMETRE_1_2_2_SEG         ;
 ; Family                             ; MAX 10                                      ;
 ; Device                             ; 10M50DAF484C7G                              ;
 ; Timing Models                      ; Final                                       ;
-; Total logic elements               ; 954 / 49,760 ( 2 % )                        ;
-;     Total combinational functions  ; 948 / 49,760 ( 2 % )                        ;
-;     Dedicated logic registers      ; 59 / 49,760 ( < 1 % )                       ;
-; Total registers                    ; 59                                          ;
+; Total logic elements               ; 1,101 / 49,760 ( 2 % )                      ;
+;     Total combinational functions  ; 1,089 / 49,760 ( 2 % )                      ;
+;     Dedicated logic registers      ; 132 / 49,760 ( < 1 % )                      ;
+; Total registers                    ; 132                                         ;
 ; Total pins                         ; 38 / 360 ( 11 % )                           ;
 ; Total virtual pins                 ; 0                                           ;
 ; Total memory bits                  ; 0 / 1,677,312 ( 0 % )                       ;
@@ -66,7 +66,7 @@ refer to the applicable agreement for further details.
 +-------------------+----------------------+
 ; Option            ; Setting              ;
 +-------------------+----------------------+
-; Start date & time ; 12/06/2026 14:48:35  ;
+; Start date & time ; 12/06/2026 15:02:04  ;
 ; Main task         ; Compilation          ;
 ; Revision Name     ; test_telemetre_1_2_2 ;
 +-------------------+----------------------+
@@ -77,7 +77,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+----------------------+-------------------------------------+------------+
 ; Assignment Name                     ; Value                                  ; Default Value        ; Entity Name                         ; Section Id ;
 +-------------------------------------+----------------------------------------+----------------------+-------------------------------------+------------+
-; COMPILER_SIGNATURE_ID               ; 229526259860802.179656491420252        ; --                   ; --                                  ; --         ;
+; COMPILER_SIGNATURE_ID               ; 229526259860802.179656572417784        ; --                   ; --                                  ; --         ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --                   ; --                                  ; --         ;
 ; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --                   ; --                                  ; --         ;
 ; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --                   ; top_level_teste_telemetre_1_2_2_seg ; Top        ;
@@ -95,11 +95,11 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:12     ; 1.0                     ; 4866 MB             ; 00:00:23                           ;
-; Fitter               ; 00:00:13     ; 1.3                     ; 6228 MB             ; 00:00:27                           ;
-; Assembler            ; 00:00:03     ; 1.0                     ; 4677 MB             ; 00:00:03                           ;
-; Timing Analyzer      ; 00:00:02     ; 1.6                     ; 4921 MB             ; 00:00:04                           ;
-; Total                ; 00:00:30     ; --                      ; --                  ; 00:00:57                           ;
+; Analysis & Synthesis ; 00:00:12     ; 1.0                     ; 4860 MB             ; 00:00:23                           ;
+; Fitter               ; 00:00:13     ; 1.3                     ; 6236 MB             ; 00:00:27                           ;
+; Assembler            ; 00:00:03     ; 1.0                     ; 4679 MB             ; 00:00:03                           ;
+; Timing Analyzer      ; 00:00:03     ; 1.7                     ; 4919 MB             ; 00:00:04                           ;
+; Total                ; 00:00:31     ; --                      ; --                  ; 00:00:57                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

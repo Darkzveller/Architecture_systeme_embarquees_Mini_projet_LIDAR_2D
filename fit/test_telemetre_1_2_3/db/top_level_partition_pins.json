@@ -212,6 +212,14 @@
 					"strict" : false
 				},
 				{
+					"name" : "GPIO[1]",
+					"strict" : false
+				},
+				{
+					"name" : "GPIO[3]",
+					"strict" : false
+				},
+				{
 					"name" : "MAX10_CLK1_50",
 					"strict" : false
 				},
@@ -224,11 +232,11 @@
 					"strict" : false
 				},
 				{
-					"name" : "SW[1]",
+					"name" : "KEY[1]",
 					"strict" : false
 				},
 				{
-					"name" : "KEY[1]",
+					"name" : "SW[1]",
 					"strict" : false
 				},
 				{
@@ -240,11 +248,7 @@
 					"strict" : false
 				},
 				{
-					"name" : "SW[4]",
-					"strict" : false
-				},
-				{
-					"name" : "SW[5]",
+					"name" : "SW[8]",
 					"strict" : false
 				},
 				{
@@ -252,15 +256,19 @@
 					"strict" : false
 				},
 				{
-					"name" : "SW[7]",
+					"name" : "SW[5]",
 					"strict" : false
 				},
 				{
-					"name" : "SW[8]",
+					"name" : "SW[4]",
 					"strict" : false
 				},
 				{
 					"name" : "SW[9]",
+					"strict" : false
+				},
+				{
+					"name" : "SW[7]",
 					"strict" : false
 				},
 				{

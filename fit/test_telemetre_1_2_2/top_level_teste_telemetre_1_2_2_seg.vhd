@@ -14,7 +14,7 @@ entity TOP_LEVEL_TESTE_TELEMETRE_1_2_2_SEG is
         DIST_MIN_CM         : natural  := 2;
         DIST_MAX_CM         : positive := 400;
         DUREE_MOYENNE_MS    : positive := 250;
-        FILTRE_ACTIF        : boolean  := false
+        FILTRE_ACTIF        : boolean  := true
     );
     Port (
         CLK     : in  STD_LOGIC;

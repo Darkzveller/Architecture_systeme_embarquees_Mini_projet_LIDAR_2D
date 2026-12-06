@@ -1,5 +1,5 @@
 Timing Analyzer report for test_telemetre_1_2_2
-Sun Dec 06 14:49:08 2026
+Sun Dec 06 15:02:38 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -91,13 +91,14 @@ refer to the applicable agreement for further details.
 ; Number detected on machine ; 12          ;
 ; Maximum allowed            ; 12          ;
 ;                            ;             ;
-; Average used               ; 1.57        ;
+; Average used               ; 1.67        ;
 ; Maximum used               ; 12          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   5.3%      ;
-;     Processors 3-12        ;   5.2%      ;
+;     Processor 2            ;   6.5%      ;
+;     Processor 3            ;   6.2%      ;
+;     Processors 4-12        ;   6.0%      ;
 +----------------------------+-------------+
 
 
@@ -110,13 +111,13 @@ refer to the applicable agreement for further details.
 +------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
 
 
-+-------------------------------------------------+
-; Slow 1200mV 85C Model Fmax Summary              ;
-+-----------+-----------------+------------+------+
-; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
-+-----------+-----------------+------------+------+
-; 23.64 MHz ; 23.64 MHz       ; CLK        ;      ;
-+-----------+-----------------+------------+------+
++------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary             ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 24.3 MHz ; 24.3 MHz        ; CLK        ;      ;
++----------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
 
@@ -125,7 +126,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-------+---------+-------------------+
 ; Clock ; Slack   ; End Point TNS     ;
 +-------+---------+-------------------+
-; CLK   ; -41.298 ; -593.947          ;
+; CLK   ; -40.151 ; -976.971          ;
 +-------+---------+-------------------+
 
 
@@ -155,7 +156,7 @@ No paths to report.
 +-------+--------+----------------------------------+
 ; Clock ; Slack  ; End Point TNS                    ;
 +-------+--------+----------------------------------+
-; CLK   ; -3.000 ; -85.777                          ;
+; CLK   ; -3.000 ; -188.196                         ;
 +-------+--------+----------------------------------+
 
 
@@ -171,7 +172,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +-----------+-----------------+------------+------+
 ; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
 +-----------+-----------------+------------+------+
-; 26.03 MHz ; 26.03 MHz       ; CLK        ;      ;
+; 26.76 MHz ; 26.76 MHz       ; CLK        ;      ;
 +-----------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -181,7 +182,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-------+---------+------------------+
 ; Clock ; Slack   ; End Point TNS    ;
 +-------+---------+------------------+
-; CLK   ; -37.416 ; -537.254         ;
+; CLK   ; -36.368 ; -884.203         ;
 +-------+---------+------------------+
 
 
@@ -190,7 +191,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-------+-------+-------------------+
 ; Clock ; Slack ; End Point TNS     ;
 +-------+-------+-------------------+
-; CLK   ; 0.306 ; 0.000             ;
+; CLK   ; 0.305 ; 0.000             ;
 +-------+-------+-------------------+
 
 
@@ -211,7 +212,7 @@ No paths to report.
 +-------+--------+---------------------------------+
 ; Clock ; Slack  ; End Point TNS                   ;
 +-------+--------+---------------------------------+
-; CLK   ; -3.000 ; -85.777                         ;
+; CLK   ; -3.000 ; -188.196                        ;
 +-------+--------+---------------------------------+
 
 
@@ -227,7 +228,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +-------+---------+------------------+
 ; Clock ; Slack   ; End Point TNS    ;
 +-------+---------+------------------+
-; CLK   ; -16.450 ; -219.163         ;
+; CLK   ; -16.075 ; -347.596         ;
 +-------+---------+------------------+
 
 
@@ -236,7 +237,7 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +-------+-------+-------------------+
 ; Clock ; Slack ; End Point TNS     ;
 +-------+-------+-------------------+
-; CLK   ; 0.148 ; 0.000             ;
+; CLK   ; 0.147 ; 0.000             ;
 +-------+-------+-------------------+
 
 
@@ -257,7 +258,7 @@ No paths to report.
 +-------+--------+---------------------------------+
 ; Clock ; Slack  ; End Point TNS                   ;
 +-------+--------+---------------------------------+
-; CLK   ; -3.000 ; -72.397                         ;
+; CLK   ; -3.000 ; -157.660                        ;
 +-------+--------+---------------------------------+
 
 
@@ -273,10 +274,10 @@ Design MTBF is not calculated because the design doesn't meet its timing require
 +------------------+----------+-------+----------+---------+---------------------+
 ; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack ; -41.298  ; 0.148 ; N/A      ; N/A     ; -3.000              ;
-;  CLK             ; -41.298  ; 0.148 ; N/A      ; N/A     ; -3.000              ;
-; Design-wide TNS  ; -593.947 ; 0.0   ; 0.0      ; 0.0     ; -85.777             ;
-;  CLK             ; -593.947 ; 0.000 ; N/A      ; N/A     ; -85.777             ;
+; Worst-case Slack ; -40.151  ; 0.147 ; N/A      ; N/A     ; -3.000              ;
+;  CLK             ; -40.151  ; 0.147 ; N/A      ; N/A     ; -3.000              ;
+; Design-wide TNS  ; -976.971 ; 0.0   ; 0.0      ; 0.0     ; -188.196            ;
+;  CLK             ; -976.971 ; 0.000 ; N/A      ; N/A     ; -188.196            ;
 +------------------+----------+-------+----------+---------+---------------------+
 
 
@@ -514,7 +515,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; Illegal Clocks                  ; 0     ; 0    ;
 ; Unconstrained Clocks            ; 0     ; 0    ;
 ; Unconstrained Input Ports       ; 2     ; 2    ;
-; Unconstrained Input Port Paths  ; 60    ; 60   ;
+; Unconstrained Input Port Paths  ; 133   ; 133  ;
 ; Unconstrained Output Ports      ; 32    ; 32   ;
 ; Unconstrained Output Port Paths ; 200   ; 200  ;
 +---------------------------------+-------+------+
@@ -635,7 +636,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Sun Dec 06 14:49:05 2026
+    Info: Processing started: Sun Dec 06 15:02:35 2026
 Info: Command: quartus_sta test_telemetre_1_2_2 -c test_telemetre_1_2_2
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
@@ -652,10 +653,10 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1200mV 85C Model
 Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -41.298
+Info (332146): Worst-case setup slack is -40.151
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):   -41.298            -593.947 CLK 
+    Info (332119):   -40.151            -976.971 CLK 
 Info (332146): Worst-case hold slack is 0.341
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
@@ -665,7 +666,7 @@ Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -3.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.000             -85.777 CLK 
+    Info (332119):    -3.000            -188.196 CLK 
 Info (332114): Report Metastability: Found 1 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Slow 1200mV 0C Model
@@ -673,46 +674,46 @@ Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -37.416
+Info (332146): Worst-case setup slack is -36.368
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):   -37.416            -537.254 CLK 
-Info (332146): Worst-case hold slack is 0.306
+    Info (332119):   -36.368            -884.203 CLK 
+Info (332146): Worst-case hold slack is 0.305
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.306               0.000 CLK 
+    Info (332119):     0.305               0.000 CLK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -3.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.000             -85.777 CLK 
+    Info (332119):    -3.000            -188.196 CLK 
 Info (332114): Report Metastability: Found 1 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info: Analyzing Fast 1200mV 0C Model
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
-Info (332146): Worst-case setup slack is -16.450
+Info (332146): Worst-case setup slack is -16.075
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):   -16.450            -219.163 CLK 
-Info (332146): Worst-case hold slack is 0.148
+    Info (332119):   -16.075            -347.596 CLK 
+Info (332146): Worst-case hold slack is 0.147
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.148               0.000 CLK 
+    Info (332119):     0.147               0.000 CLK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is -3.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -3.000             -72.397 CLK 
+    Info (332119):    -3.000            -157.660 CLK 
 Info (332114): Report Metastability: Found 1 synchronizer chains.
     Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 5 warnings
-    Info: Peak virtual memory: 4921 megabytes
-    Info: Processing ended: Sun Dec 06 14:49:08 2026
+    Info: Peak virtual memory: 4919 megabytes
+    Info: Processing ended: Sun Dec 06 15:02:38 2026
     Info: Elapsed time: 00:00:03
     Info: Total CPU time (on all processors): 00:00:04
 

@@ -1,5 +1,5 @@
 Assembler report for top_level
-Wed Nov 25 17:03:34 2026
+Sun Dec 06 16:56:52 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -11,7 +11,7 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
   3. Assembler Settings
   4. Assembler Encrypted IP Cores Summary
   5. Assembler Generated Files
-  6. Assembler Device Options: C:/Users/elkat/Documents/Github/TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne/output_files/top_level.sof
+  6. Assembler Device Options: C:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/fit/test_telemetre_1_2_3/output_files/top_level.sof
   7. Assembler Messages
 
 
@@ -38,7 +38,7 @@ refer to the applicable agreement for further details.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Wed Nov 25 17:03:34 2026 ;
+; Assembler Status      ; Successful - Sun Dec 06 16:56:52 2026 ;
 ; Revision Name         ; top_level                             ;
 ; Top-level Entity Name ; top_level                             ;
 ; Family                ; MAX 10                                ;
@@ -63,23 +63,23 @@ refer to the applicable agreement for further details.
 +--------+------------------------+--------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------+
-; Assembler Generated Files                                                                                                ;
-+--------------------------------------------------------------------------------------------------------------------------+
-; File Name                                                                                                                ;
-+--------------------------------------------------------------------------------------------------------------------------+
-; C:/Users/elkat/Documents/Github/TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne/output_files/top_level.sof ;
-+--------------------------------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Assembler Generated Files                                                                                                                ;
++------------------------------------------------------------------------------------------------------------------------------------------+
+; File Name                                                                                                                                ;
++------------------------------------------------------------------------------------------------------------------------------------------+
+; C:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/fit/test_telemetre_1_2_3/output_files/top_level.sof ;
++------------------------------------------------------------------------------------------------------------------------------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------+
-; Assembler Device Options: C:/Users/elkat/Documents/Github/TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne/output_files/top_level.sof ;
-+----------------+-----------------------------------------------------------------------------------------------------------------------------------+
-; Option         ; Setting                                                                                                                           ;
-+----------------+-----------------------------------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x00463F12                                                                                                                        ;
-; Checksum       ; 0x00463F12                                                                                                                        ;
-+----------------+-----------------------------------------------------------------------------------------------------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Assembler Device Options: C:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/fit/test_telemetre_1_2_3/output_files/top_level.sof ;
++----------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Option         ; Setting                                                                                                                                           ;
++----------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+; JTAG usercode  ; 0x00480DEA                                                                                                                                        ;
+; Checksum       ; 0x00480DEA                                                                                                                                        ;
++----------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -88,15 +88,15 @@ refer to the applicable agreement for further details.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Wed Nov 25 17:03:31 2026
-Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off TP_2_Architecture_des_systemes_embarquees -c top_level
+    Info: Processing started: Sun Dec 06 16:56:49 2026
+Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off test_telemetre_1_2_3 -c top_level
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4694 megabytes
-    Info: Processing ended: Wed Nov 25 17:03:34 2026
-    Info: Elapsed time: 00:00:03
-    Info: Total CPU time (on all processors): 00:00:03
+    Info: Peak virtual memory: 4702 megabytes
+    Info: Processing ended: Sun Dec 06 16:56:53 2026
+    Info: Elapsed time: 00:00:04
+    Info: Total CPU time (on all processors): 00:00:04
 
 

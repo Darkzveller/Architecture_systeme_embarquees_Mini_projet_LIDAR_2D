@@ -4,7 +4,7 @@
  * Machine generated for CPU 'nios2_gen2_0' in SOPC Builder design 'nios2_system'
  * SOPC Builder design path: ../../nios2_system.sopcinfo
  *
- * Generated: Wed Nov 25 16:58:59 CET 2026
+ * Generated: Sun Dec 06 16:57:17 CET 2026
  */
 
 /*
@@ -140,7 +140,7 @@
 #define __ALTERA_AVALON_TIMER
 #define __ALTERA_NIOS2_GEN2
 #define __AVALON_HEX6
-#define __PWM_AVALON
+#define __TELEMETRE_US_AVALON
 
 
 /*
@@ -168,33 +168,6 @@
 #define KEY_RESET_VALUE 0
 #define KEY_SPAN 16
 #define KEY_TYPE "altera_avalon_pio"
-
-
-/*
- * LED configuration
- *
- */
-
-#define ALT_MODULE_CLASS_LED altera_avalon_pio
-#define LED_BASE 0x41080
-#define LED_BIT_CLEARING_EDGE_REGISTER 0
-#define LED_BIT_MODIFYING_OUTPUT_REGISTER 0
-#define LED_CAPTURE 0
-#define LED_DATA_WIDTH 10
-#define LED_DO_TEST_BENCH_WIRING 0
-#define LED_DRIVEN_SIM_VALUE 0
-#define LED_EDGE_TYPE "NONE"
-#define LED_FREQ 50000000
-#define LED_HAS_IN 0
-#define LED_HAS_OUT 1
-#define LED_HAS_TRI 0
-#define LED_IRQ -1
-#define LED_IRQ_INTERRUPT_CONTROLLER_ID -1
-#define LED_IRQ_TYPE "NONE"
-#define LED_NAME "/dev/LED"
-#define LED_RESET_VALUE 0
-#define LED_SPAN 16
-#define LED_TYPE "altera_avalon_pio"
 
 
 /*
@@ -319,20 +292,6 @@
 
 
 /*
- * pwm0 configuration
- *
- */
-
-#define ALT_MODULE_CLASS_pwm0 pwm_avalon
-#define PWM0_BASE 0x41090
-#define PWM0_IRQ -1
-#define PWM0_IRQ_INTERRUPT_CONTROLLER_ID -1
-#define PWM0_NAME "/dev/pwm0"
-#define PWM0_SPAN 8
-#define PWM0_TYPE "pwm_avalon"
-
-
-/*
  * sevenseg_ctrl configuration
  *
  */
@@ -358,8 +317,22 @@
 #define SYSID_QSYS_0_IRQ_INTERRUPT_CONTROLLER_ID -1
 #define SYSID_QSYS_0_NAME "/dev/sysid_qsys_0"
 #define SYSID_QSYS_0_SPAN 8
-#define SYSID_QSYS_0_TIMESTAMP 1795622232
+#define SYSID_QSYS_0_TIMESTAMP 1796572523
 #define SYSID_QSYS_0_TYPE "altera_avalon_sysid_qsys"
+
+
+/*
+ * telemetre_us_avalon_0 configuration
+ *
+ */
+
+#define ALT_MODULE_CLASS_telemetre_us_avalon_0 telemetre_us_avalon
+#define TELEMETRE_US_AVALON_0_BASE 0x410a8
+#define TELEMETRE_US_AVALON_0_IRQ -1
+#define TELEMETRE_US_AVALON_0_IRQ_INTERRUPT_CONTROLLER_ID -1
+#define TELEMETRE_US_AVALON_0_NAME "/dev/telemetre_us_avalon_0"
+#define TELEMETRE_US_AVALON_0_SPAN 4
+#define TELEMETRE_US_AVALON_0_TYPE "telemetre_us_avalon"
 
 
 /*

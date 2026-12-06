@@ -1,0 +1,15 @@
+
+State Machine - |top_level|nios2_system:U0|TELEMETRE_US_AVALON:telemetre_us_avalon_0|TELEMETRE_US_HC_SR04:U_TELEMETRE|ETAT
+Name ETAT.ATTENTE_ECHO ETAT.MESURE_ECHO ETAT.ATTENTE_PERIODE 
+ETAT.ATTENTE_PERIODE 0 0 0 
+ETAT.MESURE_ECHO 0 1 1 
+ETAT.ATTENTE_ECHO 1 0 1 
+
+State Machine - |top_level|nios2_system:U0|nios2_system_nios2_gen2_0:nios2_gen2_0|nios2_system_nios2_gen2_0_cpu:cpu|nios2_system_nios2_gen2_0_cpu_nios2_oci:the_nios2_system_nios2_gen2_0_cpu_nios2_oci|nios2_system_nios2_gen2_0_cpu_debug_slave_wrapper:the_nios2_system_nios2_gen2_0_cpu_debug_slave_wrapper|nios2_system_nios2_gen2_0_cpu_debug_slave_tck:the_nios2_system_nios2_gen2_0_cpu_debug_slave_tck|DRsize
+Name DRsize.101 DRsize.100 DRsize.011 DRsize.010 DRsize.001 DRsize.000 
+DRsize.000 0 0 0 0 0 0 
+DRsize.001 0 0 0 0 1 1 
+DRsize.010 0 0 0 1 0 1 
+DRsize.011 0 0 1 0 0 1 
+DRsize.100 0 1 0 0 0 1 
+DRsize.101 1 0 0 0 0 1 
