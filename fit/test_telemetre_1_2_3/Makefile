@@ -19,7 +19,7 @@ SHELL := cmd.exe
 
 # Les valeurs fournies par l'utilisateur passent par l'environnement, pas par
 # une ligne de commande imbriquee (les chemins peuvent contenir des espaces).
-PASS_VARS := PROJECT REVISION QSYS SOPC SOF OUT_DIR SOFTWARE_DIR APP BSP ELF CABLE JTAG_UART BSP_OPTIONS REQUIRED_MACRO QUARTUS_ROOT NIOS_EDS_ROOT
+PASS_VARS := PROJECT REVISION QSYS SOPC SOF OUT_DIR SOFTWARE_DIR APP BSP ELF CABLE JTAG_UART BSP_OPTIONS REQUIRED_MACRO QUARTUS_ROOT NIOS_EDS_ROOT SBT_MAKE TERMINAL_OPTIONS
 $(foreach v,$(PASS_VARS),$(if $(filter undefined,$(origin $(v))),,$(eval export $(v))))
 
 WINDOWS_TARGETS := info check check-hardware check-software check-project check-bsp-config check-bsp check-console jtag hardware bsp peripherals verify build program download download-elf terminal run full clean
@@ -43,8 +43,9 @@ help:
 	@echo Variables optionnelles : PROJECT REVISION QSYS APP BSP CABLE NIOS_EDS_ROOT QUARTUS_ROOT
 
 # Quartus 18.1 : Nios II Command Shell.bat accepte une commande a executer.
-# Utiliser /usr/bin/make garantit que l'on n'appelle pas a nouveau le make
-# Windows. Le code de retour est transmis a PowerShell et au make appelant.
+# /usr/bin/make execute uniquement ce Makefile Bash. Les Makefile generes
+# APP/BSP utilisent SBT_MAKE (make natif fourni avec Nios II, voir ci-dessous).
+# Le code de retour est transmis a PowerShell et au make appelant.
 # La variable NIOS_INTERNAL est uniquement un garde-fou contre la recursion.
 $(WINDOWS_TARGETS):
 	@powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$$ErrorActionPreference='Stop'; function ToWin([string]$$p) { if ($$p -match '^/cygdrive/([a-zA-Z])/(.*)$$') { return ($$Matches[1] + ':/' + $$Matches[2]) }; return $$p }; $$dirs=@(); if ($$env:NIOS_EDS_ROOT) { $$dirs+= (ToWin $$env:NIOS_EDS_ROOT) }; if ($$env:QUARTUS_ROOT) { $$dirs+= (Join-Path (Split-Path (ToWin $$env:QUARTUS_ROOT) -Parent) 'nios2eds') }; if ($$env:QUARTUS_ROOTDIR) { $$dirs+= (Join-Path (Split-Path (ToWin $$env:QUARTUS_ROOTDIR) -Parent) 'nios2eds') }; $$tool=Get-Command quartus_sh.exe -ErrorAction SilentlyContinue; if ($$tool) { $$dirs+= (Join-Path (Split-Path (Split-Path (Split-Path $$tool.Source -Parent) -Parent) -Parent) 'nios2eds') }; foreach ($$drive in (Get-PSDrive -PSProvider FileSystem)) { foreach ($$family in @('intelFPGA_lite','intelFPGA','altera_lite','altera')) { foreach ($$version in @('18.1','18.1std','18.1lite')) { $$dirs+= (Join-Path $$drive.Root ($$family+'/'+$$version+'/nios2eds')) } } }; $$launcher=$$null; foreach ($$dir in $$dirs) { if (-not $$dir) { continue }; $$candidate=Join-Path $$dir 'Nios II Command Shell.bat'; if (Test-Path -LiteralPath $$candidate -PathType Leaf) { $$launcher=(Get-Item -LiteralPath $$candidate).FullName; break } }; if (-not $$launcher) { throw 'Nios II EDS 18.1 introuvable. Indiquer NIOS_EDS_ROOT=C:/intelFPGA_lite/18.1/nios2eds' }; $$quartus=Join-Path (Split-Path (Split-Path $$launcher -Parent) -Parent) 'quartus'; if ($$env:QUARTUS_ROOT) { $$quartus=ToWin $$env:QUARTUS_ROOT }; $$quartus=$$quartus.Replace([char]92,[char]47); if ($$quartus -match '^([a-zA-Z]):/(.*)$$') { $$env:QUARTUS_ROOT='/cygdrive/'+$$Matches[1].ToLowerInvariant()+'/'+$$Matches[2] } else { $$env:QUARTUS_ROOT=$$quartus }; foreach ($$name in @('MAKEFLAGS','MFLAGS','MAKEOVERRIDES','MAKELEVEL','MAKE_TERMOUT','MAKE_TERMERR')) { Remove-Item -LiteralPath ('Env:' + $$name) -ErrorAction SilentlyContinue }; Write-Host ('[Nios II] '+$$launcher); & $$launcher '/usr/bin/make' '-f' '$(notdir $(firstword $(MAKEFILE_LIST)))' '$@' 'NIOS_INTERNAL=1'; exit $$LASTEXITCODE"
@@ -58,6 +59,13 @@ QUARTUS_ROOT ?= $(if $(wildcard /cygdrive/c/intelFPGA_lite/18.1/quartus),/cygdri
 ifneq ($(strip $(QUARTUS_ROOT)),)
 export PATH := $(QUARTUS_ROOT)/bin64:$(QUARTUS_ROOT)/bin:$(QUARTUS_ROOT)/sopc_builder/bin:$(PATH)
 endif
+
+# Les Makefile generes par Nios II 18.1 utilisent des chemins C:/... dans
+# leurs regles. Le make Cygwin les interprete comme des regles statiques
+# et echoue avec "target pattern contains no '%'", meme pour clean.
+# Le shell Nios II place son make natif 3.81 en tete du PATH : l'utiliser
+# pour APP/BSP et conserver $(MAKE) pour les appels a ce Makefile Bash.
+SBT_MAKE ?= $(if $(filter Windows_NT,$(OS)),$(shell command -v make),$(MAKE))
 
 # Ne jamais choisir arbitrairement si plusieurs candidats existent.
 unique = $(if $(filter 1,$(words $(1))),$(1))
@@ -89,6 +97,8 @@ BSP ?= $(if $(BSP_CANDIDATES),$(call unique,$(BSP_CANDIDATES)),$(SOFTWARE_DIR)/t
 # ELF facultatif : sinon recherche apres la compilation.
 ELF ?=
 CABLE ?= USB-Blaster [USB-0]
+# Exemple : make run TERMINAL_OPTIONS=--quit-after=5 pour une session bornee.
+TERMINAL_OPTIONS ?=
 # Optionnel : imposer une UART particuliere. Sinon choix automatique SBT.
 JTAG_UART ?=
 BSP_OPTIONS ?=
@@ -117,6 +127,7 @@ help:
 
 info:
 	@printf '%-16s %s\n' 'PROJECT' '$(PROJECT)' 'REVISION' '$(REVISION)' 'QSF' '$(QSF)' 'QSYS' '$(QSYS)' 'SOPC' '$(SOPC)' 'SOF' '$(SOF)' 'APP' '$(APP)' 'BSP' '$(BSP)'
+	@printf '%-16s %s\n' 'MAKE pilote' '$(MAKE)' 'MAKE APP/BSP' '$(SBT_MAKE)'
 	@printf '%-16s %s\n' 'QPF candidats' '$(QPF_FILES)' 'QSYS candidats' '$(QSYS_FILES)' 'APP candidats' '$(APP_CANDIDATES)' 'BSP candidats' '$(BSP_CANDIDATES)'
 
 check-project:
@@ -136,6 +147,7 @@ check-bsp-config:
 check-software: check-bsp-config
 	@test -n "$(APP)" && { test -f "$(APP)/Makefile" || test -f "$(APP)/makefile" || test -f "$(APP)/GNUmakefile"; } || { echo 'Application absente/ambigue : make info, creer le projet SBT ou indiquer APP=chemin'; exit 1; }
 	@command -v nios2-elf-gcc >/dev/null || { echo 'Outil absent: nios2-elf-gcc'; exit 1; }
+	@command -v "$(SBT_MAKE)" >/dev/null || { echo 'Make Nios II absent : verifier SBT_MAKE et NIOS_EDS_ROOT'; exit 1; }
 	@echo 'Configuration logicielle OK.'
 
 check: check-hardware check-software
@@ -153,7 +165,7 @@ bsp: check-bsp-config
 	@test -s "$(BSP)/system.h" || { echo 'system.h absent apres generation'; exit 1; }
 
 check-bsp: check-bsp-config
-	@if test ! -s "$(BSP)/system.h" || test ! -s "$(BSP)/settings.bsp" || test "$(SOPC)" -nt "$(BSP)/system.h"; then echo 'BSP absent ou plus ancien que le SOPCINFO : actualisation'; $(MAKE) bsp || exit $$?; if test -n "$(APP)" && { test -f "$(APP)/Makefile" || test -f "$(APP)/makefile" || test -f "$(APP)/GNUmakefile"; }; then $(MAKE) -C "$(APP)" clean || exit $$?; fi; fi
+	@if test ! -s "$(BSP)/system.h" || test ! -s "$(BSP)/settings.bsp" || test "$(SOPC)" -nt "$(BSP)/system.h"; then echo 'BSP absent ou plus ancien que le SOPCINFO : actualisation'; $(MAKE) bsp || exit $$?; if test -n "$(APP)" && { test -f "$(APP)/Makefile" || test -f "$(APP)/makefile" || test -f "$(APP)/GNUmakefile"; }; then "$(SBT_MAKE)" -C "$(APP)" clean || exit $$?; fi; fi
 	@test -s "$(BSP)/system.h" || { echo 'system.h absent : make bsp'; exit 1; }
 	@set -e; for macro in $(REQUIRED_MACRO); do grep -Eq "^#define[[:space:]]+$$macro[[:space:]]+" "$(BSP)/system.h" || { echo "Peripherique requis absent: $$macro"; exit 1; }; done
 
@@ -162,13 +174,13 @@ peripherals: check-bsp
 	@awk '$$1=="#define" && $$2 ~ /_BASE$$/ {printf "  %-45s %s\n",$$2,$$3}' "$(BSP)/system.h"
 
 build: check-software check-bsp
-	$(MAKE) -C "$(APP)" all
+	"$(SBT_MAKE)" -C "$(APP)" all
 	@set -e; if test -n "$(ELF)"; then test -s "$(ELF)" || { echo 'ELF absent : verifier ELF'; exit 1; }; else shopt -s nullglob; files=("$(APP)"/*.elf); if test "$${#files[@]}" -ne 1 || test ! -s "$${files[0]}"; then echo 'ELF absent/ambigu : indiquer ELF=chemin'; exit 1; fi; printf 'ELF : %s\n' "$${files[0]}"; fi
 
 # La compilation est la verification de reference : elle tient compte des
 # includes, macros, conditions #if et symboles effectivement utilises.
 verify: check-software peripherals
-	$(MAKE) -C "$(APP)" clean
+	"$(SBT_MAKE)" -C "$(APP)" clean
 	$(MAKE) build
 	@echo 'Compilation C OK : references et symboles resolus par le compilateur/linker.'
 
@@ -184,7 +196,7 @@ program: jtag
 # Conserver la cible SBT et les verifications System ID / timestamp.
 download-elf: check-software jtag
 	@command -v nios2-download >/dev/null || { echo 'nios2-download absent'; exit 1; }
-	$(MAKE) -C "$(APP)" download-elf
+	"$(SBT_MAKE)" -C "$(APP)" download-elf DOWNLOAD_CABLE="$(CABLE)"
 
 download: build
 	$(MAKE) download-elf
@@ -194,7 +206,7 @@ check-console: check-bsp
 
 terminal: check-console jtag
 	@command -v nios2-terminal >/dev/null || { echo 'nios2-terminal absent'; exit 1; }
-	nios2-terminal
+	nios2-terminal --cable "$(CABLE)" $(TERMINAL_OPTIONS)
 
 run: download
 	$(MAKE) terminal
@@ -207,7 +219,7 @@ full: hardware bsp
 	$(MAKE) terminal
 
 clean: check-software
-	$(MAKE) -C "$(APP)" clean
-	@if test -f "$(BSP)/Makefile" || test -f "$(BSP)/makefile" || test -f "$(BSP)/GNUmakefile"; then $(MAKE) -C "$(BSP)" clean; fi
+	"$(SBT_MAKE)" -C "$(APP)" clean
+	@if test -f "$(BSP)/Makefile" || test -f "$(BSP)/makefile" || test -f "$(BSP)/GNUmakefile"; then "$(SBT_MAKE)" -C "$(BSP)" clean; fi
 
 endif # WINDOWS_FRONTEND

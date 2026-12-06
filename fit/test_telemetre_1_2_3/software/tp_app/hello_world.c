@@ -1,136 +1,192 @@
-/*
- * "Hello World" example.
- *
- * This example prints 'Hello from Nios II' to the STDOUT stream. It runs on
- * the Nios II 'standard', 'full_featured', 'fast', and 'low_cost' example
- * designs. It runs with or without the MicroC/OS-II RTOS and requires a STDOUT
- * device in your system's hardware.
- * The memory footprint of this hosted application is ~69 kbytes by default
- * using the standard reference design.
- *
- * For a reduced footprint version of this template, and an explanation of how
- * to reduce the memory footprint for a given application, see the
- * "small_hello_world" template.
- *
- */
-
-// #include <stdio.h>
-
-// int main()
-// {
-//   printf("pipi!\n");
-
-//   return 0;
-// }
-//************************************** PARTIE 1.4   **************************************
-// #include <stdio.h>
-// #include <stdlib.h>
-// #include "avalon_pwm_regs.h"
-// #include "system.h"
-// int main()
-// {
-//   int rx_char;
-//   printf("Application - PWM\n");
-//   printf("\nEnter intensity LED between 1 and 4 (0 to exit)\n");
-//   pwm_write_period(PWM0_BASE, 0xFF);
-//   pwm_write_duty(PWM0_BASE, 0xFF);
-//   while (1)
-//   {
-//     rx_char = getc(stdin);
-//     switch (rx_char)
-//     {
-//     case '4':
-//       pwm_write_duty(PWM0_BASE, 0xFF);
-//       printf("Intensity level 4\n");
-//       break;
-//     case '3':
-//       pwm_write_duty(PWM0_BASE, 0x80);
-//       printf("Intensity level 3\n");
-//       break;
-//     case '2':
-//       pwm_write_duty(PWM0_BASE, 0x30);
-//       printf("Intensity level 2\n");
-//       break;
-//     case '1':
-//       pwm_write_duty(PWM0_BASE, 0x10);
-//       printf("Intensity level 1\n");
-//       break;
-//     case '0':
-//       printf("\nBye bye ...\n");
-//       return 0;
-//       break;
-//     default:
-//       printf("Enter intensity LED between 1 and 4\n");
-//       break;
-//     }
-//   }
-//   return 0;
-// }
-
-//************************************** PARTIE 1.5   **************************************
-
-// #include <stdio.h>
-// #include <stdint.h>
-// #include <unistd.h>
-// #include "avalon_pwm_regs.h"
-// #include "system.h"
-
-// #define PERIOD 249999
-// #define STEP   2500
-// #define TEMPO  5000
-
-// int main(void)
-// {
-//     printf("Application - HeartBeat\n");
-
-//     // Configuration de la frequence PWM a 200 Hz
-//     pwm_write_period(PWM0_BASE, PERIOD);
-
-//     while (1)
-//     {
-//         // Augmentation progressive de l'intensite
-//         for (int duty = 0; duty < PERIOD + 1; duty += STEP)
-//         {
-//             pwm_write_duty(PWM0_BASE, duty);
-//             usleep(TEMPO);
-//         }
-
-//         // Diminution progressive de l'intensite
-//         for (int duty = PERIOD + 1; duty > 0; duty -= STEP)
-//         {
-//             pwm_write_duty(PWM0_BASE, duty);
-//             usleep(TEMPO);
-//         }
-//     }
-
-//     return 0;
-// }
-
-//************************************** PARTIE 2   **************************************
-
+#include <stdio.h>
 #include <stdint.h>
+#include <unistd.h>
+
 #include "system.h"
-static inline void mmio_write32(uint32_t addr, uint32_t data)
+#include "io.h"
+#include "altera_avalon_pio_regs.h"
+
+#define DIST_MIN_CM       2
+#define DIST_MAX_CM       400
+#define DISTANCE_INVALIDE 1023
+
+#define NB_MESURES        4
+#define PERIODE_US        60000
+
+// Tableau contenant les dernieres mesures
+static uint32_t mesures[NB_MESURES];
+static uint32_t indice = 0;
+
+
+// Verification de la validite d'une distance
+int distance_valide(uint32_t distance)
 {
-  *(volatile uint32_t *)addr = data;
+    return (distance >= DIST_MIN_CM &&
+            distance <= DIST_MAX_CM);
 }
-static inline void hex6_write_digit(int idx, uint8_t nibble)
+
+
+// Reinitialisation du filtre
+void reset_filtre(void)
 {
-  /* idx = 0..5 ; nibble = 0..15 */
-  mmio_write32(SEVENSEG_CTRL_BASE + (uint32_t)(idx * 4u), (uint32_t)(nibble &
-                                                                     0x0Fu));
+    int i;
+
+    for (i = 0; i < NB_MESURES; i++)
+    {
+        mesures[i] = DISTANCE_INVALIDE;
+    }
+
+    indice = 0;
 }
+
+
+// Filtre a moyenne glissante
+uint32_t filtrer_distance(uint32_t distance)
+{
+    uint32_t somme = 0;
+    uint32_t compteur = 0;
+    int i;
+
+    // Enregistrement de la nouvelle mesure
+    mesures[indice] = distance;
+
+    indice = (indice + 1) % NB_MESURES;
+
+    // Moyenne des mesures valides uniquement
+    for (i = 0; i < NB_MESURES; i++)
+    {
+        if (distance_valide(mesures[i]))
+        {
+            somme += mesures[i];
+            compteur++;
+        }
+    }
+
+    if (compteur == 0)
+    {
+        return DISTANCE_INVALIDE;
+    }
+
+    // Moyenne avec arrondi
+    return (somme + compteur / 2) / compteur;
+}
+
+
+// Affichage decimal de la distance
+void afficher_distance(uint32_t distance)
+{
+    uint32_t unites;
+    uint32_t dizaines;
+    uint32_t centaines;
+
+    if (!distance_valide(distance))
+    {
+        // Affichage FFF si mesure invalide
+        IOWR(SEVENSEG_CTRL_BASE, 0, 0xF);
+        IOWR(SEVENSEG_CTRL_BASE, 1, 0xF);
+        IOWR(SEVENSEG_CTRL_BASE, 2, 0xF);
+    }
+    else
+    {
+        unites    = distance % 10;
+        dizaines  = (distance / 10) % 10;
+        centaines = (distance / 100) % 10;
+
+        IOWR(SEVENSEG_CTRL_BASE, 0, unites);
+        IOWR(SEVENSEG_CTRL_BASE, 1, dizaines);
+        IOWR(SEVENSEG_CTRL_BASE, 2, centaines);
+    }
+
+    // Afficheurs non utilises
+    IOWR(SEVENSEG_CTRL_BASE, 3, 0);
+    IOWR(SEVENSEG_CTRL_BASE, 4, 0);
+    IOWR(SEVENSEG_CTRL_BASE, 5, 0);
+}
+
+
 int main(void)
 {
-  /* Afficher "CAFE01" sur HEX5..HEX0 */
-  hex6_write_digit(5, 0xC); /* C */
-  hex6_write_digit(4, 0xA); /* A */
-  hex6_write_digit(3, 0xF); /* F */
-  hex6_write_digit(2, 0xE); /* E */
-  hex6_write_digit(1, 0x0); /* 0 */
-  hex6_write_digit(0, 0x1); /* 1 */
-  while (1)
-  { /* boucle infinie */
-  }
-  return 0;
+    uint32_t distance_brute;
+    uint32_t distance_affichee;
+
+    uint32_t filtre_actif;
+    uint32_t ancien_etat_filtre = 0;
+
+    uint32_t compteur_terminal = 0;
+
+    reset_filtre();
+
+    printf("=== MINI PROJET RADAR 2D ===\n");
+    printf("SW0 = 0 : filtre desactive\n");
+    printf("SW0 = 1 : filtre active\n\n");
+
+    while (1)
+    {
+        // Lecture du switch SW0
+        filtre_actif =
+            IORD_ALTERA_AVALON_PIO_DATA(SW_BASE) & 0x01;
+
+        // Detection d'un changement de mode
+        if (filtre_actif != ancien_etat_filtre)
+        {
+            reset_filtre();
+
+            if (filtre_actif)
+            {
+                printf("Filtre active\n");
+            }
+            else
+            {
+                printf("Filtre desactive\n");
+            }
+
+            ancien_etat_filtre = filtre_actif;
+        }
+
+        // Lecture de la distance via Avalon
+        distance_brute =
+            IORD(TELEMETRE_US_AVALON_0_BASE, 0);
+
+        // Selection du mode de fonctionnement
+        if (filtre_actif)
+        {
+            distance_affichee =
+                filtrer_distance(distance_brute);
+        }
+        else
+        {
+            distance_affichee = distance_brute;
+        }
+
+        // Mise a jour des afficheurs
+        afficher_distance(distance_affichee);
+
+        // Affichage terminal toutes les 4 iterations
+        compteur_terminal++;
+
+        if (compteur_terminal >= 4)
+        {
+            printf("Brute : %lu cm | ",
+                   (unsigned long)distance_brute);
+
+            if (distance_valide(distance_affichee))
+            {
+                printf("Affichee : %lu cm | ",
+                       (unsigned long)distance_affichee);
+            }
+            else
+            {
+                printf("Mesure invalide | ");
+            }
+
+            printf("Filtre : %s\n",
+                   filtre_actif ? "ON" : "OFF");
+
+            compteur_terminal = 0;
+        }
+
+        usleep(PERIODE_US);
+    }
+
+    return 0;
 }
