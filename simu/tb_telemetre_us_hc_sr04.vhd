@@ -7,8 +7,24 @@ end TB_TELEMETRE_US_HC_SR04;
 
 architecture Behavioral of TB_TELEMETRE_US_HC_SR04 is
 
-    -- Constante pour l'horloge de 50 MHz
-    constant T_CLK : time := 20 ns;
+    -- Parametres du capteur et de l'horloge
+    constant F_CLK_KHZ         : positive := 50_000;
+    constant DUREE_TRIG_US     : positive := 10;
+    constant PERIODE_MESURE_MS : positive := 60;
+    constant DUREE_INVALIDE_MS : positive := 40;
+    constant VITESSE_SON       : positive := 340;
+    constant DIST_MIN_CM       : natural  := 2;
+    constant DIST_MAX_CM       : positive := 400;
+
+    constant T_CLK : time := 1 ms / F_CLK_KHZ;
+    constant HORS_PLAGE : integer := 2**10 - 1;
+    constant DELAI_ECHO : time := 2 ms;
+
+    -- Calcul de la duree ECHO a partir de la distance en cm
+    function CALCUL_DUREE_ECHO(DISTANCE : natural) return time is
+    begin
+        return (DISTANCE * 20 ms) / VITESSE_SON;
+    end function;
 
     -- Signaux de test
     signal CLK     : STD_LOGIC := '0';
@@ -23,6 +39,15 @@ begin
 
     -- Instanciation du composant a tester
     UUT : entity work.TELEMETRE_US_HC_SR04
+        generic map(
+            F_CLK_KHZ         => F_CLK_KHZ,
+            DUREE_TRIG_US     => DUREE_TRIG_US,
+            PERIODE_MESURE_MS => PERIODE_MESURE_MS,
+            DUREE_INVALIDE_MS => DUREE_INVALIDE_MS,
+            VITESSE_SON       => VITESSE_SON,
+            DIST_MIN_CM       => DIST_MIN_CM,
+            DIST_MAX_CM       => DIST_MAX_CM
+        )
         port map(
             CLK     => CLK,
             RST_N   => RST_N,
@@ -38,7 +63,7 @@ begin
             CLK <= '0';
             wait for T_CLK/2;
             CLK <= '1';
-            wait for T_CLK/2;
+            wait for T_CLK - T_CLK/2;
         end loop;
         CLK <= '0';
         wait;
@@ -55,8 +80,8 @@ begin
             wait until TRIG = '1';
 
             if not PREMIER_TRIG then
-                assert now - DEBUT_TRIG = 60 ms
-                    report "Erreur : periode TRIG differente de 60 ms"
+                assert now - DEBUT_TRIG = (F_CLK_KHZ * PERIODE_MESURE_MS) * T_CLK
+                    report "Erreur : periode TRIG incorrecte"
                     severity failure;
             end if;
 
@@ -64,8 +89,8 @@ begin
             PREMIER_TRIG := false;
 
             wait until TRIG = '0';
-            assert now - DEBUT_TRIG = 10 us
-                report "Erreur : duree TRIG differente de 10 us"
+            assert now - DEBUT_TRIG = ((F_CLK_KHZ * DUREE_TRIG_US + 999)/1000) * T_CLK
+                report "Erreur : duree TRIG incorrecte"
                 severity failure;
         end procedure;
 
@@ -75,7 +100,7 @@ begin
             ATTENDRE_TRIG;
 
             -- Le capteur attend environ 2 ms avant le retour ECHO
-            wait for 2 ms;
+            wait for DELAI_ECHO;
             ECHO <= '1';
             wait for DUREE_ECHO;
             ECHO <= '0';
@@ -105,32 +130,32 @@ begin
         RST_N <= '1';
 
         -- Test 2 : distance de 50 cm
-        TEST_DISTANCE(2941176 ns, 50);
+        TEST_DISTANCE(CALCUL_DUREE_ECHO(50), 50);
 
         -- Test 3 : distance de 100 cm
-        TEST_DISTANCE(5882353 ns, 100);
+        TEST_DISTANCE(CALCUL_DUREE_ECHO(100), 100);
 
-        -- Test 4 : distance maximale de 400 cm
-        TEST_DISTANCE(23529412 ns, 400);
+        -- Test 4 : distance maximale
+        TEST_DISTANCE(CALCUL_DUREE_ECHO(DIST_MAX_CM), DIST_MAX_CM);
 
-        -- Test 5 : absence d'obstacle (ECHO de 40 ms)
-        TEST_DISTANCE(40 ms, 1023);
+        -- Test 5 : absence d'obstacle (ECHO trop long)
+        TEST_DISTANCE(DUREE_INVALIDE_MS * 1 ms, HORS_PLAGE);
 
-        -- Test 6 : distance minimale de 2 cm
-        TEST_DISTANCE(117647 ns, 2);
+        -- Test 6 : distance minimale
+        TEST_DISTANCE(CALCUL_DUREE_ECHO(DIST_MIN_CM), DIST_MIN_CM);
 
         -- Test 7 : aucun signal ECHO apres une mesure valide
         ATTENDRE_TRIG;
         wait until TRIG = '1';
         wait for T_CLK;
 
-        assert DIST_CM = "1111111111"
+        assert to_integer(unsigned(DIST_CM)) = HORS_PLAGE
             report "Erreur : absence de signal ECHO" severity failure;
 
         report "Test OK : absence de signal ECHO" severity note;
 
         -- Test 8 : reset pendant le TRIG suivant
-        wait for 1 us;
+        wait for (DUREE_TRIG_US * 1 us)/4;
         RST_N <= '0';
         wait for 2*T_CLK;
 

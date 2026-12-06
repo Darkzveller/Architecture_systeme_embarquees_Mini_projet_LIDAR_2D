@@ -1,0 +1,18 @@
+Fitter Status : Successful - Wed Nov 25 17:03:29 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : top_level
+Top-level Entity Name : top_level
+Family : MAX 10
+Device : 10M50DAF484C7G
+Timing Models : Final
+Total logic elements : 2,496 / 49,760 ( 5 % )
+    Total combinational functions : 2,265 / 49,760 ( 5 % )
+    Dedicated logic registers : 1,396 / 49,760 ( 3 % )
+Total registers : 1396
+Total pins : 65 / 360 ( 18 % )
+Total virtual pins : 0
+Total memory bits : 1,059,840 / 1,677,312 ( 63 % )
+Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 2 ( 0 % )

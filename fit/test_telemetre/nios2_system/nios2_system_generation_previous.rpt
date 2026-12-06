@@ -1,0 +1,72 @@
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate C:\Users\elkat\Documents\Github\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\nios2_system.qsys --synthesis=VHDL --output-directory=C:\Users\elkat\Documents\Github\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\nios2_system\synthesis --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne/nios2_system.qsys
+Progress: Reading input file
+Progress: Adding HEX3_0 [altera_avalon_pio 18.1]
+Progress: Parameterizing module HEX3_0
+Progress: Adding HEX5_4 [altera_avalon_pio 18.1]
+Progress: Parameterizing module HEX5_4
+Progress: Adding KEY [altera_avalon_pio 18.1]
+Progress: Parameterizing module KEY
+Progress: Adding LED [altera_avalon_pio 18.1]
+Progress: Parameterizing module LED
+Progress: Adding SW [altera_avalon_pio 18.1]
+Progress: Parameterizing module SW
+Progress: Adding clk_0 [clock_source 18.1]
+Progress: Parameterizing module clk_0
+Progress: Adding jtag_uart_0 [altera_avalon_jtag_uart 18.1]
+Progress: Parameterizing module jtag_uart_0
+Progress: Adding nios2_gen2_0 [altera_nios2_gen2 18.1]
+Progress: Parameterizing module nios2_gen2_0
+Progress: Adding onchip_memory2_0 [altera_avalon_onchip_memory2 18.1]
+Progress: Parameterizing module onchip_memory2_0
+Progress: Adding pwm0 [pwm_avalon 1.0]
+Progress: Parameterizing module pwm0
+Progress: Adding sevenseg_ctrl [avalon_hex6 1.0]
+Progress: Parameterizing module sevenseg_ctrl
+Progress: Adding sysid_qsys_0 [altera_avalon_sysid_qsys 18.1]
+Progress: Parameterizing module sysid_qsys_0
+Progress: Adding timer_0 [altera_avalon_timer 18.1]
+Progress: Parameterizing module timer_0
+Progress: Adding timer_1 [altera_avalon_timer 18.1]
+Progress: Parameterizing module timer_1
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: nios2_system.KEY: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios2_system.SW: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios2_system.jtag_uart_0: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: nios2_system.sysid_qsys_0: System ID is not assigned automatically. Edit the System ID parameter to provide a unique ID
+Info: nios2_system.sysid_qsys_0: Time stamp will be automatically updated when this component is generated.
+Info: nios2_system: Generating nios2_system "nios2_system" for QUARTUS_SYNTH
+Info: KEY: Starting RTL generation for module 'nios2_system_KEY'
+Info: KEY:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios2_system_KEY --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0002_KEY_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0002_KEY_gen//nios2_system_KEY_component_configuration.pl  --do_build_sim=0  ]
+Info: KEY: Done RTL generation for module 'nios2_system_KEY'
+Info: KEY: "nios2_system" instantiated altera_avalon_pio "KEY"
+Info: LED: Starting RTL generation for module 'nios2_system_LED'
+Info: LED:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios2_system_LED --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0003_LED_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0003_LED_gen//nios2_system_LED_component_configuration.pl  --do_build_sim=0  ]
+Info: LED: Done RTL generation for module 'nios2_system_LED'
+Info: LED: "nios2_system" instantiated altera_avalon_pio "LED"
+Info: SW: Starting RTL generation for module 'nios2_system_SW'
+Info: SW:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios2_system_SW --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0004_SW_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0004_SW_gen//nios2_system_SW_component_configuration.pl  --do_build_sim=0  ]
+Info: SW: Done RTL generation for module 'nios2_system_SW'
+Info: SW: "nios2_system" instantiated altera_avalon_pio "SW"
+Info: jtag_uart_0: Starting RTL generation for module 'nios2_system_jtag_uart_0'
+Info: jtag_uart_0:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=nios2_system_jtag_uart_0 --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0005_jtag_uart_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0005_jtag_uart_0_gen//nios2_system_jtag_uart_0_component_configuration.pl  --do_build_sim=0  ]
+Info: jtag_uart_0: Done RTL generation for module 'nios2_system_jtag_uart_0'
+Info: jtag_uart_0: "nios2_system" instantiated altera_avalon_jtag_uart "jtag_uart_0"
+Info: nios2_gen2_0: "nios2_system" instantiated altera_nios2_gen2 "nios2_gen2_0"
+Info: onchip_memory2_0: Starting RTL generation for module 'nios2_system_onchip_memory2_0'
+Info: onchip_memory2_0:   Generation command is [exec C:/intelfpga_lite/18.1/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/18.1/quartus/bin64/perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=nios2_system_onchip_memory2_0 --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0006_onchip_memory2_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0006_onchip_memory2_0_gen//nios2_system_onchip_memory2_0_component_configuration.pl  --do_build_sim=0  ]
+Info: onchip_memory2_0: Done RTL generation for module 'nios2_system_onchip_memory2_0'
+Info: onchip_memory2_0: "nios2_system" instantiated altera_avalon_onchip_memory2 "onchip_memory2_0"
+Info: pwm0: "nios2_system" instantiated pwm_avalon "pwm0"
+Info: sevenseg_ctrl: "nios2_system" instantiated avalon_hex6 "sevenseg_ctrl"
+Info: sysid_qsys_0: "nios2_system" instantiated altera_avalon_sysid_qsys "sysid_qsys_0"
+Info: timer_0: Starting RTL generation for module 'nios2_system_timer_0'
+Info: timer_0:   Generation command is [exec C:/intelFPGA_lite/18.1/quartus/bin64//perl/bin/perl.exe -I C:/intelFPGA_lite/18.1/quartus/bin64//perl/lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin/perl_lib -I C:/intelfpga_lite/18.1/quartus/sopc_builder/bin -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- C:/intelfpga_lite/18.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=nios2_system_timer_0 --dir=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0010_timer_0_gen/ --quartus_dir=C:/intelfpga_lite/18.1/quartus --verilog --config=C:/Users/elkat/AppData/Local/Temp/alt0782_7574643302627085912.dir/0010_timer_0_gen//nios2_system_timer_0_component_configuration.pl  --do_build_sim=0  ]
+Info: timer_0: Done RTL generation for module 'nios2_system_timer_0'
+Info: timer_0: "nios2_system" instantiated altera_avalon_timer "timer_0"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0

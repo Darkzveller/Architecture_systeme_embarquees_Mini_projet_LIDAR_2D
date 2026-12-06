@@ -3,8 +3,17 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity TELEMETRE_US_HC_SR04 is
+    generic(
+        F_CLK_KHZ           : positive := 50_000; -- Frequence de l'horloge en kHz
+        DUREE_TRIG_US       : positive := 10;     -- Duree du TRIG en us
+        PERIODE_MESURE_MS   : positive := 60;     -- Periode entre deux mesures en ms
+        DUREE_INVALIDE_MS   : positive := 40;     -- Duree limite du signal ECHO en ms
+        VITESSE_SON         : positive := 340;    -- Vitesse du son en m/s
+        DIST_MIN_CM         : natural  := 2;      -- Distance minimale en cm
+        DIST_MAX_CM         : positive := 400     -- Distance maximale en cm
+    );
     Port (
-        CLK     : in  STD_LOGIC;                      -- Horloge 50 MHz
+        CLK     : in  STD_LOGIC;                      -- Horloge systeme
         RST_N   : in  STD_LOGIC;                      -- Reset actif a 0
         TRIG    : out STD_LOGIC;                      -- Commande du capteur
         ECHO    : in  STD_LOGIC;                      -- Retour du capteur
@@ -14,12 +23,20 @@ end TELEMETRE_US_HC_SR04;
 
 architecture Behavioral of TELEMETRE_US_HC_SR04 is
 
-    -- Constantes pour une horloge de 50 MHz (20 ns)
-    constant NB_TRIG    : integer := 500;       -- 10 us
-    constant NB_PERIODE : integer := 3000000;   -- 60 ms
-    constant NB_MAX_ECHO: integer := 2000000;   -- 40 ms
-    constant NB_CM      : integer := 2941;      -- Nombre de cycles pour 1 cm
-    constant HORS_PLAGE : integer := 1023;      -- Pas de distance valide
+    -- Calcul du nombre de cycles a partir des parametres du capteur
+    -- Frequence en kHz : 1 kHz = 1 cycle/ms
+    -- Arrondi superieur pour respecter la duree minimale du TRIG
+    constant NB_TRIG : integer := (F_CLK_KHZ * DUREE_TRIG_US + 999) / 1000;
+    constant NB_PERIODE : integer := F_CLK_KHZ * PERIODE_MESURE_MS;
+    constant LIMITE_MESURE_INVALIDE : integer := F_CLK_KHZ * DUREE_INVALIDE_MS;
+
+    -- Pour 1 cm, le son parcourt 2 cm (aller-retour)
+    -- Nombre de cycles = F_CLK_KHZ * 20 / VITESSE_SON
+    -- Arrondi au cycle le plus proche
+    constant NB_CM : integer := (F_CLK_KHZ * 20 + VITESSE_SON/2) / VITESSE_SON;
+
+    -- Valeur maximale representable sur le bus de sortie
+    constant HORS_PLAGE : integer := 2**DIST_CM'length - 1;
 
     -- Etats de la mesure
     type ETAT_TYPE is (ATTENTE_ECHO, MESURE_ECHO, ATTENTE_PERIODE);
@@ -27,13 +44,20 @@ architecture Behavioral of TELEMETRE_US_HC_SR04 is
 
     -- Compteurs
     signal CPT_PERIODE : integer range 0 to NB_PERIODE-1;
-    signal CPT_ECHO    : integer range 0 to NB_MAX_ECHO;
+    signal CPT_ECHO    : integer range 0 to LIMITE_MESURE_INVALIDE;
 
     -- Synchronisation de l'entree ECHO avec l'horloge
     signal ECHO_META : STD_LOGIC;
     signal ECHO_SYNC : STD_LOGIC;
 
 begin
+
+    assert NB_CM > 0 and LIMITE_MESURE_INVALIDE > 1
+        report "Erreur : parametres de comptage invalides" severity failure;
+    assert NB_TRIG < NB_PERIODE and DUREE_INVALIDE_MS < PERIODE_MESURE_MS
+        report "Erreur : temporisations incompatibles" severity failure;
+    assert DIST_MIN_CM <= DIST_MAX_CM and DIST_MAX_CM < HORS_PLAGE
+        report "Erreur : plage de mesure incompatible avec la sortie" severity failure;
 
     -- Synchronisation du signal provenant du capteur
     process(CLK, RST_N)
@@ -49,7 +73,7 @@ begin
 
     -- Generation du TRIG et mesure de la duree de ECHO
     process(CLK, RST_N)
-        variable DIST : integer range 0 to 1023;
+        variable DIST : natural;
     begin
         if RST_N = '0' then
             TRIG        <= '0';
@@ -60,14 +84,14 @@ begin
 
         elsif rising_edge(CLK) then
 
-            -- Compteur de la periode de mesure (60 ms)
+            -- Compteur de la periode de mesure
             if CPT_PERIODE = NB_PERIODE-1 then
                 CPT_PERIODE <= 0;
             else
                 CPT_PERIODE <= CPT_PERIODE + 1;
             end if;
 
-            -- Impulsion TRIG de 10 us toutes les 60 ms
+            -- Impulsion TRIG au debut de chaque periode
             if CPT_PERIODE < NB_TRIG then
                 TRIG <= '1';
             else
@@ -82,7 +106,7 @@ begin
             -- Fin de la periode sans mesure valide terminee
             elsif CPT_PERIODE = NB_PERIODE-1 then
                 if ETAT /= ATTENTE_PERIODE then
-                    DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, 10));
+                    DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, DIST_CM'length));
                 end if;
                 ETAT <= ATTENTE_PERIODE;
 
@@ -100,21 +124,21 @@ begin
                     when MESURE_ECHO =>
                         if ECHO_SYNC = '1' then
                             -- ECHO trop long : absence d'obstacle
-                            if CPT_ECHO = NB_MAX_ECHO-1 then
-                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, 10));
+                            if CPT_ECHO = LIMITE_MESURE_INVALIDE-1 then
+                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, DIST_CM'length));
                                 ETAT    <= ATTENTE_PERIODE;
                             else
                                 CPT_ECHO <= CPT_ECHO + 1;
                             end if;
                         else
-                            -- d = v*t/2 avec v = 340 m/s
+                            -- d = v*t/2 avec la vitesse du son configuree
                             -- Conversion en cm et arrondi au cm le plus proche
                             DIST := (CPT_ECHO + NB_CM/2) / NB_CM;
 
-                            if DIST >= 2 and DIST <= 400 then
-                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(DIST, 10));
+                            if DIST >= DIST_MIN_CM and DIST <= DIST_MAX_CM then
+                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(DIST, DIST_CM'length));
                             else
-                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, 10));
+                                DIST_CM <= STD_LOGIC_VECTOR(to_unsigned(HORS_PLAGE, DIST_CM'length));
                             end if;
 
                             ETAT <= ATTENTE_PERIODE;
