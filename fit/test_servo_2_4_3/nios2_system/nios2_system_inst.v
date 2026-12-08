@@ -8,10 +8,10 @@
 		.hex_out_hex5                   (<connected-to-hex_out_hex5>),                   //                        .hex5
 		.key_external_connection_export (<connected-to-key_external_connection_export>), // key_external_connection.export
 		.reset_reset_n                  (<connected-to-reset_reset_n>),                  //                   reset.reset_n
+		.servo_new_signal               (<connected-to-servo_new_signal>),               //                   servo.new_signal
 		.sw_external_connection_export  (<connected-to-sw_external_connection_export>),  //  sw_external_connection.export
 		.telemetre_new_signal           (<connected-to-telemetre_new_signal>),           //               telemetre.new_signal
 		.telemetre_echo                 (<connected-to-telemetre_echo>),                 //                        .echo
-		.telemetre_dist_cm              (<connected-to-telemetre_dist_cm>),              //                        .dist_cm
-		.servo_new_signal               (<connected-to-servo_new_signal>)                //                   servo.new_signal
+		.telemetre_dist_cm              (<connected-to-telemetre_dist_cm>)               //                        .dist_cm
 	);
 

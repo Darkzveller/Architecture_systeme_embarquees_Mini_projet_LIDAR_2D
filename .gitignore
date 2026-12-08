@@ -1,1 +1,26 @@
 desktop.ini
+# ModelSim
+*.wlf
+*.vstf
+transcript
+work/
+
+# Quartus
+db/
+incremental_db/
+*.qws
+*.bak
+*.tmp
+*.rpt
+*.summary
+
+# Eclipse
+.metadata/
+workpace_eclipse/
+workspace_eclipse/
+
+# Compilation C
+*.o
+*.d
+*.elf
+*.obj

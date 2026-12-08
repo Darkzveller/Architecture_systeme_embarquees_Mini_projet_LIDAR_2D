@@ -143,7 +143,7 @@ refer to the applicable agreement for further details.
 		(text "new_signal" (rect 197 387 454 784)(font "Arial" (color 0 0 0)))
 		(text "echo" (rect 197 403 418 816)(font "Arial" (color 0 0 0)))
 		(text "dist_cm" (rect 197 419 436 848)(font "Arial" (color 0 0 0)))
-		(text " nios2_system " (rect 385 440 854 890)(font "Arial" ))
+		(text " system " (rect 413 440 874 890)(font "Arial" ))
 		(line (pt 192 32)(pt 256 32)(line_width 1))
 		(line (pt 256 32)(pt 256 440)(line_width 1))
 		(line (pt 192 440)(pt 256 440)(line_width 1))

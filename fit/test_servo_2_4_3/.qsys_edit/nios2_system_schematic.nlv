@@ -5,9 +5,10 @@ preplace inst nios2_system -pg 1 -lvl 1 -y 40 -regy -20
 preplace inst nios2_system.nios2_gen2_0.clock_bridge -pg 1
 preplace inst nios2_system.sevenseg_ctrl -pg 1 -lvl 3 -y 30
 preplace inst nios2_system.sysid_qsys_0 -pg 1 -lvl 3 -y 810
-preplace inst nios2_system.telemetre_us_avalon_0 -pg 1 -lvl 3 -y 180
+preplace inst nios2_system.telemetre_us_avalon_0 -pg 1 -lvl 3 -y 230
 preplace inst nios2_system.nios2_gen2_0.cpu -pg 1
 preplace inst nios2_system.nios2_gen2_0 -pg 1 -lvl 2 -y 800
+preplace inst nios2_system.extension_servo_avalon_0 -pg 1 -lvl 3 -y 130
 preplace inst nios2_system.clk_0 -pg 1 -lvl 1 -y 950
 preplace inst nios2_system.KEY -pg 1 -lvl 3 -y 1190
 preplace inst nios2_system.timer_0 -pg 1 -lvl 3 -y 510
@@ -16,14 +17,15 @@ preplace inst nios2_system.timer_1 -pg 1 -lvl 3 -y 610
 preplace inst nios2_system.jtag_uart_0 -pg 1 -lvl 3 -y 410
 preplace inst nios2_system.SW -pg 1 -lvl 3 -y 1090
 preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)KEY.external_connection,(SLAVE)nios2_system.key_external_connection) 1 0 3 NJ 1220 NJ 1220 NJ
-preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)clk_0.clk_in_reset,(SLAVE)nios2_system.reset) 1 0 1 NJ
-preplace netloc FAN_OUT<net_container>nios2_system</net_container>(SLAVE)timer_0.irq,(MASTER)nios2_gen2_0.irq,(SLAVE)jtag_uart_0.irq,(SLAVE)timer_1.irq) 1 2 1 800
+preplace netloc FAN_OUT<net_container>nios2_system</net_container>(SLAVE)timer_1.irq,(MASTER)nios2_gen2_0.irq,(SLAVE)timer_0.irq,(SLAVE)jtag_uart_0.irq) 1 2 1 800
+preplace netloc INTERCONNECT<net_container>nios2_system</net_container>(SLAVE)telemetre_us_avalon_0.avalon_slave_0_1,(SLAVE)onchip_memory2_0.s1,(MASTER)nios2_gen2_0.data_master,(SLAVE)sevenseg_ctrl.avalon_slave_0,(SLAVE)timer_1.s1,(SLAVE)extension_servo_avalon_0.avalon_slave_0,(MASTER)nios2_gen2_0.instruction_master,(SLAVE)jtag_uart_0.avalon_jtag_slave,(SLAVE)KEY.s1,(SLAVE)SW.s1,(SLAVE)sysid_qsys_0.control_slave,(SLAVE)timer_0.s1,(SLAVE)nios2_gen2_0.debug_mem_slave) 1 1 2 400 740 780
+preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)SW.external_connection,(SLAVE)nios2_system.sw_external_connection) 1 0 3 NJ 1120 NJ 1120 NJ
+preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.reset,(SLAVE)clk_0.clk_in_reset) 1 0 1 NJ
+preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)sevenseg_ctrl.conduit_end_1,(SLAVE)nios2_system.hex_out) 1 0 3 NJ 80 NJ 80 NJ
 preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.clk,(SLAVE)clk_0.clk_in) 1 0 1 NJ
-preplace netloc INTERCONNECT<net_container>nios2_system</net_container>(SLAVE)SW.reset,(SLAVE)telemetre_us_avalon_0.reset,(MASTER)nios2_gen2_0.debug_reset_request,(MASTER)clk_0.clk_reset,(SLAVE)nios2_gen2_0.reset,(SLAVE)jtag_uart_0.reset,(SLAVE)KEY.reset,(SLAVE)sysid_qsys_0.reset,(SLAVE)sevenseg_ctrl.reset,(SLAVE)onchip_memory2_0.reset1,(SLAVE)timer_1.reset,(SLAVE)timer_0.reset) 1 1 2 380 760 760
-preplace netloc FAN_OUT<net_container>nios2_system</net_container>(SLAVE)timer_1.clk,(SLAVE)nios2_gen2_0.clk,(SLAVE)SW.clk,(SLAVE)KEY.clk,(SLAVE)telemetre_us_avalon_0.clock,(SLAVE)sevenseg_ctrl.clock,(SLAVE)timer_0.clk,(SLAVE)onchip_memory2_0.clk1,(MASTER)clk_0.clk,(SLAVE)jtag_uart_0.clk,(SLAVE)sysid_qsys_0.clk) 1 1 2 360 720 820
-preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.hex_out,(SLAVE)sevenseg_ctrl.conduit_end_1) 1 0 3 NJ 80 NJ 80 NJ
-preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.sw_external_connection,(SLAVE)SW.external_connection) 1 0 3 NJ 1120 NJ 1120 NJ
-preplace netloc INTERCONNECT<net_container>nios2_system</net_container>(SLAVE)timer_1.s1,(MASTER)nios2_gen2_0.data_master,(SLAVE)onchip_memory2_0.s1,(MASTER)nios2_gen2_0.instruction_master,(SLAVE)timer_0.s1,(SLAVE)nios2_gen2_0.debug_mem_slave,(SLAVE)sevenseg_ctrl.avalon_slave_0,(SLAVE)telemetre_us_avalon_0.avalon_slave_0_1,(SLAVE)SW.s1,(SLAVE)jtag_uart_0.avalon_jtag_slave,(SLAVE)KEY.s1,(SLAVE)sysid_qsys_0.control_slave) 1 1 2 400 740 780
-preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)telemetre_us_avalon_0.conduit_end,(SLAVE)nios2_system.telemetre) 1 0 3 NJ 230 NJ 230 NJ
+preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.servo,(SLAVE)extension_servo_avalon_0.conduit_end) 1 0 3 NJ 180 NJ 180 NJ
+preplace netloc INTERCONNECT<net_container>nios2_system</net_container>(SLAVE)timer_0.reset,(SLAVE)telemetre_us_avalon_0.reset,(SLAVE)timer_1.reset,(SLAVE)jtag_uart_0.reset,(SLAVE)onchip_memory2_0.reset1,(SLAVE)SW.reset,(SLAVE)sysid_qsys_0.reset,(SLAVE)KEY.reset,(SLAVE)sevenseg_ctrl.reset,(SLAVE)nios2_gen2_0.reset,(MASTER)clk_0.clk_reset,(SLAVE)extension_servo_avalon_0.reset,(MASTER)nios2_gen2_0.debug_reset_request) 1 1 2 380 760 760
+preplace netloc FAN_OUT<net_container>nios2_system</net_container>(SLAVE)onchip_memory2_0.clk1,(MASTER)clk_0.clk,(SLAVE)SW.clk,(SLAVE)timer_1.clk,(SLAVE)nios2_gen2_0.clk,(SLAVE)jtag_uart_0.clk,(SLAVE)sevenseg_ctrl.clock,(SLAVE)extension_servo_avalon_0.clock,(SLAVE)KEY.clk,(SLAVE)sysid_qsys_0.clk,(SLAVE)telemetre_us_avalon_0.clock,(SLAVE)timer_0.clk) 1 1 2 360 720 820
+preplace netloc EXPORT<net_container>nios2_system</net_container>(SLAVE)nios2_system.telemetre,(SLAVE)telemetre_us_avalon_0.conduit_end) 1 0 3 NJ 280 NJ 280 NJ
 levelinfo -pg 1 0 150 1030
 levelinfo -hier nios2_system 160 190 520 870 1020

@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Tue Dec 08 09:01:53 2026
+Analysis & Synthesis Status : Successful - Tue Dec 08 09:38:31 2026
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 Revision Name : top_level
 Top-level Entity Name : top_level
 Family : MAX 10
-Total logic elements : 3,476
-    Total combinational functions : 3,112
+Total logic elements : 3,474
+    Total combinational functions : 3,110
     Dedicated logic registers : 1,388
 Total registers : 1388
 Total pins : 107

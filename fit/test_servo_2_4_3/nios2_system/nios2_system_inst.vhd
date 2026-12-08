@@ -9,11 +9,11 @@
 			hex_out_hex5                   : out std_logic_vector(6 downto 0);                    -- hex5
 			key_external_connection_export : in  std_logic_vector(1 downto 0) := (others => 'X'); -- export
 			reset_reset_n                  : in  std_logic                    := 'X';             -- reset_n
+			servo_new_signal               : out std_logic;                                       -- new_signal
 			sw_external_connection_export  : in  std_logic_vector(9 downto 0) := (others => 'X'); -- export
 			telemetre_new_signal           : out std_logic;                                       -- new_signal
 			telemetre_echo                 : in  std_logic                    := 'X';             -- echo
-			telemetre_dist_cm              : out std_logic_vector(9 downto 0);                    -- dist_cm
-			servo_new_signal               : out std_logic                                        -- new_signal
+			telemetre_dist_cm              : out std_logic_vector(9 downto 0)                     -- dist_cm
 		);
 	end component nios2_system;
 
@@ -28,10 +28,10 @@
 			hex_out_hex5                   => CONNECTED_TO_hex_out_hex5,                   --                        .hex5
 			key_external_connection_export => CONNECTED_TO_key_external_connection_export, -- key_external_connection.export
 			reset_reset_n                  => CONNECTED_TO_reset_reset_n,                  --                   reset.reset_n
+			servo_new_signal               => CONNECTED_TO_servo_new_signal,               --                   servo.new_signal
 			sw_external_connection_export  => CONNECTED_TO_sw_external_connection_export,  --  sw_external_connection.export
 			telemetre_new_signal           => CONNECTED_TO_telemetre_new_signal,           --               telemetre.new_signal
 			telemetre_echo                 => CONNECTED_TO_telemetre_echo,                 --                        .echo
-			telemetre_dist_cm              => CONNECTED_TO_telemetre_dist_cm,              --                        .dist_cm
-			servo_new_signal               => CONNECTED_TO_servo_new_signal                --                   servo.new_signal
+			telemetre_dist_cm              => CONNECTED_TO_telemetre_dist_cm               --                        .dist_cm
 		);
 
