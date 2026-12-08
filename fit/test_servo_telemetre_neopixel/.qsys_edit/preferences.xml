@@ -8,7 +8,7 @@
   </columns>
  </systemtable>
  <library expandedCategories="Project,Library" />
- <window width="2576" height="1416" x="-356" y="-1448" />
+ <window width="1490" height="1056" x="577" y="1771" />
  <generation synthesis="VHDL" path="nios2_system" />
  <hdlexample language="VHDL" />
 </preferences>

@@ -1,0 +1,43 @@
+	component Computer_System is
+		port (
+			arduino_gpio_export        : inout std_logic_vector(15 downto 0) := (others => 'X'); -- export
+			arduino_reset_n_export     : out   std_logic;                                        -- export
+			data_out_neopixel_data_out : out   std_logic;                                        -- data_out
+			hex_out_hex0               : out   std_logic_vector(6 downto 0);                     -- hex0
+			hex_out_hex1               : out   std_logic_vector(6 downto 0);                     -- hex1
+			hex_out_hex3               : out   std_logic_vector(6 downto 0);                     -- hex3
+			hex_out_hex2               : out   std_logic_vector(6 downto 0);                     -- hex2
+			hex_out_hex4               : out   std_logic_vector(6 downto 0);                     -- hex4
+			hex_out_hex5               : out   std_logic_vector(6 downto 0);                     -- hex5
+			leds_export                : out   std_logic_vector(9 downto 0);                     -- export
+			pushbuttons_export         : in    std_logic_vector(1 downto 0)  := (others => 'X'); -- export
+			sdram_addr                 : out   std_logic_vector(12 downto 0);                    -- addr
+			sdram_ba                   : out   std_logic_vector(1 downto 0);                     -- ba
+			sdram_cas_n                : out   std_logic;                                        -- cas_n
+			sdram_cke                  : out   std_logic;                                        -- cke
+			sdram_cs_n                 : out   std_logic;                                        -- cs_n
+			sdram_dq                   : inout std_logic_vector(15 downto 0) := (others => 'X'); -- dq
+			sdram_dqm                  : out   std_logic_vector(1 downto 0);                     -- dqm
+			sdram_ras_n                : out   std_logic;                                        -- ras_n
+			sdram_we_n                 : out   std_logic;                                        -- we_n
+			sdram_clk_clk              : out   std_logic;                                        -- clk
+			servo_new_signal           : out   std_logic;                                        -- new_signal
+			slider_switches_export     : in    std_logic_vector(9 downto 0)  := (others => 'X'); -- export
+			system_pll_ref_clk_clk     : in    std_logic                     := 'X';             -- clk
+			system_pll_ref_reset_reset : in    std_logic                     := 'X';             -- reset
+			telemetre_new_signal       : out   std_logic;                                        -- new_signal
+			telemetre_echo             : in    std_logic                     := 'X';             -- echo
+			telemetre_dist_cm          : out   std_logic_vector(9 downto 0);                     -- dist_cm
+			vga_CLK                    : out   std_logic;                                        -- CLK
+			vga_HS                     : out   std_logic;                                        -- HS
+			vga_VS                     : out   std_logic;                                        -- VS
+			vga_BLANK                  : out   std_logic;                                        -- BLANK
+			vga_SYNC                   : out   std_logic;                                        -- SYNC
+			vga_R                      : out   std_logic_vector(3 downto 0);                     -- R
+			vga_G                      : out   std_logic_vector(3 downto 0);                     -- G
+			vga_B                      : out   std_logic_vector(3 downto 0);                     -- B
+			video_pll_ref_clk_clk      : in    std_logic                     := 'X';             -- clk
+			video_pll_ref_reset_reset  : in    std_logic                     := 'X'              -- reset
+		);
+	end component Computer_System;
+

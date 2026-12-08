@@ -6,7 +6,6 @@ C:.
 |   DE10-Lite-Computer-NiosII.pdf
 |   DE10_Lite_Computer_YD.zip
 |   git_push.bat
-|   Makefile
 |   MiniProjet_DE10_Lite_Radar2D_2026_EI4.pdf
 |   reconnaissance_aborescence.bat
 |   TP_DMA_DE10_Lite.pdf
@@ -38,14 +37,2434 @@ C:.
 |           
 +---Docs
 |       .DS_Store
+|       adafruit-neopixel-uberguide.pdf
 |       de10-lite_schematic.pdf
 |       DE10-Lite_User_Manual.pdf
 |       DS-S006l.pdf
 |       Explication_Quartus_prime_1.pdf
 |       Explication_Quartus_prime_2.pdf
 |       Le_Bus_Serie_RS232.pdf
+|       WS2812.pdf
 |       
 +---fit
+|   +---DE10_Lite_Computer_YD
+|   |   |   avalon_hex6.vhd
+|   |   |   Char_Buf_Subsystem.qsys
+|   |   |   Computer_System.qsys
+|   |   |   Computer_System.sopcinfo
+|   |   |   Computer_System.sopcinfo.amp
+|   |   |   DE10_Lite_Computer.asm.rpt
+|   |   |   DE10_Lite_Computer.done
+|   |   |   DE10_Lite_Computer.fit.rpt
+|   |   |   DE10_Lite_Computer.fit.smsg
+|   |   |   DE10_Lite_Computer.fit.summary
+|   |   |   DE10_Lite_Computer.flow.rpt
+|   |   |   DE10_Lite_Computer.jdi
+|   |   |   DE10_Lite_Computer.map.rpt
+|   |   |   DE10_Lite_Computer.map.smsg
+|   |   |   DE10_Lite_Computer.map.summary
+|   |   |   DE10_Lite_Computer.pin
+|   |   |   DE10_Lite_Computer.pof
+|   |   |   DE10_Lite_Computer.qpf
+|   |   |   DE10_Lite_Computer.qsf
+|   |   |   DE10_Lite_Computer.sdc
+|   |   |   DE10_Lite_Computer.sld
+|   |   |   DE10_Lite_Computer.sof
+|   |   |   DE10_Lite_Computer.sta.rpt
+|   |   |   DE10_Lite_Computer.sta.summary
+|   |   |   DE10_Lite_Computer.vhd
+|   |   |   extension_neopixel_avalon_hw.tcl
+|   |   |   extension_neopixel_avalon_hw.tcl~
+|   |   |   extension_servo_avalon_hw.tcl
+|   |   |   extension_servo_avalon_hw.tcl~
+|   |   |   hello_world.c
+|   |   |   Makefile
+|   |   |   new_component_hw.tcl
+|   |   |   new_component_hw.tcl~
+|   |   |   pwm_avalon_hw.tcl
+|   |   |   telemetre_us_avalon_hw.tcl
+|   |   |   telemetre_us_avalon_hw.tcl~
+|   |   |   VGA_Subsystem.qsys
+|   |   |   
+|   |   +---.qsys_edit
+|   |   |       Computer_System.xml
+|   |   |       Computer_System_schematic.nlv
+|   |   |       filters.xml
+|   |   |       preferences.xml
+|   |   |       
+|   |   +---Computer_System
+|   |   |   |   Computer_System.bsf
+|   |   |   |   Computer_System.cmp
+|   |   |   |   Computer_System.html
+|   |   |   |   Computer_System.xml
+|   |   |   |   Computer_System_bb.v
+|   |   |   |   Computer_System_generation.rpt.1
+|   |   |   |   Computer_System_generation.rpt.1.lck
+|   |   |   |   Computer_System_generation.rpt.2
+|   |   |   |   Computer_System_generation.rpt.lck
+|   |   |   |   Computer_System_inst.v
+|   |   |   |   Computer_System_inst.vhd
+|   |   |   |   
+|   |   |   \---synthesis
+|   |   |       |   Computer_System.debuginfo
+|   |   |       |   Computer_System.qip
+|   |   |       |   Computer_System.regmap
+|   |   |       |   Computer_System.v
+|   |   |       |   Computer_System.vhd
+|   |   |       |   computer_system_rst_controller.vhd
+|   |   |       |   computer_system_rst_controller_001.vhd
+|   |   |       |   computer_system_rst_controller_002.vhd
+|   |   |       |   
+|   |   |       \---submodules
+|   |   |               altera_avalon_packets_to_master.v
+|   |   |               altera_avalon_sc_fifo.v
+|   |   |               altera_avalon_st_bytes_to_packets.v
+|   |   |               altera_avalon_st_clock_crosser.v
+|   |   |               altera_avalon_st_idle_inserter.v
+|   |   |               altera_avalon_st_idle_remover.v
+|   |   |               altera_avalon_st_jtag_interface.sdc
+|   |   |               altera_avalon_st_jtag_interface.v
+|   |   |               altera_avalon_st_packets_to_bytes.v
+|   |   |               altera_avalon_st_pipeline_base.v
+|   |   |               altera_avalon_st_pipeline_stage.sv
+|   |   |               altera_customins_master_translator.v
+|   |   |               altera_customins_slave_translator.sv
+|   |   |               altera_default_burst_converter.sv
+|   |   |               altera_incr_burst_converter.sv
+|   |   |               altera_jtag_dc_streaming.v
+|   |   |               altera_jtag_sld_node.v
+|   |   |               altera_jtag_streaming.v
+|   |   |               altera_merlin_address_alignment.sv
+|   |   |               altera_merlin_arbitrator.sv
+|   |   |               altera_merlin_burst_adapter.sv
+|   |   |               altera_merlin_burst_adapter_13_1.sv
+|   |   |               altera_merlin_burst_adapter_new.sv
+|   |   |               altera_merlin_burst_adapter_uncmpr.sv
+|   |   |               altera_merlin_burst_uncompressor.sv
+|   |   |               altera_merlin_master_agent.sv
+|   |   |               altera_merlin_master_translator.sv
+|   |   |               altera_merlin_reorder_memory.sv
+|   |   |               altera_merlin_slave_agent.sv
+|   |   |               altera_merlin_slave_translator.sv
+|   |   |               altera_merlin_traffic_limiter.sv
+|   |   |               altera_merlin_width_adapter.sv
+|   |   |               altera_modular_adc_control.v
+|   |   |               altera_modular_adc_control_avrg_fifo.v
+|   |   |               altera_modular_adc_control_fsm.v
+|   |   |               altera_modular_adc_sample_store.v
+|   |   |               altera_modular_adc_sample_store_ram.v
+|   |   |               altera_modular_adc_sequencer.v
+|   |   |               altera_modular_adc_sequencer_csr.v
+|   |   |               altera_modular_adc_sequencer_ctrl.v
+|   |   |               altera_reset_controller.sdc
+|   |   |               altera_reset_controller.v
+|   |   |               altera_reset_synchronizer.v
+|   |   |               altera_std_synchronizer_nocut.v
+|   |   |               altera_up_accelerometer_spi_auto_init.v
+|   |   |               altera_up_accelerometer_spi_auto_init_ctrl.v
+|   |   |               altera_up_accelerometer_spi_serial_bus_controller.v
+|   |   |               altera_up_accelerometer_spi_slow_clock_generator.v
+|   |   |               altera_up_altpll.v
+|   |   |               altera_up_avalon_adv_adc.v
+|   |   |               altera_up_avalon_reset_from_locked_signal.v
+|   |   |               altera_up_avalon_video_vga_timing.v
+|   |   |               altera_up_video_alpha_blender_normal.v
+|   |   |               altera_up_video_alpha_blender_simple.v
+|   |   |               altera_up_video_ascii_rom_128.txt
+|   |   |               altera_up_video_ascii_rom_128.v
+|   |   |               altera_up_video_dma_control_slave.v
+|   |   |               altera_up_video_dma_to_memory.v
+|   |   |               altera_up_video_dma_to_stream.v
+|   |   |               altera_up_video_scaler_multiply_height.v
+|   |   |               altera_up_video_scaler_multiply_width.v
+|   |   |               altera_up_video_scaler_shrink.v
+|   |   |               altera_wrap_burst_converter.sv
+|   |   |               chsel_code_converter_sw_to_hw.v
+|   |   |               Computer_System_Accelerometer.v
+|   |   |               Computer_System_ADC.v
+|   |   |               Computer_System_Arduino_GPIO.v
+|   |   |               Computer_System_Arduino_Reset_N.v
+|   |   |               Computer_System_Expansion_JP1.v
+|   |   |               Computer_System_HEX3_HEX0.v
+|   |   |               Computer_System_HEX5_HEX4.v
+|   |   |               Computer_System_Interval_Timer.v
+|   |   |               Computer_System_irq_mapper.sv
+|   |   |               Computer_System_JTAG_to_FPGA_Bridge.v
+|   |   |               Computer_System_JTAG_to_FPGA_Bridge_b2p_adapter.sv
+|   |   |               Computer_System_JTAG_to_FPGA_Bridge_p2b_adapter.sv
+|   |   |               Computer_System_JTAG_to_FPGA_Bridge_timing_adt.sv
+|   |   |               Computer_System_JTAG_UART.v
+|   |   |               Computer_System_LEDs.v
+|   |   |               Computer_System_mm_interconnect_0.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_001.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_001_error_adapter_0.sv
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_007.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_007_error_adapter_0.sv
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_009.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_009_error_adapter_0.sv
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_010.v
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_010_error_adapter_0.sv
+|   |   |               Computer_System_mm_interconnect_0_avalon_st_adapter_error_adapter_0.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_demux.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_demux_001.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_demux_002.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_demux_003.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_demux_005.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_001.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_002.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_007.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_009.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_010.sv
+|   |   |               Computer_System_mm_interconnect_0_cmd_mux_021.sv
+|   |   |               Computer_System_mm_interconnect_0_router.sv
+|   |   |               Computer_System_mm_interconnect_0_router_001.sv
+|   |   |               Computer_System_mm_interconnect_0_router_002.sv
+|   |   |               Computer_System_mm_interconnect_0_router_003.sv
+|   |   |               Computer_System_mm_interconnect_0_router_004.sv
+|   |   |               Computer_System_mm_interconnect_0_router_005.sv
+|   |   |               Computer_System_mm_interconnect_0_router_006.sv
+|   |   |               Computer_System_mm_interconnect_0_router_007.sv
+|   |   |               Computer_System_mm_interconnect_0_router_008.sv
+|   |   |               Computer_System_mm_interconnect_0_router_010.sv
+|   |   |               Computer_System_mm_interconnect_0_router_011.sv
+|   |   |               Computer_System_mm_interconnect_0_router_012.sv
+|   |   |               Computer_System_mm_interconnect_0_router_013.sv
+|   |   |               Computer_System_mm_interconnect_0_router_014.sv
+|   |   |               Computer_System_mm_interconnect_0_router_015.sv
+|   |   |               Computer_System_mm_interconnect_0_router_022.sv
+|   |   |               Computer_System_mm_interconnect_0_router_023.sv
+|   |   |               Computer_System_mm_interconnect_0_router_027.sv
+|   |   |               Computer_System_mm_interconnect_0_router_028.sv
+|   |   |               Computer_System_mm_interconnect_0_router_031.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_001.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_002.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_007.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_009.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_010.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_demux_021.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_mux.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_mux_001.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_mux_002.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_mux_003.sv
+|   |   |               Computer_System_mm_interconnect_0_rsp_mux_005.sv
+|   |   |               Computer_System_Nios2.v
+|   |   |               Computer_System_Nios2_2nd_Core.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu.ocp
+|   |   |               Computer_System_Nios2_2nd_Core_cpu.sdc
+|   |   |               Computer_System_Nios2_2nd_Core_cpu.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_bht_ram.mif
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_debug_slave_sysclk.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_debug_slave_tck.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_debug_slave_wrapper.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_ic_tag_ram.mif
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_mult_cell.v
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_ociram_default_contents.mif
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_rf_ram_a.mif
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_rf_ram_b.mif
+|   |   |               Computer_System_Nios2_2nd_Core_cpu_test_bench.v
+|   |   |               Computer_System_Nios2_cpu.ocp
+|   |   |               Computer_System_Nios2_cpu.sdc
+|   |   |               Computer_System_Nios2_cpu.v
+|   |   |               Computer_System_Nios2_cpu_bht_ram.mif
+|   |   |               Computer_System_Nios2_cpu_debug_slave_sysclk.v
+|   |   |               Computer_System_Nios2_cpu_debug_slave_tck.v
+|   |   |               Computer_System_Nios2_cpu_debug_slave_wrapper.v
+|   |   |               Computer_System_Nios2_cpu_ic_tag_ram.mif
+|   |   |               Computer_System_Nios2_cpu_mult_cell.v
+|   |   |               Computer_System_Nios2_cpu_ociram_default_contents.mif
+|   |   |               Computer_System_Nios2_cpu_rf_ram_a.mif
+|   |   |               Computer_System_Nios2_cpu_rf_ram_b.mif
+|   |   |               Computer_System_Nios2_cpu_test_bench.v
+|   |   |               Computer_System_Nios2_custom_instruction_master_multi_xconnect.sv
+|   |   |               Computer_System_Onchip_SRAM.hex
+|   |   |               Computer_System_Onchip_SRAM.v
+|   |   |               Computer_System_Pushbuttons.v
+|   |   |               Computer_System_SDRAM.v
+|   |   |               Computer_System_SDRAM_test_component.v
+|   |   |               Computer_System_Slider_Switches.v
+|   |   |               Computer_System_SysID.v
+|   |   |               Computer_System_System_PLL.v
+|   |   |               Computer_System_VGA_Subsystem.v
+|   |   |               Computer_System_VGA_Subsystem.vhd
+|   |   |               Computer_System_VGA_Subsystem_avalon_st_adapter.v
+|   |   |               Computer_System_VGA_Subsystem_avalon_st_adapter_channel_adapter_0.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem.vhd
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_ASCII_to_Image.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Char_Buf_DMA.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Char_Buf_RGB_Resampler.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Char_Buf_Scaler.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0_cmd_demux.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0_cmd_mux.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0_router.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0_router_001.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_mm_interconnect_0_rsp_mux.sv
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Onchip_SRAM.hex
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Onchip_SRAM.v
+|   |   |               Computer_System_VGA_Subsystem_Char_Buf_Subsystem_Set_Black_Transparent.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Alpha_Blender.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Controller.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Dual_Clock_FIFO.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Pixel_DMA.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Pixel_FIFO.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Pixel_RGB_Resampler.v
+|   |   |               Computer_System_VGA_Subsystem_VGA_Pixel_Scaler.v
+|   |   |               Computer_System_Video_PLL.v
+|   |   |               DE10_Lite_ADC_Core_modular_adc_0.v
+|   |   |               extension_neopixel_avalon.vhd
+|   |   |               extension_servo_avalon.vhd
+|   |   |               fiftyfivenm_adcblock_primitive_wrapper.v
+|   |   |               fiftyfivenm_adcblock_top_wrapper.v
+|   |   |               fpoint_hw_qsys.v
+|   |   |               fpoint_qsys.v
+|   |   |               fpoint_wrapper.v
+|   |   |               neopixel.vhd
+|   |   |               servomoteur.vhd
+|   |   |               SevenSeg.vhd
+|   |   |               telemetre_us_avalon.vhd
+|   |   |               telemetre_us_hc_sr04.vhd
+|   |   |               
+|   |   +---db
+|   |   |   |   .cmp.kpt
+|   |   |   |   add_sub_3jb.tdf
+|   |   |   |   add_sub_3me.tdf
+|   |   |   |   add_sub_4me.tdf
+|   |   |   |   add_sub_4qe.tdf
+|   |   |   |   add_sub_5ne.tdf
+|   |   |   |   add_sub_5qe.tdf
+|   |   |   |   add_sub_60h.tdf
+|   |   |   |   add_sub_67h.tdf
+|   |   |   |   add_sub_6ne.tdf
+|   |   |   |   add_sub_6qe.tdf
+|   |   |   |   add_sub_78h.tdf
+|   |   |   |   add_sub_7re.tdf
+|   |   |   |   add_sub_bhg.tdf
+|   |   |   |   add_sub_dkh.tdf
+|   |   |   |   add_sub_e2f.tdf
+|   |   |   |   add_sub_eoh.tdf
+|   |   |   |   add_sub_f8b.tdf
+|   |   |   |   add_sub_j6f.tdf
+|   |   |   |   add_sub_mvf.tdf
+|   |   |   |   add_sub_n2d.tdf
+|   |   |   |   add_sub_oed.tdf
+|   |   |   |   add_sub_t3c.tdf
+|   |   |   |   add_sub_tae.tdf
+|   |   |   |   add_sub_u3c.tdf
+|   |   |   |   add_sub_u4f.tdf
+|   |   |   |   add_sub_v9e.tdf
+|   |   |   |   altpll_nea2.tdf
+|   |   |   |   altpll_p8a2.tdf
+|   |   |   |   altsyncram_0da1.tdf
+|   |   |   |   altsyncram_0n61.tdf
+|   |   |   |   altsyncram_1da1.tdf
+|   |   |   |   altsyncram_1k51.tdf
+|   |   |   |   altsyncram_38b1.tdf
+|   |   |   |   altsyncram_4052.tdf
+|   |   |   |   altsyncram_58b1.tdf
+|   |   |   |   altsyncram_8982.tdf
+|   |   |   |   altsyncram_9f11.tdf
+|   |   |   |   altsyncram_cda1.tdf
+|   |   |   |   altsyncram_dtn1.tdf
+|   |   |   |   altsyncram_eca1.tdf
+|   |   |   |   altsyncram_hf11.tdf
+|   |   |   |   altsyncram_ica1.tdf
+|   |   |   |   altsyncram_jca1.tdf
+|   |   |   |   altsyncram_l7b1.tdf
+|   |   |   |   altsyncram_m4g1.tdf
+|   |   |   |   altsyncram_m9a1.tdf
+|   |   |   |   altsyncram_mca1.tdf
+|   |   |   |   altsyncram_nca1.tdf
+|   |   |   |   altsyncram_qca1.tdf
+|   |   |   |   altsyncram_s0c1.tdf
+|   |   |   |   altsyncram_s9a1.tdf
+|   |   |   |   altsyncram_sca1.tdf
+|   |   |   |   altsyncram_t5a1.tdf
+|   |   |   |   altsyncram_t9a1.tdf
+|   |   |   |   alt_synch_pipe_g9l.tdf
+|   |   |   |   alt_synch_pipe_h9l.tdf
+|   |   |   |   alt_synch_pipe_i9l.tdf
+|   |   |   |   alt_synch_pipe_j9l.tdf
+|   |   |   |   alt_u_div_mke.tdf
+|   |   |   |   a_dpfifo_2j21.tdf
+|   |   |   |   a_dpfifo_4731.tdf
+|   |   |   |   a_dpfifo_bb01.tdf
+|   |   |   |   a_dpfifo_mk21.tdf
+|   |   |   |   a_dpfifo_s631.tdf
+|   |   |   |   a_fefifo_7cf.tdf
+|   |   |   |   a_gray2bin_jra.tdf
+|   |   |   |   a_graycounter_cgb.tdf
+|   |   |   |   a_graycounter_g26.tdf
+|   |   |   |   cmpr_0h5.tdf
+|   |   |   |   cmpr_a78.tdf
+|   |   |   |   cmpr_b78.tdf
+|   |   |   |   cmpr_dkf.tdf
+|   |   |   |   cmpr_erb.tdf
+|   |   |   |   cmpr_frb.tdf
+|   |   |   |   cmpr_frf.tdf
+|   |   |   |   cmpr_grb.tdf
+|   |   |   |   cmpr_grf.tdf
+|   |   |   |   cmpr_hrb.tdf
+|   |   |   |   cmpr_hrf.tdf
+|   |   |   |   cmpr_ikf.tdf
+|   |   |   |   cmpr_ipf.tdf
+|   |   |   |   cmpr_krf.tdf
+|   |   |   |   cmpr_vsf.tdf
+|   |   |   |   cntr_04f.tdf
+|   |   |   |   cntr_24f.tdf
+|   |   |   |   cntr_2l6.tdf
+|   |   |   |   cntr_2lg.tdf
+|   |   |   |   cntr_337.tdf
+|   |   |   |   cntr_3l6.tdf
+|   |   |   |   cntr_4lg.tdf
+|   |   |   |   cntr_5lg.tdf
+|   |   |   |   cntr_6lg.tdf
+|   |   |   |   cntr_7lg.tdf
+|   |   |   |   cntr_8lg.tdf
+|   |   |   |   cntr_9lg.tdf
+|   |   |   |   cntr_blg.tdf
+|   |   |   |   cntr_c5f.tdf
+|   |   |   |   cntr_clg.tdf
+|   |   |   |   cntr_dlg.tdf
+|   |   |   |   cntr_e5f.tdf
+|   |   |   |   cntr_f5f.tdf
+|   |   |   |   cntr_fjg.tdf
+|   |   |   |   cntr_g5f.tdf
+|   |   |   |   cntr_h5f.tdf
+|   |   |   |   cntr_i5f.tdf
+|   |   |   |   cntr_j5f.tdf
+|   |   |   |   cntr_kjg.tdf
+|   |   |   |   cntr_l5f.tdf
+|   |   |   |   cntr_lka.tdf
+|   |   |   |   cntr_m5f.tdf
+|   |   |   |   cntr_mjg.tdf
+|   |   |   |   cntr_mka.tdf
+|   |   |   |   cntr_n2b.tdf
+|   |   |   |   cntr_n5f.tdf
+|   |   |   |   cntr_nka.tdf
+|   |   |   |   cntr_pjg.tdf
+|   |   |   |   cntr_s3f.tdf
+|   |   |   |   cntr_t3f.tdf
+|   |   |   |   dcfifo_d7j1.tdf
+|   |   |   |   dcfifo_l7j1.tdf
+|   |   |   |   DE10_Lite_Computer.(0).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(0).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(1).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(1).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(10).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(10).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(100).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(100).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(101).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(101).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(102).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(102).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(103).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(103).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(104).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(104).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(105).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(105).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(106).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(106).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(107).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(107).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(108).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(108).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(109).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(109).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(11).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(11).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(110).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(110).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(111).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(111).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(112).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(112).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(113).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(113).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(114).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(114).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(115).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(115).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(116).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(116).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(117).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(117).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(118).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(118).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(119).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(119).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(12).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(12).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(120).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(120).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(121).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(121).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(122).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(122).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(123).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(123).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(124).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(124).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(125).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(125).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(126).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(126).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(127).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(127).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(128).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(128).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(129).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(129).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(13).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(13).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(130).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(130).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(131).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(131).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(132).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(132).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(133).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(133).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(134).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(134).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(135).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(135).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(136).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(136).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(137).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(137).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(138).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(138).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(139).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(139).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(14).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(14).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(140).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(140).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(141).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(141).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(142).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(142).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(143).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(143).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(144).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(144).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(145).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(145).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(146).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(146).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(147).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(147).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(148).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(148).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(149).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(149).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(15).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(15).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(150).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(150).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(151).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(151).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(152).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(152).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(153).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(153).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(154).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(154).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(155).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(155).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(156).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(156).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(157).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(157).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(158).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(158).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(159).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(159).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(16).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(16).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(160).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(160).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(161).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(161).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(162).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(162).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(163).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(163).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(164).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(164).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(165).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(165).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(166).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(166).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(167).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(167).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(168).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(168).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(169).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(169).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(17).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(17).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(170).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(170).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(171).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(171).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(172).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(172).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(173).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(173).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(174).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(174).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(175).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(175).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(176).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(176).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(177).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(177).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(178).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(178).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(179).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(179).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(18).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(18).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(180).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(180).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(181).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(181).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(182).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(182).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(183).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(183).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(184).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(184).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(185).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(185).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(186).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(186).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(187).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(187).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(188).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(188).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(189).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(189).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(19).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(19).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(190).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(190).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(191).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(191).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(192).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(192).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(193).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(193).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(194).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(194).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(195).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(195).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(196).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(196).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(197).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(197).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(198).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(198).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(199).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(199).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(2).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(2).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(20).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(20).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(200).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(200).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(201).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(201).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(202).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(202).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(203).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(203).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(204).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(204).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(205).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(205).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(206).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(206).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(207).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(207).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(208).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(208).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(209).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(209).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(21).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(21).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(210).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(210).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(211).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(211).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(212).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(212).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(213).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(213).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(214).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(214).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(215).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(215).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(216).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(216).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(217).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(217).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(218).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(218).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(219).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(219).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(22).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(22).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(220).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(220).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(221).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(221).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(222).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(222).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(223).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(223).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(224).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(224).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(225).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(225).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(226).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(226).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(227).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(227).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(228).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(228).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(229).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(229).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(23).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(23).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(230).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(230).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(231).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(231).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(232).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(232).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(233).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(233).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(234).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(234).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(235).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(235).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(236).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(236).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(237).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(237).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(238).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(238).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(239).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(239).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(24).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(24).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(240).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(240).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(241).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(241).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(242).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(242).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(243).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(243).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(244).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(244).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(245).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(245).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(246).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(246).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(247).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(247).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(248).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(248).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(249).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(249).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(25).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(25).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(250).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(250).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(251).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(251).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(252).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(252).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(253).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(253).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(254).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(254).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(255).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(255).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(256).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(256).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(257).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(257).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(258).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(258).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(259).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(259).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(26).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(26).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(260).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(260).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(261).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(261).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(262).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(262).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(263).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(263).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(264).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(264).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(265).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(265).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(266).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(266).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(267).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(267).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(268).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(268).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(269).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(269).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(27).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(27).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(270).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(270).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(271).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(271).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(272).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(272).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(273).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(273).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(274).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(274).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(275).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(275).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(276).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(276).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(277).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(277).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(278).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(278).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(279).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(279).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(28).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(28).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(280).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(280).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(281).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(281).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(282).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(282).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(283).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(283).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(284).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(284).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(285).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(285).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(286).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(286).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(287).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(287).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(288).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(288).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(289).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(289).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(29).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(29).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(290).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(290).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(291).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(291).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(292).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(292).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(293).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(293).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(294).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(294).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(295).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(295).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(296).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(296).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(297).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(297).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(298).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(298).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(299).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(299).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(3).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(3).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(30).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(30).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(300).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(300).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(301).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(301).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(302).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(302).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(303).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(303).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(304).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(304).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(305).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(305).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(306).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(306).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(307).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(307).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(308).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(308).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(309).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(309).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(31).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(31).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(310).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(310).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(311).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(311).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(312).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(312).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(313).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(313).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(314).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(314).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(315).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(315).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(316).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(316).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(317).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(317).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(318).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(318).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(319).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(319).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(32).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(32).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(320).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(320).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(321).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(321).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(322).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(322).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(323).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(323).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(324).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(324).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(325).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(325).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(326).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(326).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(327).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(327).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(328).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(328).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(329).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(329).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(33).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(33).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(330).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(330).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(331).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(331).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(332).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(332).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(333).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(333).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(334).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(334).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(335).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(335).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(336).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(336).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(337).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(337).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(338).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(338).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(339).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(339).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(34).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(34).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(340).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(340).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(341).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(341).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(342).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(342).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(343).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(343).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(344).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(344).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(345).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(345).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(346).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(346).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(347).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(347).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(348).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(348).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(349).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(349).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(35).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(35).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(350).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(350).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(351).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(351).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(352).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(352).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(353).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(353).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(354).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(354).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(355).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(355).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(356).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(356).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(357).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(357).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(358).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(358).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(359).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(359).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(36).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(36).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(360).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(360).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(361).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(361).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(362).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(362).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(363).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(363).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(364).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(364).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(365).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(365).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(366).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(366).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(367).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(367).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(368).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(368).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(369).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(369).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(37).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(37).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(370).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(370).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(371).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(371).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(372).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(372).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(373).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(373).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(374).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(374).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(375).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(375).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(376).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(376).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(377).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(377).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(378).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(378).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(379).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(379).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(38).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(38).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(380).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(380).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(381).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(381).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(382).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(382).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(383).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(383).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(384).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(384).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(385).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(385).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(386).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(386).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(387).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(387).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(388).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(388).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(389).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(389).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(39).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(39).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(390).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(390).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(391).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(391).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(392).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(392).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(393).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(393).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(394).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(394).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(395).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(395).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(396).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(396).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(397).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(397).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(398).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(398).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(399).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(399).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(4).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(4).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(40).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(40).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(400).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(400).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(401).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(401).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(402).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(402).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(403).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(403).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(404).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(404).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(405).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(405).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(406).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(406).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(407).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(407).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(408).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(408).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(409).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(409).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(41).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(41).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(410).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(410).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(411).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(411).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(412).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(412).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(413).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(413).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(414).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(414).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(415).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(415).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(416).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(416).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(417).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(417).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(418).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(418).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(419).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(419).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(42).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(42).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(420).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(420).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(421).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(421).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(422).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(422).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(423).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(423).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(424).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(424).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(425).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(425).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(426).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(426).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(427).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(427).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(428).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(428).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(429).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(429).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(43).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(43).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(430).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(430).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(431).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(431).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(432).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(432).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(433).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(433).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(434).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(434).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(435).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(435).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(436).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(436).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(437).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(437).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(438).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(438).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(439).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(439).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(44).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(44).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(440).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(440).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(441).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(441).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(442).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(442).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(443).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(443).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(444).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(444).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(445).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(445).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(446).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(446).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(447).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(447).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(448).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(448).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(449).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(449).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(45).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(45).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(450).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(450).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(451).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(451).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(452).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(452).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(453).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(453).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(454).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(454).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(455).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(455).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(456).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(456).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(457).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(457).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(458).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(458).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(459).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(459).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(46).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(46).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(460).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(460).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(461).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(461).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(462).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(462).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(463).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(463).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(464).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(464).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(465).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(465).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(466).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(466).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(467).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(467).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(468).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(468).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(469).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(469).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(47).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(47).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(470).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(470).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(471).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(471).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(472).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(472).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(473).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(473).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(474).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(474).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(475).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(475).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(476).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(476).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(477).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(477).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(478).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(478).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(479).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(479).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(48).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(48).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(480).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(480).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(481).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(481).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(482).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(482).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(483).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(483).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(484).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(484).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(485).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(485).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(486).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(486).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(487).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(487).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(488).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(488).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(489).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(489).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(49).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(49).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(490).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(490).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(491).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(491).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(492).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(492).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(493).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(493).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(494).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(494).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(495).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(495).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(496).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(496).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(497).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(497).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(498).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(498).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(499).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(499).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(5).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(5).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(50).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(50).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(500).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(500).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(501).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(501).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(502).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(502).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(503).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(503).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(504).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(504).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(505).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(505).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(506).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(506).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(507).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(507).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(508).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(508).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(509).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(509).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(51).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(51).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(510).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(510).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(52).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(52).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(53).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(53).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(54).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(54).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(55).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(55).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(56).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(56).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(57).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(57).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(58).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(58).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(59).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(59).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(6).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(6).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(60).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(60).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(61).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(61).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(62).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(62).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(63).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(63).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(64).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(64).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(65).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(65).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(66).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(66).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(67).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(67).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(68).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(68).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(69).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(69).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(7).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(7).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(70).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(70).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(71).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(71).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(72).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(72).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(73).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(73).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(74).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(74).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(75).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(75).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(76).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(76).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(77).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(77).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(78).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(78).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(79).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(79).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(8).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(8).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(80).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(80).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(81).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(81).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(82).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(82).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(83).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(83).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(84).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(84).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(85).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(85).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(86).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(86).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(87).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(87).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(88).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(88).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(89).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(89).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(9).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(9).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(90).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(90).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(91).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(91).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(92).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(92).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(93).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(93).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(94).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(94).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(95).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(95).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(96).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(96).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(97).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(97).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(98).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(98).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.(99).cnf.cdb
+|   |   |   |   DE10_Lite_Computer.(99).cnf.hdb
+|   |   |   |   DE10_Lite_Computer.asm.qmsg
+|   |   |   |   DE10_Lite_Computer.asm.rdb
+|   |   |   |   DE10_Lite_Computer.asm_labs.ddb
+|   |   |   |   DE10_Lite_Computer.autoh_e40e1.map.reg_db.cdb
+|   |   |   |   DE10_Lite_Computer.cmp.bpm
+|   |   |   |   DE10_Lite_Computer.cmp.cdb
+|   |   |   |   DE10_Lite_Computer.cmp.hdb
+|   |   |   |   DE10_Lite_Computer.cmp.idb
+|   |   |   |   DE10_Lite_Computer.cmp.logdb
+|   |   |   |   DE10_Lite_Computer.cmp.rdb
+|   |   |   |   DE10_Lite_Computer.cmp_merge.kpt
+|   |   |   |   DE10_Lite_Computer.db_info
+|   |   |   |   DE10_Lite_Computer.fit.qmsg
+|   |   |   |   DE10_Lite_Computer.hier_info
+|   |   |   |   DE10_Lite_Computer.hif
+|   |   |   |   DE10_Lite_Computer.lpc.html
+|   |   |   |   DE10_Lite_Computer.lpc.rdb
+|   |   |   |   DE10_Lite_Computer.lpc.txt
+|   |   |   |   DE10_Lite_Computer.map.ammdb
+|   |   |   |   DE10_Lite_Computer.map.bpm
+|   |   |   |   DE10_Lite_Computer.map.cdb
+|   |   |   |   DE10_Lite_Computer.map.hdb
+|   |   |   |   DE10_Lite_Computer.map.kpt
+|   |   |   |   DE10_Lite_Computer.map.logdb
+|   |   |   |   DE10_Lite_Computer.map.qmsg
+|   |   |   |   DE10_Lite_Computer.map.rdb
+|   |   |   |   DE10_Lite_Computer.map_bb.cdb
+|   |   |   |   DE10_Lite_Computer.map_bb.hdb
+|   |   |   |   DE10_Lite_Computer.map_bb.logdb
+|   |   |   |   DE10_Lite_Computer.pre_map.hdb
+|   |   |   |   DE10_Lite_Computer.quiproj.21828.rdr.flock
+|   |   |   |   DE10_Lite_Computer.ram0_altera_up_video_ascii_rom_128_204429e5.hdl.mif
+|   |   |   |   DE10_Lite_Computer.root_partition.map.reg_db.cdb
+|   |   |   |   DE10_Lite_Computer.routing.rdb
+|   |   |   |   DE10_Lite_Computer.rtlv.hdb
+|   |   |   |   DE10_Lite_Computer.rtlv_sg.cdb
+|   |   |   |   DE10_Lite_Computer.rtlv_sg_swap.cdb
+|   |   |   |   DE10_Lite_Computer.sld_design_entry_dsc.sci
+|   |   |   |   DE10_Lite_Computer.smart_action.txt
+|   |   |   |   DE10_Lite_Computer.smp_dump.txt
+|   |   |   |   DE10_Lite_Computer.sta.qmsg
+|   |   |   |   DE10_Lite_Computer.sta.rdb
+|   |   |   |   DE10_Lite_Computer.sta_cmp.6_slow_1200mv_85c.tdb
+|   |   |   |   DE10_Lite_Computer.tiscmp.fast_1200mv_0c.ddb
+|   |   |   |   DE10_Lite_Computer.tiscmp.slow_1200mv_0c.ddb
+|   |   |   |   DE10_Lite_Computer.tiscmp.slow_1200mv_85c.ddb
+|   |   |   |   DE10_Lite_Computer.tis_db_list.ddb
+|   |   |   |   DE10_Lite_Computer.tmw_info
+|   |   |   |   DE10_Lite_Computer.vpr.ammdb
+|   |   |   |   DE10_Lite_Computer.zippleback_io_sim_cache.ff_0c_fast.hsd
+|   |   |   |   DE10_Lite_Computer.zippleback_io_sim_cache.tt_0c_slow.hsd
+|   |   |   |   DE10_Lite_Computer.zippleback_io_sim_cache.tt_85c_slow.hsd
+|   |   |   |   DE10_Lite_Computer_partition_pins.json
+|   |   |   |   decode_97a.tdf
+|   |   |   |   dffpipe_0v8.tdf
+|   |   |   |   dffpipe_1v8.tdf
+|   |   |   |   dffpipe_2v8.tdf
+|   |   |   |   dffpipe_3v8.tdf
+|   |   |   |   dffpipe_4v8.tdf
+|   |   |   |   lpm_divide_4vl.tdf
+|   |   |   |   mult_dus.tdf
+|   |   |   |   mux_63b.tdf
+|   |   |   |   mux_99c.tdf
+|   |   |   |   mux_9d7.tdf
+|   |   |   |   mux_r7c.tdf
+|   |   |   |   mux_t7c.tdf
+|   |   |   |   scfifo_3t21.tdf
+|   |   |   |   scfifo_7f91.tdf
+|   |   |   |   scfifo_9621.tdf
+|   |   |   |   scfifo_ff91.tdf
+|   |   |   |   scfifo_fr21.tdf
+|   |   |   |   shift_taps_3fm.tdf
+|   |   |   |   shift_taps_5fm.tdf
+|   |   |   |   shift_taps_cgm.tdf
+|   |   |   |   shift_taps_dgm.tdf
+|   |   |   |   shift_taps_egm.tdf
+|   |   |   |   shift_taps_fgm.tdf
+|   |   |   |   shift_taps_ggm.tdf
+|   |   |   |   shift_taps_hgm.tdf
+|   |   |   |   shift_taps_igm.tdf
+|   |   |   |   shift_taps_jgm.tdf
+|   |   |   |   shift_taps_kgm.tdf
+|   |   |   |   shift_taps_lgm.tdf
+|   |   |   |   shift_taps_mgm.tdf
+|   |   |   |   shift_taps_rgm.tdf
+|   |   |   |   sign_div_unsign_6nh.tdf
+|   |   |   |   
+|   |   |   \---ip
+|   |   |       \---slda7f67b63
+|   |   |           |   alt_sld_fab.qip
+|   |   |           |   alt_sld_fab.sopcinfo
+|   |   |           |   alt_sld_fab.v
+|   |   |           |   alt_sld_fab_wrapper_hw.tcl
+|   |   |           |   alt_sld_fab__report.html
+|   |   |           |   alt_sld_fab__report.xml
+|   |   |           |   
+|   |   |           \---submodules
+|   |   |                   alt_sld_fab_alt_sld_fab.v
+|   |   |                   alt_sld_fab_alt_sld_fab_ident.sv
+|   |   |                   alt_sld_fab_alt_sld_fab_presplit.sv
+|   |   |                   alt_sld_fab_alt_sld_fab_sldfabric.vhd
+|   |   |                   alt_sld_fab_alt_sld_fab_splitter.sv
+|   |   |                   
+|   |   +---incremental_db
+|   |   |   |   README
+|   |   |   |   
+|   |   |   \---compiled_partitions
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.ammdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.cdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.dfp
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.hdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.logdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.cmp.rcfdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.map.cdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.map.dpi
+|   |   |           DE10_Lite_Computer.autoh_e40e1.map.hdb
+|   |   |           DE10_Lite_Computer.autoh_e40e1.map.kpt
+|   |   |           DE10_Lite_Computer.autoh_e40e1.map.logdb
+|   |   |           DE10_Lite_Computer.db_info
+|   |   |           DE10_Lite_Computer.root_partition.cmp.ammdb
+|   |   |           DE10_Lite_Computer.root_partition.cmp.cdb
+|   |   |           DE10_Lite_Computer.root_partition.cmp.dfp
+|   |   |           DE10_Lite_Computer.root_partition.cmp.hdb
+|   |   |           DE10_Lite_Computer.root_partition.cmp.logdb
+|   |   |           DE10_Lite_Computer.root_partition.cmp.rcfdb
+|   |   |           DE10_Lite_Computer.root_partition.map.cdb
+|   |   |           DE10_Lite_Computer.root_partition.map.dpi
+|   |   |           DE10_Lite_Computer.root_partition.map.hbdb.cdb
+|   |   |           DE10_Lite_Computer.root_partition.map.hbdb.hb_info
+|   |   |           DE10_Lite_Computer.root_partition.map.hbdb.hdb
+|   |   |           DE10_Lite_Computer.root_partition.map.hbdb.sig
+|   |   |           DE10_Lite_Computer.root_partition.map.hdb
+|   |   |           DE10_Lite_Computer.root_partition.map.kpt
+|   |   |           DE10_Lite_Computer.rrp.hdb
+|   |   |           
+|   |   \---software
+|   |       +---tp_app
+|   |       |   |   .cproject
+|   |       |   |   .project
+|   |       |   |   avalon_pwm_regs.h
+|   |       |   |   create-this-app
+|   |       |   |   hello_world.c
+|   |       |   |   Makefile
+|   |       |   |   readme.txt
+|   |       |   |   tp_app.elf
+|   |       |   |   tp_app.map
+|   |       |   |   tp_app.objdump
+|   |       |   |   
+|   |       |   +---.settings
+|   |       |   |       language.settings.xml
+|   |       |   |       
+|   |       |   \---obj
+|   |       |       \---default
+|   |       |               hello_world.d
+|   |       |               hello_world.o
+|   |       |               
+|   |       \---tp_bsp
+|   |           |   .cproject
+|   |           |   .force_relink
+|   |           |   .project
+|   |           |   alt_sys_init.c
+|   |           |   libhal_bsp.a
+|   |           |   linker.h
+|   |           |   linker.x
+|   |           |   Makefile
+|   |           |   memory.gdb
+|   |           |   mem_init.mk
+|   |           |   public.mk
+|   |           |   settings.bsp
+|   |           |   summary.html
+|   |           |   system.h
+|   |           |   
+|   |           +---.settings
+|   |           |       language.settings.xml
+|   |           |       
+|   |           +---drivers
+|   |           |   +---inc
+|   |           |   |       altera_avalon_jtag_uart.h
+|   |           |   |       altera_avalon_jtag_uart_fd.h
+|   |           |   |       altera_avalon_jtag_uart_regs.h
+|   |           |   |       altera_avalon_pio_regs.h
+|   |           |   |       altera_avalon_sysid_qsys.h
+|   |           |   |       altera_avalon_sysid_qsys_regs.h
+|   |           |   |       altera_avalon_timer.h
+|   |           |   |       altera_avalon_timer_regs.h
+|   |           |   |       
+|   |           |   \---src
+|   |           |           altera_avalon_jtag_uart_fd.c
+|   |           |           altera_avalon_jtag_uart_init.c
+|   |           |           altera_avalon_jtag_uart_ioctl.c
+|   |           |           altera_avalon_jtag_uart_read.c
+|   |           |           altera_avalon_jtag_uart_write.c
+|   |           |           altera_avalon_sysid_qsys.c
+|   |           |           altera_avalon_timer_sc.c
+|   |           |           altera_avalon_timer_ts.c
+|   |           |           altera_avalon_timer_vars.c
+|   |           |           
+|   |           +---HAL
+|   |           |   +---inc
+|   |           |   |   |   altera_nios2_gen2_irq.h
+|   |           |   |   |   alt_types.h
+|   |           |   |   |   io.h
+|   |           |   |   |   nios2.h
+|   |           |   |   |   
+|   |           |   |   +---os
+|   |           |   |   |       alt_flag.h
+|   |           |   |   |       alt_hooks.h
+|   |           |   |   |       alt_sem.h
+|   |           |   |   |       alt_syscall.h
+|   |           |   |   |       
+|   |           |   |   +---priv
+|   |           |   |   |       alt_alarm.h
+|   |           |   |   |       alt_busy_sleep.h
+|   |           |   |   |       alt_dev_llist.h
+|   |           |   |   |       alt_exception_handler_registry.h
+|   |           |   |   |       alt_file.h
+|   |           |   |   |       alt_iic_isr_register.h
+|   |           |   |   |       alt_irq_table.h
+|   |           |   |   |       alt_legacy_irq.h
+|   |           |   |   |       alt_no_error.h
+|   |           |   |   |       nios2_gmon_data.h
+|   |           |   |   |       
+|   |           |   |   \---sys
+|   |           |   |           alt_alarm.h
+|   |           |   |           alt_cache.h
+|   |           |   |           alt_debug.h
+|   |           |   |           alt_dev.h
+|   |           |   |           alt_dma.h
+|   |           |   |           alt_dma_dev.h
+|   |           |   |           alt_driver.h
+|   |           |   |           alt_errno.h
+|   |           |   |           alt_exceptions.h
+|   |           |   |           alt_flash.h
+|   |           |   |           alt_flash_dev.h
+|   |           |   |           alt_flash_types.h
+|   |           |   |           alt_irq.h
+|   |           |   |           alt_irq_entry.h
+|   |           |   |           alt_license_reminder_ucosii.h
+|   |           |   |           alt_llist.h
+|   |           |   |           alt_load.h
+|   |           |   |           alt_log_printf.h
+|   |           |   |           alt_set_args.h
+|   |           |   |           alt_sim.h
+|   |           |   |           alt_stack.h
+|   |           |   |           alt_stdio.h
+|   |           |   |           alt_sys_init.h
+|   |           |   |           alt_sys_wrappers.h
+|   |           |   |           alt_timestamp.h
+|   |           |   |           alt_warning.h
+|   |           |   |           ioctl.h
+|   |           |   |           termios.h
+|   |           |   |           
+|   |           |   \---src
+|   |           |           altera_nios2_gen2_irq.c
+|   |           |           alt_alarm_start.c
+|   |           |           alt_busy_sleep.c
+|   |           |           alt_close.c
+|   |           |           alt_dcache_flush.c
+|   |           |           alt_dcache_flush_all.c
+|   |           |           alt_dcache_flush_no_writeback.c
+|   |           |           alt_dev.c
+|   |           |           alt_dev_llist_insert.c
+|   |           |           alt_dma_rxchan_open.c
+|   |           |           alt_dma_txchan_open.c
+|   |           |           alt_do_ctors.c
+|   |           |           alt_do_dtors.c
+|   |           |           alt_ecc_fatal_entry.S
+|   |           |           alt_ecc_fatal_exception.c
+|   |           |           alt_environ.c
+|   |           |           alt_env_lock.c
+|   |           |           alt_errno.c
+|   |           |           alt_exception_entry.S
+|   |           |           alt_exception_muldiv.S
+|   |           |           alt_exception_trap.S
+|   |           |           alt_execve.c
+|   |           |           alt_exit.c
+|   |           |           alt_fcntl.c
+|   |           |           alt_fd_lock.c
+|   |           |           alt_fd_unlock.c
+|   |           |           alt_find_dev.c
+|   |           |           alt_find_file.c
+|   |           |           alt_flash_dev.c
+|   |           |           alt_fork.c
+|   |           |           alt_fstat.c
+|   |           |           alt_fs_reg.c
+|   |           |           alt_getchar.c
+|   |           |           alt_getpid.c
+|   |           |           alt_gettod.c
+|   |           |           alt_get_fd.c
+|   |           |           alt_gmon.c
+|   |           |           alt_icache_flush.c
+|   |           |           alt_icache_flush_all.c
+|   |           |           alt_iic.c
+|   |           |           alt_iic_isr_register.c
+|   |           |           alt_instruction_exception_entry.c
+|   |           |           alt_instruction_exception_register.c
+|   |           |           alt_ioctl.c
+|   |           |           alt_io_redirect.c
+|   |           |           alt_irq_entry.S
+|   |           |           alt_irq_handler.c
+|   |           |           alt_irq_register.c
+|   |           |           alt_irq_vars.c
+|   |           |           alt_isatty.c
+|   |           |           alt_kill.c
+|   |           |           alt_link.c
+|   |           |           alt_load.c
+|   |           |           alt_log_macro.S
+|   |           |           alt_log_printf.c
+|   |           |           alt_lseek.c
+|   |           |           alt_main.c
+|   |           |           alt_malloc_lock.c
+|   |           |           alt_mcount.S
+|   |           |           alt_open.c
+|   |           |           alt_printf.c
+|   |           |           alt_putchar.c
+|   |           |           alt_putcharbuf.c
+|   |           |           alt_putstr.c
+|   |           |           alt_read.c
+|   |           |           alt_release_fd.c
+|   |           |           alt_remap_cached.c
+|   |           |           alt_remap_uncached.c
+|   |           |           alt_rename.c
+|   |           |           alt_sbrk.c
+|   |           |           alt_settod.c
+|   |           |           alt_software_exception.S
+|   |           |           alt_stat.c
+|   |           |           alt_tick.c
+|   |           |           alt_times.c
+|   |           |           alt_uncached_free.c
+|   |           |           alt_uncached_malloc.c
+|   |           |           alt_unlink.c
+|   |           |           alt_usleep.c
+|   |           |           alt_wait.c
+|   |           |           alt_write.c
+|   |           |           crt0.S
+|   |           |           
+|   |           \---obj
+|   |               |   alt_sys_init.d
+|   |               |   alt_sys_init.o
+|   |               |   
+|   |               +---drivers
+|   |               |   \---src
+|   |               |           altera_avalon_jtag_uart_fd.d
+|   |               |           altera_avalon_jtag_uart_fd.o
+|   |               |           altera_avalon_jtag_uart_init.d
+|   |               |           altera_avalon_jtag_uart_init.o
+|   |               |           altera_avalon_jtag_uart_ioctl.d
+|   |               |           altera_avalon_jtag_uart_ioctl.o
+|   |               |           altera_avalon_jtag_uart_read.d
+|   |               |           altera_avalon_jtag_uart_read.o
+|   |               |           altera_avalon_jtag_uart_write.d
+|   |               |           altera_avalon_jtag_uart_write.o
+|   |               |           altera_avalon_sysid_qsys.d
+|   |               |           altera_avalon_sysid_qsys.o
+|   |               |           altera_avalon_timer_sc.d
+|   |               |           altera_avalon_timer_sc.o
+|   |               |           altera_avalon_timer_ts.d
+|   |               |           altera_avalon_timer_ts.o
+|   |               |           altera_avalon_timer_vars.d
+|   |               |           altera_avalon_timer_vars.o
+|   |               |           
+|   |               \---HAL
+|   |                   \---src
+|   |                           altera_nios2_gen2_irq.d
+|   |                           altera_nios2_gen2_irq.o
+|   |                           alt_alarm_start.d
+|   |                           alt_alarm_start.o
+|   |                           alt_busy_sleep.d
+|   |                           alt_busy_sleep.o
+|   |                           alt_close.d
+|   |                           alt_close.o
+|   |                           alt_dcache_flush.d
+|   |                           alt_dcache_flush.o
+|   |                           alt_dcache_flush_all.d
+|   |                           alt_dcache_flush_all.o
+|   |                           alt_dcache_flush_no_writeback.d
+|   |                           alt_dcache_flush_no_writeback.o
+|   |                           alt_dev.d
+|   |                           alt_dev.o
+|   |                           alt_dev_llist_insert.d
+|   |                           alt_dev_llist_insert.o
+|   |                           alt_dma_rxchan_open.d
+|   |                           alt_dma_rxchan_open.o
+|   |                           alt_dma_txchan_open.d
+|   |                           alt_dma_txchan_open.o
+|   |                           alt_do_ctors.d
+|   |                           alt_do_ctors.o
+|   |                           alt_do_dtors.d
+|   |                           alt_do_dtors.o
+|   |                           alt_ecc_fatal_entry.d
+|   |                           alt_ecc_fatal_entry.o
+|   |                           alt_ecc_fatal_exception.d
+|   |                           alt_ecc_fatal_exception.o
+|   |                           alt_environ.d
+|   |                           alt_environ.o
+|   |                           alt_env_lock.d
+|   |                           alt_env_lock.o
+|   |                           alt_errno.d
+|   |                           alt_errno.o
+|   |                           alt_exception_entry.d
+|   |                           alt_exception_entry.o
+|   |                           alt_exception_muldiv.d
+|   |                           alt_exception_muldiv.o
+|   |                           alt_exception_trap.d
+|   |                           alt_exception_trap.o
+|   |                           alt_execve.d
+|   |                           alt_execve.o
+|   |                           alt_exit.d
+|   |                           alt_exit.o
+|   |                           alt_fcntl.d
+|   |                           alt_fcntl.o
+|   |                           alt_fd_lock.d
+|   |                           alt_fd_lock.o
+|   |                           alt_fd_unlock.d
+|   |                           alt_fd_unlock.o
+|   |                           alt_find_dev.d
+|   |                           alt_find_dev.o
+|   |                           alt_find_file.d
+|   |                           alt_find_file.o
+|   |                           alt_flash_dev.d
+|   |                           alt_flash_dev.o
+|   |                           alt_fork.d
+|   |                           alt_fork.o
+|   |                           alt_fstat.d
+|   |                           alt_fstat.o
+|   |                           alt_fs_reg.d
+|   |                           alt_fs_reg.o
+|   |                           alt_getchar.d
+|   |                           alt_getchar.o
+|   |                           alt_getpid.d
+|   |                           alt_getpid.o
+|   |                           alt_gettod.d
+|   |                           alt_gettod.o
+|   |                           alt_get_fd.d
+|   |                           alt_get_fd.o
+|   |                           alt_gmon.d
+|   |                           alt_gmon.o
+|   |                           alt_icache_flush.d
+|   |                           alt_icache_flush.o
+|   |                           alt_icache_flush_all.d
+|   |                           alt_icache_flush_all.o
+|   |                           alt_iic.d
+|   |                           alt_iic.o
+|   |                           alt_iic_isr_register.d
+|   |                           alt_iic_isr_register.o
+|   |                           alt_instruction_exception_entry.d
+|   |                           alt_instruction_exception_entry.o
+|   |                           alt_instruction_exception_register.d
+|   |                           alt_instruction_exception_register.o
+|   |                           alt_ioctl.d
+|   |                           alt_ioctl.o
+|   |                           alt_io_redirect.d
+|   |                           alt_io_redirect.o
+|   |                           alt_irq_entry.d
+|   |                           alt_irq_entry.o
+|   |                           alt_irq_handler.d
+|   |                           alt_irq_handler.o
+|   |                           alt_irq_register.d
+|   |                           alt_irq_register.o
+|   |                           alt_irq_vars.d
+|   |                           alt_irq_vars.o
+|   |                           alt_isatty.d
+|   |                           alt_isatty.o
+|   |                           alt_kill.d
+|   |                           alt_kill.o
+|   |                           alt_link.d
+|   |                           alt_link.o
+|   |                           alt_load.d
+|   |                           alt_load.o
+|   |                           alt_log_macro.d
+|   |                           alt_log_macro.o
+|   |                           alt_log_printf.d
+|   |                           alt_log_printf.o
+|   |                           alt_lseek.d
+|   |                           alt_lseek.o
+|   |                           alt_main.d
+|   |                           alt_main.o
+|   |                           alt_malloc_lock.d
+|   |                           alt_malloc_lock.o
+|   |                           alt_mcount.d
+|   |                           alt_mcount.o
+|   |                           alt_open.d
+|   |                           alt_open.o
+|   |                           alt_printf.d
+|   |                           alt_printf.o
+|   |                           alt_putchar.d
+|   |                           alt_putchar.o
+|   |                           alt_putcharbuf.d
+|   |                           alt_putcharbuf.o
+|   |                           alt_putstr.d
+|   |                           alt_putstr.o
+|   |                           alt_read.d
+|   |                           alt_read.o
+|   |                           alt_release_fd.d
+|   |                           alt_release_fd.o
+|   |                           alt_remap_cached.d
+|   |                           alt_remap_cached.o
+|   |                           alt_remap_uncached.d
+|   |                           alt_remap_uncached.o
+|   |                           alt_rename.d
+|   |                           alt_rename.o
+|   |                           alt_sbrk.d
+|   |                           alt_sbrk.o
+|   |                           alt_settod.d
+|   |                           alt_settod.o
+|   |                           alt_software_exception.d
+|   |                           alt_software_exception.o
+|   |                           alt_stat.d
+|   |                           alt_stat.o
+|   |                           alt_tick.d
+|   |                           alt_tick.o
+|   |                           alt_times.d
+|   |                           alt_times.o
+|   |                           alt_uncached_free.d
+|   |                           alt_uncached_free.o
+|   |                           alt_uncached_malloc.d
+|   |                           alt_uncached_malloc.o
+|   |                           alt_unlink.d
+|   |                           alt_unlink.o
+|   |                           alt_usleep.d
+|   |                           alt_usleep.o
+|   |                           alt_wait.d
+|   |                           alt_wait.o
+|   |                           alt_write.d
+|   |                           alt_write.o
+|   |                           crt0.d
+|   |                           crt0.o
+|   |                           
+|   +---Test_neopixel
+|   |   |   test_neopixel.qpf
+|   |   |   test_neopixel.qsf
+|   |   |   test_neopixel.qws
+|   |   |   test_neopixel.sdc
+|   |   |   
+|   |   +---.qsys_edit
+|   |   |       filters.xml
+|   |   |       preferences.xml
+|   |   |       
+|   |   +---db
+|   |   |       .cmp.kpt
+|   |   |       test_neopixel.(0).cnf.cdb
+|   |   |       test_neopixel.(0).cnf.hdb
+|   |   |       test_neopixel.(1).cnf.cdb
+|   |   |       test_neopixel.(1).cnf.hdb
+|   |   |       test_neopixel.asm.qmsg
+|   |   |       test_neopixel.asm.rdb
+|   |   |       test_neopixel.asm_labs.ddb
+|   |   |       test_neopixel.cbx.xml
+|   |   |       test_neopixel.cmp.bpm
+|   |   |       test_neopixel.cmp.cdb
+|   |   |       test_neopixel.cmp.hdb
+|   |   |       test_neopixel.cmp.idb
+|   |   |       test_neopixel.cmp.logdb
+|   |   |       test_neopixel.cmp.rdb
+|   |   |       test_neopixel.cmp_merge.kpt
+|   |   |       test_neopixel.db_info
+|   |   |       test_neopixel.fit.qmsg
+|   |   |       test_neopixel.hier_info
+|   |   |       test_neopixel.hif
+|   |   |       test_neopixel.lpc.html
+|   |   |       test_neopixel.lpc.rdb
+|   |   |       test_neopixel.lpc.txt
+|   |   |       test_neopixel.map.ammdb
+|   |   |       test_neopixel.map.bpm
+|   |   |       test_neopixel.map.cdb
+|   |   |       test_neopixel.map.hdb
+|   |   |       test_neopixel.map.kpt
+|   |   |       test_neopixel.map.logdb
+|   |   |       test_neopixel.map.qmsg
+|   |   |       test_neopixel.map.rdb
+|   |   |       test_neopixel.map_bb.cdb
+|   |   |       test_neopixel.map_bb.hdb
+|   |   |       test_neopixel.map_bb.logdb
+|   |   |       test_neopixel.pplq.rdb
+|   |   |       test_neopixel.pre_map.hdb
+|   |   |       test_neopixel.root_partition.map.reg_db.cdb
+|   |   |       test_neopixel.routing.rdb
+|   |   |       test_neopixel.rtlv.hdb
+|   |   |       test_neopixel.rtlv_sg.cdb
+|   |   |       test_neopixel.rtlv_sg_swap.cdb
+|   |   |       test_neopixel.sld_design_entry.sci
+|   |   |       test_neopixel.sld_design_entry_dsc.sci
+|   |   |       test_neopixel.smart_action.txt
+|   |   |       test_neopixel.smp_dump.txt
+|   |   |       test_neopixel.sta.qmsg
+|   |   |       test_neopixel.sta.rdb
+|   |   |       test_neopixel.sta_cmp.7_slow_1200mv_85c.tdb
+|   |   |       test_neopixel.tiscmp.fastest_slow_1200mv_0c.ddb
+|   |   |       test_neopixel.tiscmp.fastest_slow_1200mv_85c.ddb
+|   |   |       test_neopixel.tiscmp.fast_1200mv_0c.ddb
+|   |   |       test_neopixel.tiscmp.slow_1200mv_0c.ddb
+|   |   |       test_neopixel.tiscmp.slow_1200mv_85c.ddb
+|   |   |       test_neopixel.tis_db_list.ddb
+|   |   |       test_neopixel.tmw_info
+|   |   |       test_neopixel.vpr.ammdb
+|   |   |       test_neopixel.zippleback_io_sim_cache.ff_0c_fast.hsd
+|   |   |       test_neopixel.zippleback_io_sim_cache.ii_0c_slow.hsd
+|   |   |       test_neopixel.zippleback_io_sim_cache.ii_85c_slow.hsd
+|   |   |       test_neopixel_partition_pins.json
+|   |   |       
+|   |   +---incremental_db
+|   |   |   |   README
+|   |   |   |   
+|   |   |   \---compiled_partitions
+|   |   |           test_neopixel.db_info
+|   |   |           test_neopixel.root_partition.cmp.ammdb
+|   |   |           test_neopixel.root_partition.cmp.cdb
+|   |   |           test_neopixel.root_partition.cmp.dfp
+|   |   |           test_neopixel.root_partition.cmp.hdb
+|   |   |           test_neopixel.root_partition.cmp.logdb
+|   |   |           test_neopixel.root_partition.cmp.rcfdb
+|   |   |           test_neopixel.root_partition.map.cdb
+|   |   |           test_neopixel.root_partition.map.dpi
+|   |   |           test_neopixel.root_partition.map.hbdb.cdb
+|   |   |           test_neopixel.root_partition.map.hbdb.hb_info
+|   |   |           test_neopixel.root_partition.map.hbdb.hdb
+|   |   |           test_neopixel.root_partition.map.hbdb.sig
+|   |   |           test_neopixel.root_partition.map.hdb
+|   |   |           test_neopixel.root_partition.map.kpt
+|   |   |           test_neopixel.rrp.hdb
+|   |   |           
+|   |   \---output_files
+|   |           test_neopixel.asm.rpt
+|   |           test_neopixel.done
+|   |           test_neopixel.fit.rpt
+|   |           test_neopixel.fit.smsg
+|   |           test_neopixel.fit.summary
+|   |           test_neopixel.flow.rpt
+|   |           test_neopixel.jdi
+|   |           test_neopixel.map.rpt
+|   |           test_neopixel.map.summary
+|   |           test_neopixel.pin
+|   |           test_neopixel.pof
+|   |           test_neopixel.sld
+|   |           test_neopixel.sof
+|   |           test_neopixel.sta.rpt
+|   |           test_neopixel.sta.summary
+|   |           
+|   +---test_servo_1_2_3
+|   |   |   test_servo_1_2_3.qpf
+|   |   |   test_servo_1_2_3.qsf
+|   |   |   test_servo_1_2_3.qws
+|   |   |   top_level_test_servo_1_2_3_seg.vhd
+|   |   |   top_level_test_servo_1_2_3_seg.vhd.bak
+|   |   |   
+|   |   +---db
+|   |   |       .cmp.kpt
+|   |   |       add_sub_arg.tdf
+|   |   |       add_sub_t3c.tdf
+|   |   |       add_sub_u3c.tdf
+|   |   |       alt_u_div_0fe.tdf
+|   |   |       alt_u_div_6fe.tdf
+|   |   |       alt_u_div_8fe.tdf
+|   |   |       alt_u_div_aie.tdf
+|   |   |       alt_u_div_cke.tdf
+|   |   |       alt_u_div_ihe.tdf
+|   |   |       alt_u_div_mke.tdf
+|   |   |       alt_u_div_ohe.tdf
+|   |   |       lpm_divide_2nl.tdf
+|   |   |       lpm_divide_4vl.tdf
+|   |   |       lpm_divide_9sl.tdf
+|   |   |       lpm_divide_csl.tdf
+|   |   |       lpm_divide_gkl.tdf
+|   |   |       lpm_divide_itl.tdf
+|   |   |       lpm_divide_ltl.tdf
+|   |   |       lpm_divide_utl.tdf
+|   |   |       prev_cmp_test_servo_1_2_3.qmsg
+|   |   |       prev_cmp_test_telemetre_1_2_2.qmsg
+|   |   |       sign_div_unsign_0mh.tdf
+|   |   |       sign_div_unsign_1nh.tdf
+|   |   |       sign_div_unsign_6nh.tdf
+|   |   |       sign_div_unsign_bkh.tdf
+|   |   |       sign_div_unsign_ekh.tdf
+|   |   |       sign_div_unsign_fkh.tdf
+|   |   |       sign_div_unsign_klh.tdf
+|   |   |       sign_div_unsign_nlh.tdf
+|   |   |       test_servo_1_2_3.(0).cnf.cdb
+|   |   |       test_servo_1_2_3.(0).cnf.hdb
+|   |   |       test_servo_1_2_3.(1).cnf.cdb
+|   |   |       test_servo_1_2_3.(1).cnf.hdb
+|   |   |       test_servo_1_2_3.(10).cnf.cdb
+|   |   |       test_servo_1_2_3.(10).cnf.hdb
+|   |   |       test_servo_1_2_3.(11).cnf.cdb
+|   |   |       test_servo_1_2_3.(11).cnf.hdb
+|   |   |       test_servo_1_2_3.(12).cnf.cdb
+|   |   |       test_servo_1_2_3.(12).cnf.hdb
+|   |   |       test_servo_1_2_3.(13).cnf.cdb
+|   |   |       test_servo_1_2_3.(13).cnf.hdb
+|   |   |       test_servo_1_2_3.(14).cnf.cdb
+|   |   |       test_servo_1_2_3.(14).cnf.hdb
+|   |   |       test_servo_1_2_3.(15).cnf.cdb
+|   |   |       test_servo_1_2_3.(15).cnf.hdb
+|   |   |       test_servo_1_2_3.(16).cnf.cdb
+|   |   |       test_servo_1_2_3.(16).cnf.hdb
+|   |   |       test_servo_1_2_3.(17).cnf.cdb
+|   |   |       test_servo_1_2_3.(17).cnf.hdb
+|   |   |       test_servo_1_2_3.(18).cnf.cdb
+|   |   |       test_servo_1_2_3.(18).cnf.hdb
+|   |   |       test_servo_1_2_3.(19).cnf.cdb
+|   |   |       test_servo_1_2_3.(19).cnf.hdb
+|   |   |       test_servo_1_2_3.(2).cnf.cdb
+|   |   |       test_servo_1_2_3.(2).cnf.hdb
+|   |   |       test_servo_1_2_3.(20).cnf.cdb
+|   |   |       test_servo_1_2_3.(20).cnf.hdb
+|   |   |       test_servo_1_2_3.(21).cnf.cdb
+|   |   |       test_servo_1_2_3.(21).cnf.hdb
+|   |   |       test_servo_1_2_3.(22).cnf.cdb
+|   |   |       test_servo_1_2_3.(22).cnf.hdb
+|   |   |       test_servo_1_2_3.(23).cnf.cdb
+|   |   |       test_servo_1_2_3.(23).cnf.hdb
+|   |   |       test_servo_1_2_3.(24).cnf.cdb
+|   |   |       test_servo_1_2_3.(24).cnf.hdb
+|   |   |       test_servo_1_2_3.(25).cnf.cdb
+|   |   |       test_servo_1_2_3.(25).cnf.hdb
+|   |   |       test_servo_1_2_3.(26).cnf.cdb
+|   |   |       test_servo_1_2_3.(26).cnf.hdb
+|   |   |       test_servo_1_2_3.(3).cnf.cdb
+|   |   |       test_servo_1_2_3.(3).cnf.hdb
+|   |   |       test_servo_1_2_3.(4).cnf.cdb
+|   |   |       test_servo_1_2_3.(4).cnf.hdb
+|   |   |       test_servo_1_2_3.(5).cnf.cdb
+|   |   |       test_servo_1_2_3.(5).cnf.hdb
+|   |   |       test_servo_1_2_3.(6).cnf.cdb
+|   |   |       test_servo_1_2_3.(6).cnf.hdb
+|   |   |       test_servo_1_2_3.(7).cnf.cdb
+|   |   |       test_servo_1_2_3.(7).cnf.hdb
+|   |   |       test_servo_1_2_3.(8).cnf.cdb
+|   |   |       test_servo_1_2_3.(8).cnf.hdb
+|   |   |       test_servo_1_2_3.(9).cnf.cdb
+|   |   |       test_servo_1_2_3.(9).cnf.hdb
+|   |   |       test_servo_1_2_3.asm.qmsg
+|   |   |       test_servo_1_2_3.asm.rdb
+|   |   |       test_servo_1_2_3.asm_labs.ddb
+|   |   |       test_servo_1_2_3.cbx.xml
+|   |   |       test_servo_1_2_3.cmp.bpm
+|   |   |       test_servo_1_2_3.cmp.cdb
+|   |   |       test_servo_1_2_3.cmp.hdb
+|   |   |       test_servo_1_2_3.cmp.idb
+|   |   |       test_servo_1_2_3.cmp.logdb
+|   |   |       test_servo_1_2_3.cmp.rdb
+|   |   |       test_servo_1_2_3.cmp_merge.kpt
+|   |   |       test_servo_1_2_3.db_info
+|   |   |       test_servo_1_2_3.fit.qmsg
+|   |   |       test_servo_1_2_3.hier_info
+|   |   |       test_servo_1_2_3.hif
+|   |   |       test_servo_1_2_3.lpc.html
+|   |   |       test_servo_1_2_3.lpc.rdb
+|   |   |       test_servo_1_2_3.lpc.txt
+|   |   |       test_servo_1_2_3.map.ammdb
+|   |   |       test_servo_1_2_3.map.bpm
+|   |   |       test_servo_1_2_3.map.cdb
+|   |   |       test_servo_1_2_3.map.hdb
+|   |   |       test_servo_1_2_3.map.kpt
+|   |   |       test_servo_1_2_3.map.logdb
+|   |   |       test_servo_1_2_3.map.qmsg
+|   |   |       test_servo_1_2_3.map.rdb
+|   |   |       test_servo_1_2_3.map_bb.cdb
+|   |   |       test_servo_1_2_3.map_bb.hdb
+|   |   |       test_servo_1_2_3.map_bb.logdb
+|   |   |       test_servo_1_2_3.pplq.rdb
+|   |   |       test_servo_1_2_3.pre_map.hdb
+|   |   |       test_servo_1_2_3.root_partition.map.reg_db.cdb
+|   |   |       test_servo_1_2_3.routing.rdb
+|   |   |       test_servo_1_2_3.rtlv.hdb
+|   |   |       test_servo_1_2_3.rtlv_sg.cdb
+|   |   |       test_servo_1_2_3.rtlv_sg_swap.cdb
+|   |   |       test_servo_1_2_3.sld_design_entry.sci
+|   |   |       test_servo_1_2_3.sld_design_entry_dsc.sci
+|   |   |       test_servo_1_2_3.smart_action.txt
+|   |   |       test_servo_1_2_3.sta.qmsg
+|   |   |       test_servo_1_2_3.sta.rdb
+|   |   |       test_servo_1_2_3.sta_cmp.7_slow_1200mv_85c.tdb
+|   |   |       test_servo_1_2_3.tiscmp.fastest_slow_1200mv_0c.ddb
+|   |   |       test_servo_1_2_3.tiscmp.fastest_slow_1200mv_85c.ddb
+|   |   |       test_servo_1_2_3.tiscmp.fast_1200mv_0c.ddb
+|   |   |       test_servo_1_2_3.tiscmp.slow_1200mv_0c.ddb
+|   |   |       test_servo_1_2_3.tiscmp.slow_1200mv_85c.ddb
+|   |   |       test_servo_1_2_3.tis_db_list.ddb
+|   |   |       test_servo_1_2_3.tmw_info
+|   |   |       test_servo_1_2_3.vpr.ammdb
+|   |   |       test_servo_1_2_3.zippleback_io_sim_cache.ff_0c_fast.hsd
+|   |   |       test_servo_1_2_3.zippleback_io_sim_cache.ii_0c_slow.hsd
+|   |   |       test_servo_1_2_3.zippleback_io_sim_cache.ii_85c_slow.hsd
+|   |   |       test_servo_1_2_3_partition_pins.json
+|   |   |       test_telemetre_1_2_2.(0).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(0).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(1).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(1).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(10).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(10).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(11).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(11).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(12).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(12).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(13).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(13).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(14).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(14).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(15).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(15).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(16).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(16).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(17).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(17).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(18).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(18).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(19).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(19).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(2).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(2).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(20).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(20).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(3).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(3).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(4).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(4).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(5).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(5).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(6).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(6).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(7).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(7).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(8).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(8).cnf.hdb
+|   |   |       test_telemetre_1_2_2.(9).cnf.cdb
+|   |   |       test_telemetre_1_2_2.(9).cnf.hdb
+|   |   |       test_telemetre_1_2_2.asm.qmsg
+|   |   |       test_telemetre_1_2_2.asm.rdb
+|   |   |       test_telemetre_1_2_2.asm_labs.ddb
+|   |   |       test_telemetre_1_2_2.cmp.bpm
+|   |   |       test_telemetre_1_2_2.cmp.cdb
+|   |   |       test_telemetre_1_2_2.cmp.hdb
+|   |   |       test_telemetre_1_2_2.cmp.idb
+|   |   |       test_telemetre_1_2_2.cmp.logdb
+|   |   |       test_telemetre_1_2_2.cmp.rdb
+|   |   |       test_telemetre_1_2_2.cmp_merge.kpt
+|   |   |       test_telemetre_1_2_2.db_info
+|   |   |       test_telemetre_1_2_2.fit.qmsg
+|   |   |       test_telemetre_1_2_2.hier_info
+|   |   |       test_telemetre_1_2_2.hif
+|   |   |       test_telemetre_1_2_2.lpc.html
+|   |   |       test_telemetre_1_2_2.lpc.rdb
+|   |   |       test_telemetre_1_2_2.lpc.txt
+|   |   |       test_telemetre_1_2_2.map.ammdb
+|   |   |       test_telemetre_1_2_2.map.bpm
+|   |   |       test_telemetre_1_2_2.map.cdb
+|   |   |       test_telemetre_1_2_2.map.hdb
+|   |   |       test_telemetre_1_2_2.map.kpt
+|   |   |       test_telemetre_1_2_2.map.logdb
+|   |   |       test_telemetre_1_2_2.map.qmsg
+|   |   |       test_telemetre_1_2_2.map.rdb
+|   |   |       test_telemetre_1_2_2.map_bb.cdb
+|   |   |       test_telemetre_1_2_2.map_bb.hdb
+|   |   |       test_telemetre_1_2_2.map_bb.logdb
+|   |   |       test_telemetre_1_2_2.pplq.rdb
+|   |   |       test_telemetre_1_2_2.pre_map.hdb
+|   |   |       test_telemetre_1_2_2.root_partition.map.reg_db.cdb
+|   |   |       test_telemetre_1_2_2.routing.rdb
+|   |   |       test_telemetre_1_2_2.rtlv.hdb
+|   |   |       test_telemetre_1_2_2.rtlv_sg.cdb
+|   |   |       test_telemetre_1_2_2.rtlv_sg_swap.cdb
+|   |   |       test_telemetre_1_2_2.sld_design_entry.sci
+|   |   |       test_telemetre_1_2_2.sld_design_entry_dsc.sci
+|   |   |       test_telemetre_1_2_2.smart_action.txt
+|   |   |       test_telemetre_1_2_2.smp_dump.txt
+|   |   |       test_telemetre_1_2_2.sta.qmsg
+|   |   |       test_telemetre_1_2_2.sta.rdb
+|   |   |       test_telemetre_1_2_2.sta_cmp.7_slow_1200mv_85c.tdb
+|   |   |       test_telemetre_1_2_2.tiscmp.fastest_slow_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.fastest_slow_1200mv_85c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.fast_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.slow_1200mv_0c.ddb
+|   |   |       test_telemetre_1_2_2.tiscmp.slow_1200mv_85c.ddb
+|   |   |       test_telemetre_1_2_2.tis_db_list.ddb
+|   |   |       test_telemetre_1_2_2.tmw_info
+|   |   |       test_telemetre_1_2_2.vpr.ammdb
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ff_0c_fast.hsd
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ii_0c_slow.hsd
+|   |   |       test_telemetre_1_2_2.zippleback_io_sim_cache.ii_85c_slow.hsd
+|   |   |       test_telemetre_1_2_2_partition_pins.json
+|   |   |       
+|   |   +---incremental_db
+|   |   |   |   README
+|   |   |   |   
+|   |   |   \---compiled_partitions
+|   |   |           test_servo_1_2_3.db_info
+|   |   |           test_servo_1_2_3.root_partition.cmp.ammdb
+|   |   |           test_servo_1_2_3.root_partition.cmp.cdb
+|   |   |           test_servo_1_2_3.root_partition.cmp.dfp
+|   |   |           test_servo_1_2_3.root_partition.cmp.hdb
+|   |   |           test_servo_1_2_3.root_partition.cmp.logdb
+|   |   |           test_servo_1_2_3.root_partition.cmp.rcfdb
+|   |   |           test_servo_1_2_3.root_partition.map.cdb
+|   |   |           test_servo_1_2_3.root_partition.map.dpi
+|   |   |           test_servo_1_2_3.root_partition.map.hbdb.cdb
+|   |   |           test_servo_1_2_3.root_partition.map.hbdb.hb_info
+|   |   |           test_servo_1_2_3.root_partition.map.hbdb.hdb
+|   |   |           test_servo_1_2_3.root_partition.map.hbdb.sig
+|   |   |           test_servo_1_2_3.root_partition.map.hdb
+|   |   |           test_servo_1_2_3.root_partition.map.kpt
+|   |   |           test_servo_1_2_3.rrp.hdb
+|   |   |           test_telemetre_1_2_2.db_info
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.ammdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.dfp
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.logdb
+|   |   |           test_telemetre_1_2_2.root_partition.cmp.rcfdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.dpi
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.cdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.hb_info
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.hbdb.sig
+|   |   |           test_telemetre_1_2_2.root_partition.map.hdb
+|   |   |           test_telemetre_1_2_2.root_partition.map.kpt
+|   |   |           test_telemetre_1_2_2.rrp.hdb
+|   |   |           
+|   |   \---output_files
+|   |           test_servo_1_2_3.asm.rpt
+|   |           test_servo_1_2_3.done
+|   |           test_servo_1_2_3.fit.rpt
+|   |           test_servo_1_2_3.fit.smsg
+|   |           test_servo_1_2_3.fit.summary
+|   |           test_servo_1_2_3.flow.rpt
+|   |           test_servo_1_2_3.jdi
+|   |           test_servo_1_2_3.map.rpt
+|   |           test_servo_1_2_3.map.summary
+|   |           test_servo_1_2_3.pin
+|   |           test_servo_1_2_3.pof
+|   |           test_servo_1_2_3.sld
+|   |           test_servo_1_2_3.sof
+|   |           test_servo_1_2_3.sta.rpt
+|   |           test_servo_1_2_3.sta.summary
+|   |           test_telemetre_1_2_2.asm.rpt
+|   |           test_telemetre_1_2_2.cdf
+|   |           test_telemetre_1_2_2.done
+|   |           test_telemetre_1_2_2.fit.rpt
+|   |           test_telemetre_1_2_2.fit.smsg
+|   |           test_telemetre_1_2_2.fit.summary
+|   |           test_telemetre_1_2_2.flow.rpt
+|   |           test_telemetre_1_2_2.jdi
+|   |           test_telemetre_1_2_2.map.rpt
+|   |           test_telemetre_1_2_2.map.summary
+|   |           test_telemetre_1_2_2.pin
+|   |           test_telemetre_1_2_2.pof
+|   |           test_telemetre_1_2_2.sld
+|   |           test_telemetre_1_2_2.sof
+|   |           test_telemetre_1_2_2.sta.rpt
+|   |           test_telemetre_1_2_2.sta.summary
+|   |           
+|   +---test_servo_2_4_3
+|   |       avalon_hex6.vhd
+|   |       DE10-Lite Golden Top (assignement des pins).zip
+|   |       DE10-Lite_User_Manual.pdf
+|   |       extension_servo_avalon_hw.tcl
+|   |       Makefile
+|   |       new_component_hw.tcl
+|   |       new_component_hw.tcl~
+|   |       nios2_system.qsys
+|   |       nios2_system.sopcinfo
+|   |       pwm_avalon.vhd
+|   |       pwm_avalon_hw.tcl
+|   |       telemetre_us_avalon_hw.tcl
+|   |       test_servo_2_4_3.qpf
+|   |       top_level.qsf
+|   |       top_level.qsf.bak
+|   |       top_level.qws
+|   |       top_level.vhd
+|   |       top_level.vhd.bak
+|   |       TP2_DE10-Lite_Custom_peripheral_v2026.pdf
+|   |       
+|   +---test_servo_telemetre_neopixel
+|   |       avalon_hex6.vhd
+|   |       DE10-Lite Golden Top (assignement des pins).zip
+|   |       DE10-Lite_User_Manual.pdf
+|   |       extension_neopixel_avalon_hw.tcl
+|   |       extension_servo_avalon_hw.tcl
+|   |       Makefile
+|   |       new_component_hw.tcl
+|   |       new_component_hw.tcl~
+|   |       nios2_system.qsys
+|   |       nios2_system.sopcinfo
+|   |       pwm_avalon.vhd
+|   |       pwm_avalon_hw.tcl
+|   |       telemetre_us_avalon_hw.tcl
+|   |       test_servo_telemetre_neopixel.qpf
+|   |       top_level.qsf
+|   |       top_level.qsf.bak
+|   |       top_level.vhd
+|   |       top_level.vhd.bak
+|   |       TP2_DE10-Lite_Custom_peripheral_v2026.pdf
+|   |       
 |   +---test_telemetre_1_2_2
 |   |   |   test_telemetre_1_2_2.qpf
 |   |   |   test_telemetre_1_2_2.qsf
@@ -97,8 +2516,6 @@ C:.
 |   |   |       test_telemetre_1_2_2.(2).cnf.hdb
 |   |   |       test_telemetre_1_2_2.(20).cnf.cdb
 |   |   |       test_telemetre_1_2_2.(20).cnf.hdb
-|   |   |       test_telemetre_1_2_2.(21).cnf.cdb
-|   |   |       test_telemetre_1_2_2.(21).cnf.hdb
 |   |   |       test_telemetre_1_2_2.(3).cnf.cdb
 |   |   |       test_telemetre_1_2_2.(3).cnf.hdb
 |   |   |       test_telemetre_1_2_2.(4).cnf.cdb
@@ -210,6 +2627,9 @@ C:.
 |   \---test_telemetre_1_2_3
 |           .gitignore
 |           avalon_hex6.vhd
+|           DE10-Lite Golden Top (assignement des pins).zip
+|           DE10-Lite_User_Manual.pdf
+|           git_push.bat
 |           Makefile
 |           new_component_hw.tcl
 |           new_component_hw.tcl~
@@ -217,12 +2637,14 @@ C:.
 |           nios2_system.sopcinfo
 |           pwm_avalon.vhd
 |           pwm_avalon_hw.tcl
-|           test_telemetre.qpf
+|           telemetre_us_avalon_hw.tcl
+|           test_telemetre_1_2_3.qpf
 |           top_level.qsf
 |           top_level.qsf.bak
 |           top_level.qws
 |           top_level.vhd
 |           top_level.vhd.bak
+|           TP2_DE10-Lite_Custom_peripheral_v2026.pdf
 |           
 +---Rapport
 |       banc_registre.md
@@ -237,9 +2659,19 @@ C:.
 |       
 +---simu
 |   |   path_modelsim.bat
+|   |   simuEXTENSION_NEOPIXEL_AVALON.do
+|   |   simuEXTENSION_SERVO_AVALON.do
 |   |   simuMUL_2_TO_1.do
+|   |   simuNEOPIXEL.do
+|   |   simuSERVOMOTEUR.do
+|   |   simuTELEMETRE_US_AVALON.do
 |   |   simuTELEMETRE_US_HC_SR04.do
+|   |   tb_extension_neopixel_avalon.vhd
+|   |   tb_extension_servo_avalon.vhd
 |   |   tb_mul_2_to_1.vhd
+|   |   tb_neopixel.vhd
+|   |   tb_servomoteur.vhd
+|   |   tb_telemetre_us_avalon.vhd
 |   |   tb_telemetre_us_hc_sr04.vhd
 |   |   vsim.wlf
 |   |   
@@ -252,8 +2684,14 @@ C:.
 |           _vmake
 |           
 \---src
+        extension_neopixel_avalon.vhd
+        extension_servo_avalon.vhd
         mul_2_to_1.vhd
+        neopixel.vhd
+        servomoteur.vhd
         SevenSeg.vhd
         telemetre_us_avalon.vhd
         telemetre_us_hc_sr04.vhd
+        telemetre_us_hc_sr04.vhd.bak
+        top_level_test_neopixel.vhd
         
