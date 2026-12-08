@@ -1,2 +1,2 @@
 
-git status && git add . && git commit -m "servo + telemetre + neopixel" && git push
+git status && git add . && git commit -m "Neo pixel fini" && git push

@@ -15,8 +15,6 @@
 
 // TIMER_0 : 1 tick = 1 ms (configuration du BSP)
 #define PERIODE_LECTURE_MS 65u
-#define STABILISATION_MS   400u
-#define PERIODE_AUTO_MS    550u
 #define NB_ABSENCES_MAX    3u
 
 // NeoPixel : 12 registres RGB + registre commande/statut
@@ -24,11 +22,11 @@
 #define NB_SECTEURS          12
 #define PAS_SECTEUR_DEG     (ANGLE_MAX / NB_SECTEURS)
 #define LED_DEBUT            0
-#define STABILISATION_AUTO_MS 250u
 
 #if LED_DEBUT < 0 || LED_DEBUT + NB_SECTEURS > NB_LED
 #error "Selection des LED hors limites"
 #endif
+// Duree du flash et attente avant le prochain angle en automatique.
 #define DUREE_LED_MS        300u
 #define REG_COMMANDE_LED    15
 #define LED_ETEINTE         0x00000000u
@@ -241,7 +239,6 @@ int main(void)
     uint32_t distance_affichee = DIST_MAX_CM;
     uint32_t nb_absences = 0;
     uint32_t maintenant;
-    uint32_t instant_angle = 0;
     uint32_t derniere_lecture = 0;
     uint32_t dernier_tick = 0;
     unsigned long boucles_sans_tick = 0;
@@ -255,7 +252,6 @@ int main(void)
     int ancien_angle = -1;
     int sens = 1;
     int mesure_auto_faite = 0;
-    int premiere_mesure_auto = 1;
 
     reset_filtre();
     reset_neopixel();
@@ -264,7 +260,9 @@ int main(void)
     printf("=== MINI PROJET RADAR 2D ===\n");
     printf("SW0 : filtre ; SW1 : automatique\n");
     printf("SW9..SW2 : angle manuel\n");
-    printf("AUTO : mesures obligatoires a 0, 15, ..., 180 degres\n\n");
+    printf("AUTO : mesures de 0 a 180 degres, pas de %d degres\n", PAS_AUTO);
+    printf("Duree LED : %lu ms ; intervalle lecture : %lu ms\n\n",
+           (unsigned long)DUREE_LED_MS, (unsigned long)PERIODE_LECTURE_MS);
 
     if (alt_ticks_per_second() != 1000u)
     {
@@ -301,7 +299,6 @@ int main(void)
             {
                 angle = 0;
                 sens = 1;
-                premiere_mesure_auto = 1;
             }
 
             ancien_mode_auto = mode_auto;
@@ -322,11 +319,10 @@ int main(void)
         }
         else if (ancien_angle >= 0 &&
                  mesure_auto_faite &&
-                 (uint32_t)(maintenant - instant_angle) >= PERIODE_AUTO_MS &&
                  (uint32_t)(maintenant - derniere_lecture) >= DUREE_LED_MS)
         {
             // Avancer uniquement apres la lecture, meme sans echo.
-            // Le NeoPixel ne peut pas bloquer le balayage.
+            // Attendre DUREE_LED_MS, sans attendre le registre BUSY.
             if (angle >= ANGLE_MAX)
                 sens = -1;
             else if (angle <= 0)
@@ -346,10 +342,9 @@ int main(void)
             IOWR(EXTENSION_SERVO_AVALON_0_BASE, 0, angle);
             afficher_angle(angle);
             ancien_angle = angle;
-            instant_angle = maintenant;
             mesure_auto_faite = 0;
 
-            // En manuel, attendre une position stable.
+            // Aucun delai de stabilisation du servo.
             // Conserver la derniere distance au lieu d'afficher FFF.
             if (!mode_auto)
                 reset_filtre();
@@ -365,12 +360,9 @@ int main(void)
         }
 
         // En automatique : une seule lecture par position de mesure.
-        // En manuel : lectures regulieres apres stabilisation.
-        if (((mode_auto && !mesure_auto_faite &&
-              (uint32_t)(maintenant - instant_angle) >=
-                  (premiere_mesure_auto ? STABILISATION_MS : STABILISATION_AUTO_MS)) ||
-             (!mode_auto &&
-              (uint32_t)(maintenant - instant_angle) >= STABILISATION_MS)) &&
+        // En manuel : lectures regulieres, sans stabilisation.
+        // Respecter uniquement l'intervalle minimal entre lectures.
+        if ((!mode_auto || !mesure_auto_faite) &&
             (uint32_t)(maintenant - derniere_lecture) >= PERIODE_LECTURE_MS)
         {
             derniere_lecture = maintenant;
@@ -378,7 +370,6 @@ int main(void)
             if (mode_auto)
             {
                 mesure_auto_faite = 1;
-                premiere_mesure_auto = 0;
                 // Rearmer a chaque position, y compris 165 et 180 degres
                 // qui utilisent la meme LED.
                 led_deja_allumee = 0;
