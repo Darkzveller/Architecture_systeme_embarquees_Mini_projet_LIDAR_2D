@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Sun Dec 06 20:59:17 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : test_servo_1_2_3
+Top-level Entity Name : top_level_test_servo_1_2_3_seg
+Family : MAX 10
+Total logic elements : 764
+    Total combinational functions : 744
+    Dedicated logic registers : 58
+Total registers : 58
+Total pins : 47
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

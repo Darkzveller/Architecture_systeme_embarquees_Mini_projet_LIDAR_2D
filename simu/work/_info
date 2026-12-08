@@ -302,25 +302,67 @@ R58
 !i113 1
 o-93
 R12
+Eextension_servo_avalon
+Z60 w1796586540
+R2
+R3
+R4
+Z61 dC:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/simu
+Z62 8../src/extension_servo_avalon.vhd
+Z63 F../src/extension_servo_avalon.vhd
+l0
+L6
+V?MG>CJ4C1dY>MZ`K3;Xl80
+!s100 zBh_G8a2=QSejW5Ef`DbY0
+R7
+31
+Z64 !s110 1796590361
+!i10b 1
+Z65 !s108 1796590361.000000
+Z66 !s90 -reportprogress|300|-93|../src/extension_servo_avalon.vhd|
+Z67 !s107 ../src/extension_servo_avalon.vhd|
+!i113 1
+o-93
+R12
+Abehavioral
+Z68 DEx4 work 11 servomoteur 0 22 FjcTfQD;<Og_N?U7NBd`03
+R2
+R3
+R4
+Z69 DEx4 work 22 extension_servo_avalon 0 22 ?MG>CJ4C1dY>MZ`K3;Xl80
+l25
+L23
+VGOBLZ^>2oYdnE>AL2=P@i2
+!s100 5EQEEC>5j9E58z8G7N_lO0
+R7
+31
+R64
+!i10b 1
+R65
+R66
+R67
+!i113 1
+o-93
+R12
 Einstruction_memory
-Z60 w1781076966
+Z70 w1781076966
 R2
 R3
 R4
 R0
-Z61 8../src/instruction_memory.vhd
-Z62 F../src/instruction_memory.vhd
+Z71 8../src/instruction_memory.vhd
+Z72 F../src/instruction_memory.vhd
 l0
 L4
 VS^LoWfL3<44XSIh7daPh_0
 !s100 B4o`Nmc74i^iCV3oAF7?K0
 R7
 31
-Z63 !s110 1781461368
+Z73 !s110 1781461368
 !i10b 1
-Z64 !s108 1781461368.000000
-Z65 !s90 -reportprogress|300|-93|../src/instruction_memory.vhd|
-Z66 !s107 ../src/instruction_memory.vhd|
+Z74 !s108 1781461368.000000
+Z75 !s90 -reportprogress|300|-93|../src/instruction_memory.vhd|
+Z76 !s107 ../src/instruction_memory.vhd|
 !i113 1
 o-93
 R12
@@ -328,29 +370,29 @@ Artl
 R2
 R3
 R4
-Z67 DEx4 work 18 instruction_memory 0 22 S^LoWfL3<44XSIh7daPh_0
+Z77 DEx4 work 18 instruction_memory 0 22 S^LoWfL3<44XSIh7daPh_0
 l42
 L11
 VLDPOK:5f?J4IeYLEa<5k83
 !s100 =ZO0Ch;i]g=HNSPRjj?P<2
 R7
 31
-R63
+R73
 !i10b 1
-R64
-R65
-R66
+R74
+R75
+R76
 !i113 1
 o-93
 R12
 Emul_2_to_1
-Z68 w1779452574
+Z78 w1779452574
 R2
 R3
 R4
 R0
-Z69 8../src/MUL_2_TO_1.vhd
-Z70 F../src/MUL_2_TO_1.vhd
+Z79 8../src/MUL_2_TO_1.vhd
+Z80 F../src/MUL_2_TO_1.vhd
 l0
 L5
 V4Y_0jSNz0EeY2dVC_2?kC1
@@ -359,9 +401,9 @@ R7
 31
 R38
 !i10b 1
-Z71 !s108 1781461371.000000
-Z72 !s90 -reportprogress|300|-93|../src/MUL_2_TO_1.vhd|
-Z73 !s107 ../src/MUL_2_TO_1.vhd|
+Z81 !s108 1781461371.000000
+Z82 !s90 -reportprogress|300|-93|../src/MUL_2_TO_1.vhd|
+Z83 !s107 ../src/MUL_2_TO_1.vhd|
 !i113 1
 o-93
 R12
@@ -378,89 +420,48 @@ R7
 31
 R38
 !i10b 1
-R71
-R72
-R73
+R81
+R82
+R83
 !i113 1
 o-93
 R12
 Eproc_mono_cycle
-Z74 w1781455506
+Z84 w1781455506
 R2
 R3
 R4
 R0
-Z75 8../src/proc_mono_cycle.vhd
-Z76 F../src/proc_mono_cycle.vhd
+Z85 8../src/proc_mono_cycle.vhd
+Z86 F../src/proc_mono_cycle.vhd
 l0
 L5
 VFGizNMbc7C8jl@6j`XdV83
 !s100 =7Cfg<VDz7JGlK`SVYz[02
 R7
 31
-Z77 !s110 1781461374
+Z87 !s110 1781461374
 !i10b 1
-Z78 !s108 1781461373.000000
-Z79 !s90 -reportprogress|300|-93|../src/proc_mono_cycle.vhd|
-Z80 !s107 ../src/proc_mono_cycle.vhd|
+Z88 !s108 1781461373.000000
+Z89 !s90 -reportprogress|300|-93|../src/proc_mono_cycle.vhd|
+Z90 !s107 ../src/proc_mono_cycle.vhd|
 !i113 1
 o-93
 R12
 Artl
-Z81 DEx4 work 9 seven_seg 0 22 :B0HG>YTJ[c^04RH?US1A1
+Z91 DEx4 work 9 seven_seg 0 22 :B0HG>YTJ[c^04RH?US1A1
 R44
 R43
 R59
-Z82 DEx4 work 24 unit_gestion_instruction 0 22 `oMS6UM6>Vj68F@n]FM9c0
+Z92 DEx4 work 24 unit_gestion_instruction 0 22 `oMS6UM6>Vj68F@n]FM9c0
 R2
 R3
 R4
-Z83 DEx4 work 15 proc_mono_cycle 0 22 FGizNMbc7C8jl@6j`XdV83
+Z93 DEx4 work 15 proc_mono_cycle 0 22 FGizNMbc7C8jl@6j`XdV83
 l47
 L17
 V0XJ2H;64m_<>]UdYz;eJ;1
 !s100 hhjm8a?a3OcZh9?gB0NHg1
-R7
-31
-R77
-!i10b 1
-R78
-R79
-R80
-!i113 1
-o-93
-R12
-Ereg_psr
-Z84 w1781449250
-R2
-R3
-R4
-R0
-Z85 8../src/REG_PSR.vhd
-Z86 F../src/REG_PSR.vhd
-l0
-L5
-V]@^?=d<ceQdhWAC<WHz]o3
-!s100 mzF<7LZGX;6Il6N7S23hJ3
-R7
-31
-Z87 !s110 1781449799
-!i10b 1
-Z88 !s108 1781449798.000000
-Z89 !s90 -reportprogress|300|-93|../src/REG_PSR.vhd|
-Z90 !s107 ../src/REG_PSR.vhd|
-!i113 1
-o-93
-R12
-Abehavioral
-R2
-R3
-R4
-Z91 DEx4 work 7 reg_psr 0 22 ]@^?=d<ceQdhWAC<WHz]o3
-l17
-L15
-VnQLL[>`aMO]_M6IZ^b5lZ1
-!s100 PTJD_LVTcMP72hSZYV^PF3
 R7
 31
 R87
@@ -471,14 +472,96 @@ R90
 !i113 1
 o-93
 R12
-Eseven_seg
-Z92 w1781461128
+Ereg_psr
+Z94 w1781449250
 R2
 R3
 R4
 R0
-Z93 8../src/SEVEN_SEG.vhd
-Z94 F../src/SEVEN_SEG.vhd
+Z95 8../src/REG_PSR.vhd
+Z96 F../src/REG_PSR.vhd
+l0
+L5
+V]@^?=d<ceQdhWAC<WHz]o3
+!s100 mzF<7LZGX;6Il6N7S23hJ3
+R7
+31
+Z97 !s110 1781449799
+!i10b 1
+Z98 !s108 1781449798.000000
+Z99 !s90 -reportprogress|300|-93|../src/REG_PSR.vhd|
+Z100 !s107 ../src/REG_PSR.vhd|
+!i113 1
+o-93
+R12
+Abehavioral
+R2
+R3
+R4
+Z101 DEx4 work 7 reg_psr 0 22 ]@^?=d<ceQdhWAC<WHz]o3
+l17
+L15
+VnQLL[>`aMO]_M6IZ^b5lZ1
+!s100 PTJD_LVTcMP72hSZYV^PF3
+R7
+31
+R97
+!i10b 1
+R98
+R99
+R100
+!i113 1
+o-93
+R12
+Eservomoteur
+Z102 w1796578932
+R2
+R3
+R4
+R61
+Z103 8../src/servomoteur.vhd
+Z104 F../src/servomoteur.vhd
+l0
+L5
+VFjcTfQD;<Og_N?U7NBd`03
+!s100 [To7O4lU<D7h5@QnR?MQa0
+R7
+31
+R64
+!i10b 1
+R65
+Z105 !s90 -reportprogress|300|-93|../src/servomoteur.vhd|
+Z106 !s107 ../src/servomoteur.vhd|
+!i113 1
+o-93
+R12
+Abehavioral
+R2
+R3
+R4
+R68
+l33
+L20
+VW`>O>5aXm@AVg?4<`Ua?Z3
+!s100 ZBTG^G0?HoLK297aNh3]b0
+R7
+31
+R64
+!i10b 1
+R65
+R105
+R106
+!i113 1
+o-93
+R12
+Eseven_seg
+Z107 w1781461128
+R2
+R3
+R4
+R0
+Z108 8../src/SEVEN_SEG.vhd
+Z109 F../src/SEVEN_SEG.vhd
 l0
 L31
 V:B0HG>YTJ[c^04RH?US1A1
@@ -487,9 +570,9 @@ R7
 31
 R56
 !i10b 1
-R78
-Z95 !s90 -reportprogress|300|-93|../src/SEVEN_SEG.vhd|
-Z96 !s107 ../src/SEVEN_SEG.vhd|
+R88
+Z110 !s90 -reportprogress|300|-93|../src/SEVEN_SEG.vhd|
+Z111 !s107 ../src/SEVEN_SEG.vhd|
 !i113 1
 o-93
 R12
@@ -497,7 +580,7 @@ Acomb
 R2
 R3
 R4
-R81
+R91
 l43
 L39
 V88XXS[6Ud;WN;lGN0_5PR2
@@ -506,31 +589,31 @@ R7
 31
 R56
 !i10b 1
-R78
-R95
-R96
+R88
+R110
+R111
 !i113 1
 o-93
 R12
 Esign_extension
-Z97 w1781461190
+Z112 w1781461190
 R2
 R3
 R4
 R0
-Z98 8../src/SIGN_EXTENSION.vhd
-Z99 F../src/SIGN_EXTENSION.vhd
+Z113 8../src/SIGN_EXTENSION.vhd
+Z114 F../src/SIGN_EXTENSION.vhd
 l0
 L5
 Vde0WKW]1;H3JRl6cOUc1g0
 !s100 336nzVbX9UKfT63mLdD@e2
 R7
 31
-Z100 !s110 1781461369
+Z115 !s110 1781461369
 !i10b 1
-R64
-Z101 !s90 -reportprogress|300|-93|../src/SIGN_EXTENSION.vhd|
-Z102 !s107 ../src/SIGN_EXTENSION.vhd|
+R74
+Z116 !s90 -reportprogress|300|-93|../src/SIGN_EXTENSION.vhd|
+Z117 !s107 ../src/SIGN_EXTENSION.vhd|
 !i113 1
 o-93
 R12
@@ -545,16 +628,16 @@ VJ3jYkk>kO>BQzLGMZ8B9D0
 !s100 hG=:WI74]3]Y8H=bzAV7j1
 R7
 31
-R100
+R115
 !i10b 1
-R64
-R101
-R102
+R74
+R116
+R117
 !i113 1
 o-93
 R12
 Etb_alu
-Z103 w1778487756
+Z118 w1778487756
 R2
 R3
 R4
@@ -567,9 +650,9 @@ V>WNzJ7e;3`E5_ha810YSJ3
 !s100 407iFd5nb=ezB6_mRfzi^0
 R7
 31
-Z104 !s110 1781262199
+Z119 !s110 1781262199
 !i10b 1
-Z105 !s108 1781262199.000000
+Z120 !s108 1781262199.000000
 R19
 R20
 !i113 1
@@ -587,32 +670,32 @@ V578@E<ZbdXHSD=QC@KH7P2
 !s100 4@;]TabW3:2YdN?0KULD_2
 R7
 31
-R104
+R119
 !i10b 1
-R105
+R120
 R19
 R20
 !i113 1
 o-93
 R12
 Etb_data_memory
-Z106 w1779455340
+Z121 w1779455340
 R3
 R4
 R0
-Z107 8tb_memory_data.vhd
-Z108 Ftb_memory_data.vhd
+Z122 8tb_memory_data.vhd
+Z123 Ftb_memory_data.vhd
 l0
 L4
 V5N9gJkQa6NJ1_R0]hmF<g2
 !s100 bn8Q@W_NQ>V[G10?>m0i=1
 R7
 31
-Z109 !s110 1781269992
+Z124 !s110 1781269992
 !i10b 1
-Z110 !s108 1781269992.000000
-Z111 !s90 -reportprogress|300|-93|tb_memory_data.vhd|
-Z112 !s107 tb_memory_data.vhd|
+Z125 !s108 1781269992.000000
+Z126 !s90 -reportprogress|300|-93|tb_memory_data.vhd|
+Z127 !s107 tb_memory_data.vhd|
 !i113 1
 o-93
 R12
@@ -628,33 +711,33 @@ VA]EW0PHD=>h77=9S=goHi0
 !s100 WYdBoLW?>bTJVzW?JA9@o0
 R7
 31
-R109
+R124
 !i10b 1
-R110
-R111
-R112
+R125
+R126
+R127
 !i113 1
 o-93
 R12
 Etb_datapath
-Z113 w1781264102
+Z128 w1781264102
 R2
 R3
 R4
 R0
-Z114 8tb_datapath.vhd
-Z115 Ftb_datapath.vhd
+Z129 8tb_datapath.vhd
+Z130 Ftb_datapath.vhd
 l0
 L5
 VzgmFe>gC3:jCgj4GmfeS93
 !s100 j=T^jmVNAzD<PWTo_FJie0
 R7
 31
-Z116 !s110 1781265184
+Z131 !s110 1781265184
 !i10b 1
-Z117 !s108 1781265184.000000
-Z118 !s90 -reportprogress|300|-93|tb_datapath.vhd|
-Z119 !s107 tb_datapath.vhd|
+Z132 !s108 1781265184.000000
+Z133 !s90 -reportprogress|300|-93|tb_datapath.vhd|
+Z134 !s107 tb_datapath.vhd|
 !i113 1
 o-93
 R12
@@ -670,33 +753,33 @@ VbJ;>o0_lTUoBSkaJ5^Y4k3
 !s100 MmcS3ZgR@nFeo_WE[9OEe1
 R7
 31
-R116
+R131
 !i10b 1
-R117
-R118
-R119
+R132
+R133
+R134
 !i113 1
 o-93
 R12
 Etb_datapathv2
-Z120 w1781452445
+Z135 w1781452445
 R2
 R3
 R4
 R0
-Z121 8tb_reg_aff.vhd
-Z122 Ftb_reg_aff.vhd
+Z136 8tb_reg_aff.vhd
+Z137 Ftb_reg_aff.vhd
 l0
 L5
 V3meHKlR??fSU2OkO`TFB62
 !s100 Hnz__f8DM7<3iQIKCA@]N1
 R7
 31
-Z123 !s110 1781452453
+Z138 !s110 1781452453
 !i10b 1
-Z124 !s108 1781452453.000000
-Z125 !s90 -reportprogress|300|-93|tb_reg_aff.vhd|
-Z126 !s107 tb_reg_aff.vhd|
+Z139 !s108 1781452453.000000
+Z140 !s90 -reportprogress|300|-93|tb_reg_aff.vhd|
+Z141 !s107 tb_reg_aff.vhd|
 !i113 1
 o-93
 R12
@@ -712,11 +795,11 @@ VaRmH;3Zlb]dnVK_7=izj:0
 !s100 Pjo`Qi>FGQbKMD0OOZ5e42
 R7
 31
-R123
+R138
 !i10b 1
-R124
-R125
-R126
+R139
+R140
+R141
 !i113 1
 o-93
 R12
@@ -744,24 +827,24 @@ w1779460084
 R47
 R46
 Etb_decodeur
-Z127 w1780988648
+Z142 w1780988648
 R2
 R3
 R4
 R0
-Z128 8tb_decodeur.vhd
-Z129 Ftb_decodeur.vhd
+Z143 8tb_decodeur.vhd
+Z144 Ftb_decodeur.vhd
 l0
 L5
 Vkm=UI^]Aa8X:SdNgOQg@G2
 !s100 Ebj]:TLbmjb0k>5bO:;TO3
 R7
 31
-Z130 !s110 1781461031
+Z145 !s110 1781461031
 !i10b 1
-Z131 !s108 1781461031.000000
-Z132 !s90 -reportprogress|300|-93|tb_decodeur.vhd|
-Z133 !s107 tb_decodeur.vhd|
+Z146 !s108 1781461031.000000
+Z147 !s90 -reportprogress|300|-93|tb_decodeur.vhd|
+Z148 !s107 tb_decodeur.vhd|
 !i113 1
 o-93
 R12
@@ -777,32 +860,74 @@ Vmc<g0ag_3IClD1NkTL?0X2
 !s100 9LeYXgfZ^:YSVg0232>9Z0
 R7
 31
-R130
+R145
 !i10b 1
-R131
-R132
-R133
+R146
+R147
+R148
+!i113 1
+o-93
+R12
+Etb_extension_servo_avalon
+R60
+R2
+R3
+R4
+R61
+Z149 8tb_extension_servo_avalon.vhd
+Z150 Ftb_extension_servo_avalon.vhd
+l0
+L6
+V[l7S?K@odC^51oTE41S322
+!s100 `zHSE7e>eEP8jGFzC:ETI3
+R7
+31
+Z151 !s110 1796590362
+!i10b 1
+Z152 !s108 1796590362.000000
+Z153 !s90 -reportprogress|300|-93|tb_extension_servo_avalon.vhd|
+Z154 !s107 tb_extension_servo_avalon.vhd|
+!i113 1
+o-93
+R12
+Atest
+R69
+R2
+R3
+R4
+DEx4 work 25 tb_extension_servo_avalon 0 22 [l7S?K@odC^51oTE41S322
+l17
+L9
+V3zShK4FVPSP5ocb5S6?m^2
+!s100 O<1_e;>U06BYgJeLaA@?Y2
+R7
+31
+R151
+!i10b 1
+R152
+R153
+R154
 !i113 1
 o-93
 R12
 Etb_mul_2_to_1
-Z134 w1779453437
+Z155 w1779453437
 R3
 R4
 R0
-Z135 8tb_mul_2_to_1.vhd
-Z136 Ftb_mul_2_to_1.vhd
+Z156 8tb_mul_2_to_1.vhd
+Z157 Ftb_mul_2_to_1.vhd
 l0
 L4
 Va^ecIJR[PPQdV_5RGB?]S2
 !s100 Hebk^R=3B7LH_gC5kU8F<1
 R7
 31
-Z137 !s110 1781266975
+Z158 !s110 1781266975
 !i10b 1
-Z138 !s108 1781266975.000000
-Z139 !s90 -reportprogress|300|-93|tb_mul_2_to_1.vhd|
-Z140 !s107 tb_mul_2_to_1.vhd|
+Z159 !s108 1781266975.000000
+Z160 !s90 -reportprogress|300|-93|tb_mul_2_to_1.vhd|
+Z161 !s107 tb_mul_2_to_1.vhd|
 !i113 1
 o-93
 R12
@@ -818,38 +943,38 @@ VZBE1BR:dF78HCC:4RCDzo2
 !s100 ^zBg7ab[C:=7WY6LWnj[N2
 R7
 31
-R137
+R158
 !i10b 1
-R138
-R139
-R140
+R159
+R160
+R161
 !i113 1
 o-93
 R12
 Etb_proc_mono_cycle
-Z141 w1781188463
+Z162 w1781188463
 R2
 R3
 R4
 R0
-Z142 8tb_proc_mono_cycle.vhd
-Z143 Ftb_proc_mono_cycle.vhd
+Z163 8tb_proc_mono_cycle.vhd
+Z164 Ftb_proc_mono_cycle.vhd
 l0
 L5
 V;>ni]@OkfczG><H@HK<2d1
 !s100 [fAY;>QMLX@`aS2Jd2D3N0
 R7
 31
-R77
+R87
 !i10b 1
-Z144 !s108 1781461374.000000
-Z145 !s90 -reportprogress|300|-93|tb_proc_mono_cycle.vhd|
-Z146 !s107 tb_proc_mono_cycle.vhd|
+Z165 !s108 1781461374.000000
+Z166 !s90 -reportprogress|300|-93|tb_proc_mono_cycle.vhd|
+Z167 !s107 tb_proc_mono_cycle.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-R83
+R93
 R2
 R3
 R4
@@ -860,38 +985,38 @@ VGI]PDSXJAQbS5D3^b5Onc3
 !s100 N4hY0[LJVFULibKA^:i^[2
 R7
 31
-R77
+R87
 !i10b 1
-R144
-R145
-R146
+R165
+R166
+R167
 !i113 1
 o-93
 R12
 Etb_reg_psr
-Z147 w1781449762
+Z168 w1781449762
 R2
 R3
 R4
 R0
-Z148 8tb_reg_psr.vhd
-Z149 Ftb_reg_psr.vhd
+Z169 8tb_reg_psr.vhd
+Z170 Ftb_reg_psr.vhd
 l0
 L5
 V=3B2h6[<NYzLbhh@mm6d?2
 !s100 KU=mj^YmT::VNV9iFZ2DV2
 R7
 31
-R87
+R97
 !i10b 1
-Z150 !s108 1781449799.000000
-Z151 !s90 -reportprogress|300|-93|tb_reg_psr.vhd|
-Z152 !s107 tb_reg_psr.vhd|
+Z171 !s108 1781449799.000000
+Z172 !s90 -reportprogress|300|-93|tb_reg_psr.vhd|
+Z173 !s107 tb_reg_psr.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-R91
+R101
 R2
 R3
 R4
@@ -902,32 +1027,74 @@ VUj=@_3k5fD`_nJf7DOWiT3
 !s100 aU4:3BzP@EBNXaAL0A=mV3
 R7
 31
-R87
+R97
 !i10b 1
-R150
-R151
-R152
+R171
+R172
+R173
+!i113 1
+o-93
+R12
+Etb_servomoteur
+R102
+R2
+R3
+R4
+R61
+Z174 8tb_servomoteur.vhd
+Z175 Ftb_servomoteur.vhd
+l0
+L5
+V0`hz@:PaP@X<Z;@=_MUhN2
+!s100 L[3]NDZf1X^CDoR=hN8Mm0
+R7
+31
+Z176 !s110 1796585426
+!i10b 1
+Z177 !s108 1796585426.000000
+Z178 !s90 -reportprogress|300|-93|tb_servomoteur.vhd|
+Z179 !s107 tb_servomoteur.vhd|
+!i113 1
+o-93
+R12
+Atest
+R68
+R2
+R3
+R4
+DEx4 work 14 tb_servomoteur 0 22 0`hz@:PaP@X<Z;@=_MUhN2
+l14
+L8
+VZbSYE<oFB4loANF5kJ_Sh2
+!s100 MPz6@@LVbbSnlhPYPTj6K3
+R7
+31
+R176
+!i10b 1
+R177
+R178
+R179
 !i113 1
 o-93
 R12
 Etb_sign_extension
-Z153 w1779453734
+Z180 w1779453734
 R3
 R4
 R0
-Z154 8tb_sign_extension.vhd
-Z155 Ftb_sign_extension.vhd
+Z181 8tb_sign_extension.vhd
+Z182 Ftb_sign_extension.vhd
 l0
 L4
 V^MndIa45G23hYIA4jml<]3
 !s100 <iH7lzGR2jUFlzX^PgKB]2
 R7
 31
-Z156 !s110 1781268867
+Z183 !s110 1781268867
 !i10b 1
-Z157 !s108 1781268867.000000
-Z158 !s90 -reportprogress|300|-93|tb_sign_extension.vhd|
-Z159 !s107 tb_sign_extension.vhd|
+Z184 !s108 1781268867.000000
+Z185 !s90 -reportprogress|300|-93|tb_sign_extension.vhd|
+Z186 !s107 tb_sign_extension.vhd|
 !i113 1
 o-93
 R12
@@ -943,38 +1110,38 @@ V[]OM3SF83:@iT_6BI;ea[1
 !s100 CXX`Ub>JHg=9LUb[N[_LQ2
 R7
 31
-R156
+R183
 !i10b 1
-R157
-R158
-R159
+R184
+R185
+R186
 !i113 1
 o-93
 R12
 Etb_telemetre_us_avalon
-Z160 w1796565797
+Z187 w1796565797
 R2
 R3
 R4
-Z161 dC:/Users/elkat/Documents/Github/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D/simu
-Z162 8tb_telemetre_us_avalon.vhd
-Z163 Ftb_telemetre_us_avalon.vhd
+R61
+Z188 8tb_telemetre_us_avalon.vhd
+Z189 Ftb_telemetre_us_avalon.vhd
 l0
 L5
 V^25@W^z?Z2K^fcl_PEE<80
 !s100 V:[BGYRSUFF]Ih4ZR6kM<2
 R7
 31
-Z164 !s110 1796565829
+Z190 !s110 1796565829
 !i10b 1
-Z165 !s108 1796565829.000000
-Z166 !s90 -reportprogress|300|-93|tb_telemetre_us_avalon.vhd|
-Z167 !s107 tb_telemetre_us_avalon.vhd|
+Z191 !s108 1796565829.000000
+Z192 !s90 -reportprogress|300|-93|tb_telemetre_us_avalon.vhd|
+Z193 !s107 tb_telemetre_us_avalon.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-Z168 DEx4 work 19 telemetre_us_avalon 0 22 9aiScJGS<AZB?lDF<FP8U0
+Z194 DEx4 work 19 telemetre_us_avalon 0 22 9aiScJGS<AZB?lDF<FP8U0
 R2
 R3
 R4
@@ -985,33 +1152,33 @@ VSVemBRi>BVBh7nBYgZbAE3
 !s100 nK3dMElXNo;YO8dMNC4I_3
 R7
 31
-R164
+R190
 !i10b 1
-R165
-R166
-R167
+R191
+R192
+R193
 !i113 1
 o-93
 R12
 Etb_telemetre_us_hc_sr04
-Z169 w1796556754
+Z195 w1796556754
 R2
 R3
 R4
-R161
-Z170 8tb_telemetre_us_hc_sr04.vhd
-Z171 Ftb_telemetre_us_hc_sr04.vhd
+R61
+Z196 8tb_telemetre_us_hc_sr04.vhd
+Z197 Ftb_telemetre_us_hc_sr04.vhd
 l0
 L5
 V<]gC]iTeNRCc=3HRkN^=d2
 !s100 laZ>7Hzz<0oD9?2b<c4dU1
 R7
 31
-Z172 !s110 1796560819
+Z198 !s110 1796560819
 !i10b 1
-Z173 !s108 1796560819.000000
-Z174 !s90 -reportprogress|300|-93|tb_telemetre_us_hc_sr04.vhd|
-Z175 !s107 tb_telemetre_us_hc_sr04.vhd|
+Z199 !s108 1796560819.000000
+Z200 !s90 -reportprogress|300|-93|tb_telemetre_us_hc_sr04.vhd|
+Z201 !s107 tb_telemetre_us_hc_sr04.vhd|
 !i113 1
 o-93
 R12
@@ -1027,38 +1194,38 @@ VSlakYO]Mm2@SlDZWWEP150
 !s100 O1Jj8c0MHjY9:SQ@DW9[I1
 R7
 31
-R172
+R198
 !i10b 1
-R173
-R174
-R175
+R199
+R200
+R201
 !i113 1
 o-93
 R12
 Etb_unit_gestion_instruction
-Z176 w1780388146
+Z202 w1780388146
 R2
 R3
 R4
 R0
-Z177 8tb_unit_gestion_intruction.vhd
-Z178 Ftb_unit_gestion_intruction.vhd
+Z203 8tb_unit_gestion_intruction.vhd
+Z204 Ftb_unit_gestion_intruction.vhd
 l0
 L5
 Vz_lKFal@SRURQGT@YaO`@2
 !s100 oC:@_bzB=eR]n18kkQTC30
 R7
 31
-Z179 !s110 1781353754
+Z205 !s110 1781353754
 !i10b 1
-Z180 !s108 1781353754.000000
-Z181 !s90 -reportprogress|300|-93|tb_unit_gestion_intruction.vhd|
-Z182 !s107 tb_unit_gestion_intruction.vhd|
+Z206 !s108 1781353754.000000
+Z207 !s90 -reportprogress|300|-93|tb_unit_gestion_intruction.vhd|
+Z208 !s107 tb_unit_gestion_intruction.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-R82
+R92
 R2
 R3
 R4
@@ -1069,75 +1236,75 @@ V8g@hDdJb7cc_4W^g7cUQE2
 !s100 ;YS`agNF;fbM8<=jTNTeF0
 R7
 31
-R179
+R205
 !i10b 1
-R180
-R181
-R182
+R206
+R207
+R208
 !i113 1
 o-93
 R12
 Etelemetre_us_avalon
-Z183 w1796565251
+Z209 w1796565251
 R2
 R3
 R4
-R161
-Z184 8../src/telemetre_us_avalon.vhd
-Z185 F../src/telemetre_us_avalon.vhd
+R61
+Z210 8../src/telemetre_us_avalon.vhd
+Z211 F../src/telemetre_us_avalon.vhd
 l0
 L6
 V9aiScJGS<AZB?lDF<FP8U0
 !s100 0RT7Sg73^8SAN@Gkiaf[b3
 R7
 31
-R164
+R190
 !i10b 1
-R165
-Z186 !s90 -reportprogress|300|-93|../src/telemetre_us_avalon.vhd|
-Z187 !s107 ../src/telemetre_us_avalon.vhd|
+R191
+Z212 !s90 -reportprogress|300|-93|../src/telemetre_us_avalon.vhd|
+Z213 !s107 ../src/telemetre_us_avalon.vhd|
 !i113 1
 o-93
 R12
 Abehavioral
-Z188 DEx4 work 20 telemetre_us_hc_sr04 0 22 3n<TTeiYm=f[nOUiHG<000
+Z214 DEx4 work 20 telemetre_us_hc_sr04 0 22 3n<TTeiYm=f[nOUiHG<000
 R2
 R3
 R4
-R168
+R194
 l32
 L30
 VWko?j83SiAUaPW1bH<^AF0
 !s100 =?`gPM3oh[IDXRUIZW`G31
 R7
 31
-R164
+R190
 !i10b 1
-R165
-R186
-R187
+R191
+R212
+R213
 !i113 1
 o-93
 R12
 Etelemetre_us_hc_sr04
-Z189 w1796565710
+Z215 w1796565710
 R2
 R3
 R4
-R161
-Z190 8../src/telemetre_us_hc_sr04.vhd
-Z191 F../src/telemetre_us_hc_sr04.vhd
+R61
+Z216 8../src/telemetre_us_hc_sr04.vhd
+Z217 F../src/telemetre_us_hc_sr04.vhd
 l0
 L6
 V3n<TTeiYm=f[nOUiHG<000
 !s100 3T=H8i@c7B;SXQY[j[3=[3
 R7
 31
-R164
+R190
 !i10b 1
-R165
-Z192 !s90 -reportprogress|300|-93|../src/telemetre_us_hc_sr04.vhd|
-Z193 !s107 ../src/telemetre_us_hc_sr04.vhd|
+R191
+Z218 !s90 -reportprogress|300|-93|../src/telemetre_us_hc_sr04.vhd|
+Z219 !s107 ../src/telemetre_us_hc_sr04.vhd|
 !i113 1
 o-93
 R12
@@ -1145,61 +1312,61 @@ Abehavioral
 R2
 R3
 R4
-R188
+R214
 l82
 L27
 VISnmBYe?K^m_A;PZAeTHB3
 !s100 <c8hW:9jlfMeYHR?c?g4C2
 R7
 31
-R164
+R190
 !i10b 1
-R165
-R192
-R193
+R191
+R218
+R219
 !i113 1
 o-93
 R12
 Eunit_gestion_instruction
-Z194 w1781354507
+Z220 w1781354507
 R2
 R3
 R4
 R0
-Z195 8../src/UNIT_GESTION_INSTRUCTION.vhd
-Z196 F../src/UNIT_GESTION_INSTRUCTION.vhd
+Z221 8../src/UNIT_GESTION_INSTRUCTION.vhd
+Z222 F../src/UNIT_GESTION_INSTRUCTION.vhd
 l0
 L5
 V`oMS6UM6>Vj68F@n]FM9c0
 !s100 Kg362QVXLkVjZ`iiJLGdR1
 R7
 31
-R100
+R115
 !i10b 1
 R9
-Z197 !s90 -reportprogress|300|-93|../src/UNIT_GESTION_INSTRUCTION.vhd|
-Z198 !s107 ../src/UNIT_GESTION_INSTRUCTION.vhd|
+Z223 !s90 -reportprogress|300|-93|../src/UNIT_GESTION_INSTRUCTION.vhd|
+Z224 !s107 ../src/UNIT_GESTION_INSTRUCTION.vhd|
 !i113 1
 o-93
 R12
 Artl
 R42
-R67
+R77
 R2
 R3
 R4
-R82
+R92
 l20
 L15
 V8ekA8CGJ==efhFim9A?Aj2
 !s100 2fZzAnRo@_oz;F`0?hRF_3
 R7
 31
-R100
+R115
 !i10b 1
 R9
-R197
-R198
+R223
+R224
 !i113 1
 o-93
 R12
