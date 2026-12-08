@@ -1,0 +1,6 @@
+eclipse.preferences.version=1
+newBspWizardPage.defaultLocation=C\:\\Users\\elkat\\Documents\\Github\\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\\software\\tp_bsp
+newBspWizardPage.sopcinfoFile=C\:\\Users\\elkat\\Documents\\Github\\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\\nios2_system.sopcinfo
+newSoftwareExampleWizardPage.defaultLocation=C\:\\Users\\elkat\\Documents\\Github\\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\\software\\tp_app
+newSoftwareExampleWizardPage.sopcinfoFile=C\:\\Users\\elkat\\Documents\\Github\\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\\nios2_system.sopcinfo
+newSoftwareExampleWizardPage2.newBspLocation=C\:\\Users\\elkat\\Documents\\Github\\TP_2_Architecture_des_systemes_embarqu-s_S7_polytech_sorbonne\\software\\tp_app_bsp
