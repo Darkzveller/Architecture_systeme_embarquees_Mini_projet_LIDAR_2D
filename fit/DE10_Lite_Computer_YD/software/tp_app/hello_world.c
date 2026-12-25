@@ -11,11 +11,16 @@
 #define DISTANCE_INVALIDE 1023
 #define NB_MESURES        4
 #define ANGLE_MAX         180
-#define PAS_AUTO          15
+#define PAS_AUTO          1
 
 // INTERVAL_TIMER : 1 tick = 1 ms (configuration du BSP)
-#define PERIODE_LECTURE_MS 65u
+#define PERIODE_LECTURE_MS 75u
 #define NB_ABSENCES_MAX    3u
+
+// En automatique, attendre apres une nouvelle consigne : une mesure complete
+// (60 ms) doit commencer une fois le servo arrive. A ajuster selon le servo.
+#define STABILISATION_MS   150u
+#define STABILISATION_PAR_DEG_MS 3u // supplement pour les grands deplacements
 
 // NeoPixel : 12 registres RGB + registre commande/statut
 #define NB_LED              12
@@ -26,8 +31,10 @@
 #if LED_DEBUT < 0 || LED_DEBUT + NB_SECTEURS > NB_LED
 #error "Selection des LED hors limites"
 #endif
-// Duree du flash et attente avant le prochain angle en automatique.
+// Duree du flash
 #define DUREE_LED_MS        300u
+// Attente apres la lecture avant le prochain angle en automatique
+#define PAUSE_APRES_LECTURE_MS 150u
 #define REG_COMMANDE_LED    15
 #define LED_ETEINTE         0x00000000u
 #define LED_ROUGE           0x00100000u
@@ -428,6 +435,9 @@ int main(void)
     int ancien_angle = -1;
     int sens = 1;
     int mesure_auto_faite = 0;
+    uint32_t instant_consigne = 0;
+    uint32_t attente_servo = 0;
+    int consigne_servo = -1; // derniere consigne envoyee (-1 : aucune)
     int vga_a_actualiser = 1;
 
     reset_filtre();
@@ -500,10 +510,10 @@ int main(void)
         }
         else if (ancien_angle >= 0 &&
                  mesure_auto_faite &&
-                 (uint32_t)(maintenant - derniere_lecture) >= DUREE_LED_MS)
+                 (uint32_t)(maintenant - derniere_lecture) >= PAUSE_APRES_LECTURE_MS)
         {
             // Avancer uniquement apres la lecture, meme sans echo.
-            // Attendre DUREE_LED_MS, sans attendre le registre BUSY.
+            // Attendre PAUSE_APRES_LECTURE_MS, sans attendre le registre BUSY.
             if (angle >= ANGLE_MAX)
                 sens = -1;
             else if (angle <= 0)
@@ -521,12 +531,22 @@ int main(void)
         if (angle != ancien_angle)
         {
             IOWR(EXTENSION_SERVO_AVALON_0_BASE, 0, angle);
+
+            // Temps de deplacement ; position inconnue au demarrage : 180 degres.
+            {
+                int ecart = consigne_servo < 0 ? ANGLE_MAX : angle - consigne_servo;
+                if (ecart < 0)
+                    ecart = -ecart;
+                attente_servo = STABILISATION_MS +
+                                STABILISATION_PAR_DEG_MS * (uint32_t)ecart;
+            }
+            consigne_servo = angle;
+            instant_consigne = maintenant;
             afficher_angle(angle);
             vga_a_actualiser = 1;
             ancien_angle = angle;
             mesure_auto_faite = 0;
 
-            // Aucun delai de stabilisation du servo.
             // Conserver la derniere distance au lieu d'afficher FFF.
             if (!mode_auto)
                 reset_filtre();
@@ -542,10 +562,11 @@ int main(void)
             vga_a_actualiser = 1;
         }
 
-        // En automatique : une seule lecture par position de mesure.
+        // En automatique : une seule lecture par position, servo stabilise.
         // En manuel : lectures regulieres, sans stabilisation.
         // Respecter uniquement l'intervalle minimal entre lectures.
-        if ((!mode_auto || !mesure_auto_faite) &&
+        if ((!mode_auto || (!mesure_auto_faite &&
+             (uint32_t)(maintenant - instant_consigne) >= attente_servo)) &&
             (uint32_t)(maintenant - derniere_lecture) >= PERIODE_LECTURE_MS)
         {
             derniere_lecture = maintenant;
@@ -579,6 +600,11 @@ int main(void)
                     distance_affichee = DIST_MAX_CM;
                     reset_filtre();
                 }
+
+                // En automatique l'angle a change : ne pas repeter la distance
+                // d'une autre direction.
+                if (mode_auto)
+                    distance_affichee = DIST_MAX_CM;
             }
 
             afficher_distance(distance_affichee);

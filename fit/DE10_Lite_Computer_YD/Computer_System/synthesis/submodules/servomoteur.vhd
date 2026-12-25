@@ -24,7 +24,17 @@ architecture Behavioral of SERVOMOTEUR is
 
     signal CPT_PERIODE : natural range 0 to NB_PERIODE-1;
     signal NB_IMPULSION : natural range NB_MIN to NB_MAX;
-    signal POSITION_MEM : natural range 0 to 180;
+
+    -- Largeur = NB_MIN + ((NB_MAX - NB_MIN)*angle + 90)/180, calculee en
+    -- ajoutant un degre par cycle : ni multiplieur ni diviseur (timing).
+    constant DELTA     : positive := NB_MAX - NB_MIN;
+    constant PAS_ENT   : natural  := DELTA / 180;
+    constant PAS_RESTE : natural  := DELTA mod 180;
+
+    signal DEGRES_RESTANTS : natural range 0 to 180;
+    signal LARGEUR         : natural range NB_MIN to NB_MAX;
+    signal RESTE           : natural range 0 to 179;
+    signal CALCUL_EN_COURS : STD_LOGIC;
 
     -- Synchronisation des interrupteurs asynchrones.
     -- Dans la version Avalon, le registre position sera deja synchrone.
@@ -51,18 +61,39 @@ begin
         if RESET_N = '0' then
             CPT_PERIODE <= NB_PERIODE-1;
             NB_IMPULSION <= NB_MIN;
-            POSITION_MEM <= 0;
+            DEGRES_RESTANTS <= 0;
+            LARGEUR <= NB_MIN;
+            RESTE <= 90;
+            CALCUL_EN_COURS <= '0';
             COMMANDE <= '0';
         elsif rising_edge(CLK) then
+            -- Calcul termine en 181 cycles au plus, bien avant NB_MIN
+            if CALCUL_EN_COURS = '1' then
+                if DEGRES_RESTANTS = 0 then
+                    NB_IMPULSION <= LARGEUR;
+                    CALCUL_EN_COURS <= '0';
+                else
+                    DEGRES_RESTANTS <= DEGRES_RESTANTS - 1;
+                    if RESTE + PAS_RESTE >= 180 then
+                        RESTE <= RESTE + PAS_RESTE - 180;
+                        LARGEUR <= LARGEUR + PAS_ENT + 1;
+                    else
+                        RESTE <= RESTE + PAS_RESTE;
+                        LARGEUR <= LARGEUR + PAS_ENT;
+                    end if;
+                end if;
+            end if;
+
             if CPT_PERIODE = NB_PERIODE-1 then
                 -- Debut de trame : memorisation de la nouvelle consigne.
                 ANGLE := to_integer(unsigned(POSITION_SYNC));
                 if ANGLE > 180 then
                     ANGLE := 180;
                 end if;
-                POSITION_MEM <= ANGLE;
-                NB_IMPULSION <= NB_MIN +
-                    ((NB_MAX - NB_MIN)*ANGLE + 90)/180;
+                DEGRES_RESTANTS <= ANGLE;
+                LARGEUR <= NB_MIN;
+                RESTE <= 90;
+                CALCUL_EN_COURS <= '1';
                 CPT_PERIODE <= 0;
                 COMMANDE <= '1';
             else

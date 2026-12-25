@@ -56,9 +56,18 @@ architecture Behavioral of TELEMETRE_US_HC_SR04 is
     signal CPT_PERIODE : integer range 0 to NB_PERIODE-1;
     signal CPT_ECHO    : integer range 0 to LIMITE_MESURE_INVALIDE;
 
+    -- Conversion en cm pendant la mesure : pas de division (timing a 100 MHz)
+    -- CPT_CM demarre a une demi-division pour arrondir au cm le plus proche,
+    -- le premier cycle de ECHO etant deja compte
+    constant CPT_CM_INIT   : integer := (NB_CM/2 + 1) mod NB_CM;
+    constant CPT_DIST_INIT : integer := (NB_CM/2 + 1) / NB_CM;
+    signal CPT_CM   : integer range 0 to NB_CM-1;
+    signal CPT_DIST : integer range 0 to HORS_PLAGE;
+
     -- Synchronisation de l'entree ECHO avec l'horloge
     signal ECHO_META : STD_LOGIC;
     signal ECHO_SYNC : STD_LOGIC;
+    signal ECHO_PREC : STD_LOGIC; -- Valeur precedente : detection du front montant
 
     -- Distance brute et impulsion de validation (un cycle par mesure valide)
     signal DISTANCE_BRUTE : integer range 0 to HORS_PLAGE;
@@ -102,15 +111,16 @@ begin
         if RST_N = '0' then
             ECHO_META <= '0';
             ECHO_SYNC <= '0';
+            ECHO_PREC <= '0';
         elsif rising_edge(CLK) then
             ECHO_META <= ECHO;
             ECHO_SYNC <= ECHO_META;
+            ECHO_PREC <= ECHO_SYNC;
         end if;
     end process;
 
     -- Generation du TRIG et mesure de la duree de ECHO
     process(CLK, RST_N)
-        variable DIST : natural;
     begin
         if RST_N = '0' then
             TRIG        <= '0';
@@ -118,6 +128,8 @@ begin
             MESURE_VALIDE  <= '0';
             CPT_PERIODE <= 0;
             CPT_ECHO    <= 0;
+            CPT_CM      <= 0;
+            CPT_DIST    <= 0;
             ETAT        <= ATTENTE_PERIODE;
 
         elsif rising_edge(CLK) then
@@ -156,9 +168,13 @@ begin
                 case ETAT is
 
                     when ATTENTE_ECHO =>
-                        -- Debut du signal ECHO
-                        if ECHO_SYNC = '1' then
+                        -- Debut du signal ECHO : front montant uniquement.
+                        -- Sans obstacle, ECHO peut rester a 1 au-dela d'une periode :
+                        -- le niveau seul ferait mesurer la fin de l'ancienne impulsion
+                        if ECHO_SYNC = '1' and ECHO_PREC = '0' then
                             CPT_ECHO <= 1;
+                            CPT_CM   <= CPT_CM_INIT;
+                            CPT_DIST <= CPT_DIST_INIT;
                             ETAT     <= MESURE_ECHO;
                         end if;
 
@@ -170,14 +186,22 @@ begin
                                 ETAT    <= ATTENTE_PERIODE;
                             else
                                 CPT_ECHO <= CPT_ECHO + 1;
+
+                                -- Un cm de plus tous les NB_CM cycles
+                                if CPT_CM = NB_CM-1 then
+                                    CPT_CM <= 0;
+                                    if CPT_DIST /= HORS_PLAGE then
+                                        CPT_DIST <= CPT_DIST + 1;
+                                    end if;
+                                else
+                                    CPT_CM <= CPT_CM + 1;
+                                end if;
                             end if;
                         else
                             -- d = v*t/2 avec la vitesse du son configuree
-                            -- Conversion en cm et arrondi au cm le plus proche
-                            DIST := (CPT_ECHO + NB_CM/2) / NB_CM;
-
-                            if DIST >= DIST_MIN_CM and DIST <= DIST_MAX_CM then
-                                DISTANCE_BRUTE <= DIST;
+                            -- CPT_DIST contient deja la distance arrondie en cm
+                            if CPT_DIST >= DIST_MIN_CM and CPT_DIST <= DIST_MAX_CM then
+                                DISTANCE_BRUTE <= CPT_DIST;
                                 MESURE_VALIDE  <= '1';
                             else
                                 DISTANCE_BRUTE <= HORS_PLAGE;

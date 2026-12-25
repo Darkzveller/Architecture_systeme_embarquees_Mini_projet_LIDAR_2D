@@ -2,8 +2,8 @@
 <sch:Settings xmlns:sch="http://www.altera.com/embeddedsw/bsp/schema">
         <BspType>hal</BspType>
         <BspVersion>default</BspVersion>
-        <BspGeneratedTimeStamp>8 déc. 2026 16:40:44</BspGeneratedTimeStamp>
-        <BspGeneratedUnixTimeStamp>1796744444074</BspGeneratedUnixTimeStamp>
+        <BspGeneratedTimeStamp>25 déc. 2026 23:33:50</BspGeneratedTimeStamp>
+        <BspGeneratedUnixTimeStamp>1798238030220</BspGeneratedUnixTimeStamp>
         <BspGeneratedLocation>.\</BspGeneratedLocation>
         <BspSettingsFile>software\tp_bsp\settings.bsp</BspSettingsFile>
         <SopcDesignFile>..\..\Computer_System.sopcinfo</SopcDesignFile>

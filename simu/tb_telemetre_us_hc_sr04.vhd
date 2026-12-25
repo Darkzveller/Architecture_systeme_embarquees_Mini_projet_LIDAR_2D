@@ -46,7 +46,8 @@ begin
             DUREE_INVALIDE_MS => DUREE_INVALIDE_MS,
             VITESSE_SON       => VITESSE_SON,
             DIST_MIN_CM       => DIST_MIN_CM,
-            DIST_MAX_CM       => DIST_MAX_CM
+            DIST_MAX_CM       => DIST_MAX_CM,
+            FILTRE_ACTIF      => false -- Les tests portent sur la distance brute
         )
         port map(
             CLK     => CLK,
@@ -154,7 +155,23 @@ begin
 
         report "Test OK : absence de signal ECHO" severity note;
 
-        -- Test 8 : reset pendant le TRIG suivant
+        -- Test 8 : ECHO reste a 1 jusqu'a la periode suivante (pas d'obstacle).
+        -- La fin de cette impulsion ne doit pas etre prise pour une distance
+        wait until TRIG = '0';
+        wait for DELAI_ECHO;
+        ECHO <= '1';
+        wait until TRIG = '1';
+        wait for 20 ms;
+        ECHO <= '0';
+        wait until TRIG = '1';
+        wait for T_CLK;
+
+        assert to_integer(unsigned(DIST_CM)) = HORS_PLAGE
+            report "Erreur : ancien ECHO pris pour une distance" severity failure;
+
+        report "Test OK : ECHO prolonge ignore" severity note;
+
+        -- Test 9 : reset pendant le TRIG suivant
         wait for (DUREE_TRIG_US * 1 us)/4;
         RST_N <= '0';
         wait for 2*T_CLK;
